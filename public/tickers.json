@@ -314,24 +314,24 @@
     },
     {
       "label": "Coffee C",
-      "value": "$270.80",
-      "change": "+0.04%",
-      "positive": true
+      "value": "$267.35",
+      "change": "-1.96%",
+      "positive": false
     },
     {
       "label": "Wheat",
-      "value": "$562.75",
-      "change": "+1.12%",
-      "positive": true
+      "value": "$556.50",
+      "change": "-1.11%",
+      "positive": false
     },
     {
       "label": "Sugar #11",
-      "value": "$17.44",
-      "change": "-1.86%",
-      "positive": false
+      "value": "$17.52",
+      "change": "+0.40%",
+      "positive": true
     }
   ],
-  "asOf": "16 Dec, 05:49",
+  "asOf": "16 Dec, 21:04",
   "live": true,
-  "updatedAt": "2026-12-15T22:49:26.107Z"
+  "updatedAt": "2026-12-16T14:04:15.139Z"
 }

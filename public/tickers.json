@@ -2,27 +2,27 @@
   "tickers": [
     {
       "label": "MINT",
-      "value": "฿23.10",
-      "change": "-1.28%",
-      "positive": false
+      "value": "฿23.65",
+      "change": "+2.38%",
+      "positive": true
     },
     {
       "label": "CENTEL",
-      "value": "฿44.10",
-      "change": "-1.34%",
+      "value": "฿43.60",
+      "change": "-1.13%",
       "positive": false
     },
     {
       "label": "M (MK)",
-      "value": "฿20.50",
-      "change": "+0.00%",
-      "positive": true
+      "value": "฿20.45",
+      "change": "-0.24%",
+      "positive": false
     },
     {
       "label": "AU",
       "value": "฿3.96",
-      "change": "-1.00%",
-      "positive": false
+      "change": "+0.00%",
+      "positive": true
     },
     {
       "label": "ZEN",
@@ -32,104 +32,104 @@
     },
     {
       "label": "MAGURO",
-      "value": "฿16.05",
-      "change": "+0.94%",
+      "value": "฿16.15",
+      "change": "+0.62%",
       "positive": true
     },
     {
       "label": "S&P",
-      "value": "฿8.08",
-      "change": "+0.00%",
-      "positive": true
+      "value": "฿8.06",
+      "change": "-0.25%",
+      "positive": false
     },
     {
       "label": "CBG",
-      "value": "฿66.00",
-      "change": "+2.72%",
-      "positive": true
+      "value": "฿65.75",
+      "change": "-0.38%",
+      "positive": false
     },
     {
       "label": "OSP",
-      "value": "฿20.90",
-      "change": "-1.65%",
+      "value": "฿20.60",
+      "change": "-1.43%",
       "positive": false
     },
     {
       "label": "ICHI",
-      "value": "฿16.70",
-      "change": "+0.60%",
-      "positive": true
+      "value": "฿16.35",
+      "change": "-2.10%",
+      "positive": false
     },
     {
       "label": "SAPPE",
       "value": "฿31.80",
-      "change": "-1.85%",
-      "positive": false
-    },
-    {
-      "label": "TKN",
-      "value": "฿5.50",
-      "change": "-2.48%",
-      "positive": false
-    },
-    {
-      "label": "TFMAMA",
-      "value": "฿178.50",
-      "change": "-0.28%",
-      "positive": false
-    },
-    {
-      "label": "PB",
-      "value": "฿45.50",
       "change": "+0.00%",
       "positive": true
     },
     {
-      "label": "SNNP",
-      "value": "฿6.30",
-      "change": "+0.32%",
+      "label": "TKN",
+      "value": "฿5.50",
+      "change": "+0.00%",
       "positive": true
     },
     {
+      "label": "TFMAMA",
+      "value": "฿178.50",
+      "change": "+0.00%",
+      "positive": true
+    },
+    {
+      "label": "PB",
+      "value": "฿45.10",
+      "change": "-0.88%",
+      "positive": false
+    },
+    {
+      "label": "SNNP",
+      "value": "฿6.28",
+      "change": "-0.32%",
+      "positive": false
+    },
+    {
       "label": "CPF",
-      "value": "฿19.40",
-      "change": "-0.51%",
+      "value": "฿19.30",
+      "change": "-0.52%",
       "positive": false
     },
     {
       "label": "BTG",
       "value": "฿21.85",
-      "change": "-0.91%",
-      "positive": false
-    },
-    {
-      "label": "TFG",
-      "value": "฿9.50",
-      "change": "-0.84%",
-      "positive": false
-    },
-    {
-      "label": "GFPT",
-      "value": "฿9.48",
-      "change": "-2.67%",
-      "positive": false
-    },
-    {
-      "label": "SORKON",
-      "value": "฿2.88",
       "change": "+0.00%",
       "positive": true
     },
     {
-      "label": "TU",
-      "value": "฿13.70",
-      "change": "-1.44%",
+      "label": "TFG",
+      "value": "฿9.50",
+      "change": "+0.00%",
+      "positive": true
+    },
+    {
+      "label": "GFPT",
+      "value": "฿9.22",
+      "change": "-2.74%",
       "positive": false
     },
     {
+      "label": "SORKON",
+      "value": "฿2.94",
+      "change": "+2.08%",
+      "positive": true
+    },
+    {
+      "label": "TU",
+      "value": "฿13.90",
+      "change": "+1.46%",
+      "positive": true
+    },
+    {
       "label": "ASIAN",
-      "value": "฿7.10",
-      "change": "+0.00%",
+      "value": "฿7.12",
+      "change": "+0.28%",
       "positive": true
     },
     {
@@ -141,20 +141,20 @@
     {
       "label": "CM",
       "value": "฿1.41",
-      "change": "-0.70%",
-      "positive": false
+      "change": "+0.00%",
+      "positive": true
     },
     {
       "label": "RBF",
-      "value": "฿5.02",
-      "change": "-3.83%",
-      "positive": false
+      "value": "฿5.04",
+      "change": "+0.40%",
+      "positive": true
     },
     {
       "label": "KCG",
-      "value": "฿11.90",
-      "change": "+0.00%",
-      "positive": true
+      "value": "฿11.80",
+      "change": "-0.84%",
+      "positive": false
     },
     {
       "label": "SAUCE",
@@ -164,14 +164,14 @@
     },
     {
       "label": "XO",
-      "value": "฿22.25",
-      "change": "-1.98%",
+      "value": "฿21.70",
+      "change": "-2.47%",
       "positive": false
     },
     {
       "label": "JDF",
-      "value": "฿2.02",
-      "change": "+1.00%",
+      "value": "฿2.04",
+      "change": "+0.99%",
       "positive": true
     },
     {
@@ -189,37 +189,37 @@
     {
       "label": "PRG",
       "value": "฿10.65",
-      "change": "+0.47%",
+      "change": "+0.00%",
       "positive": true
     },
     {
       "label": "TVO",
-      "value": "฿27.80",
-      "change": "-1.07%",
-      "positive": false
+      "value": "฿28.20",
+      "change": "+1.44%",
+      "positive": true
     },
     {
       "label": "LST",
-      "value": "฿4.40",
-      "change": "-0.45%",
-      "positive": false
+      "value": "฿4.42",
+      "change": "+0.45%",
+      "positive": true
     },
     {
       "label": "CPI",
       "value": "฿3.42",
-      "change": "+1.18%",
+      "change": "+0.00%",
       "positive": true
     },
     {
       "label": "UVAN",
-      "value": "฿12.05",
+      "value": "฿12.00",
       "change": "-0.41%",
       "positive": false
     },
     {
       "label": "KSL",
-      "value": "฿1.48",
-      "change": "+0.68%",
+      "value": "฿1.54",
+      "change": "+4.05%",
       "positive": true
     },
     {
@@ -230,39 +230,39 @@
     },
     {
       "label": "BRR",
-      "value": "฿3.58",
-      "change": "+0.56%",
-      "positive": true
+      "value": "฿3.54",
+      "change": "-1.12%",
+      "positive": false
     },
     {
       "label": "KBS",
-      "value": "฿6.24",
-      "change": "+0.00%",
+      "value": "฿6.26",
+      "change": "+0.32%",
       "positive": true
     },
     {
       "label": "APURE",
-      "value": "฿1.96",
+      "value": "฿1.95",
       "change": "-0.51%",
       "positive": false
     },
     {
       "label": "SUN",
-      "value": "฿1.98",
-      "change": "-0.50%",
-      "positive": false
+      "value": "฿1.99",
+      "change": "+0.51%",
+      "positive": true
     },
     {
       "label": "TACC",
-      "value": "฿5.98",
+      "value": "฿5.96",
       "change": "-0.33%",
       "positive": false
     },
     {
       "label": "HTC",
       "value": "฿15.45",
-      "change": "-0.32%",
-      "positive": false
+      "change": "+0.00%",
+      "positive": true
     },
     {
       "label": "TIPCO",
@@ -272,15 +272,15 @@
     },
     {
       "label": "MALEE",
-      "value": "฿3.44",
-      "change": "-1.15%",
+      "value": "฿3.40",
+      "change": "-1.16%",
       "positive": false
     },
     {
       "label": "NSL",
       "value": "฿23.30",
-      "change": "-0.85%",
-      "positive": false
+      "change": "+0.00%",
+      "positive": true
     },
     {
       "label": "NRF",
@@ -290,48 +290,48 @@
     },
     {
       "label": "CPALL",
-      "value": "฿50.75",
-      "change": "-0.49%",
-      "positive": false
+      "value": "฿51.00",
+      "change": "+0.50%",
+      "positive": true
     },
     {
       "label": "CPAXT",
-      "value": "฿15.60",
-      "change": "-2.19%",
-      "positive": false
+      "value": "฿15.65",
+      "change": "+0.32%",
+      "positive": true
     },
     {
       "label": "BJC",
-      "value": "฿20.90",
-      "change": "-1.18%",
-      "positive": false
+      "value": "฿21.30",
+      "change": "+1.91%",
+      "positive": true
     },
     {
       "label": "PM",
-      "value": "฿10.40",
-      "change": "+0.00%",
+      "value": "฿10.45",
+      "change": "+0.48%",
       "positive": true
     },
     {
       "label": "Coffee C",
-      "value": "$273.95",
-      "change": "+0.53%",
+      "value": "$273.45",
+      "change": "+1.20%",
       "positive": true
     },
     {
       "label": "Wheat",
-      "value": "$543.75",
-      "change": "-0.46%",
+      "value": "$549.50",
+      "change": "-0.54%",
       "positive": false
     },
     {
       "label": "Sugar #11",
-      "value": "$17.75",
-      "change": "+1.14%",
+      "value": "$17.79",
+      "change": "+0.17%",
       "positive": true
     }
   ],
-  "asOf": "17 Dec, 23:00",
+  "asOf": "18 Dec, 16:19",
   "live": true,
-  "updatedAt": "2026-12-17T16:00:38.019Z"
+  "updatedAt": "2026-12-18T09:19:14.759Z"
 }

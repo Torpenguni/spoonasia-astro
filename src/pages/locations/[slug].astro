@@ -1,0 +1,215 @@
+---
+// One page per mapped project: the landlord's offer read through an operator's
+// P&L. Everything here comes from src/data/locations/* — no figure is invented
+// on the page, and rent is always CBRE's zone benchmark, never a unit quote.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/locations-pages.css';
+import {
+  PROJECTS, GROUPS, TYPES, SEGS, TAGS, STATUS, LINK, RINGS, RENT_SOURCE,
+  zoneByKey, zoneUrl, projectUrl, provinceOf, profileOf, projectsIn, photosOf, nearest, fmt, listJoin, type Project,
+} from '../../lib/locations';
+
+export function getStaticPaths() {
+  return PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Project };
+const z = zoneByKey(p.zone as string);
+const ring = RINGS[z.ring];
+const f = profileOf(p);
+const photos = photosOf(p);
+const type = TYPES[p.type];
+const landlord = GROUPS[p.group as string];
+const province = provinceOf(p.zone as string);
+const sameZone = projectsIn(p.zone as string).filter((o) => o.id !== p.id);
+const near = nearest(p, 4);
+const origin = (Astro.site?.href ?? Astro.url.origin + '/').replace(/\/$/, '');
+const url = `${origin}${projectUrl(p)}`;
+
+const railLine = p.station ? `${p.station} (${LINK[p.link as string]})` : 'No rail station nearby';
+const rentLine = z.rent
+  ? `฿${fmt(z.rent.thb)} per sqm per month — CBRE’s average mall rent for the ${z.rent.area === 'CBD' ? 'CBD' : z.rent.area.toLowerCase()} in Q1 2026`
+  : 'No public rent benchmark for this zone yet';
+const segText = listJoin(p.segments.map((s) => SEGS[s].toLowerCase()));
+
+const desc = (f?.about ?? `${p.name} is a ${type.name.toLowerCase()} in ${z.name}, ${province}.`).replace(/\s+/g, ' ');
+const metaDesc = desc.length > 158 ? `${desc.slice(0, 155).replace(/\s+\S*$/, '')}…` : desc;
+
+// Questions an operator actually asks before a site visit, answered from the file.
+const faq = [
+  {
+    q: `Where is ${p.name}?`,
+    a: `${p.name} is in ${p.district} (${p.district_th}), ${province}, in SpoonAsia’s ${z.name} zone — part of ${ring.name === 'CBD' ? 'the CBD' : `the ${ring.name.toLowerCase()}`} ring. ${p.station ? `The nearest station is ${p.station}, with a ${LINK[p.link as string]}.` : 'It has no rail station nearby, so traffic is car- and bus-led.'}`,
+  },
+  {
+    q: `Who runs ${p.name}?`,
+    a: `${p.name} is operated by ${p.operator}${p.group !== 'other' ? `, part of ${landlord}` : ''}. It is a ${type.name.toLowerCase()}${p.status === 'open' ? (p.opened ? ` that opened in ${p.opened}` : ' and is open') : ` with status: ${STATUS[p.status].toLowerCase()}`}.`,
+  },
+  {
+    q: `How much is retail rent at ${p.name}?`,
+    a: `Landlords do not publish unit rents, and every lease is negotiated. As a reference, ${z.rent ? `CBRE put average mall rent for the ${z.rent.area === 'CBD' ? 'CBD' : z.rent.area.toLowerCase()} at ฿${fmt(z.rent.thb)} per sqm per month in Q1 2026` : 'CBRE publishes no average mall rent for this zone'}. Prime, high-footfall units usually price above the average; rent may be fixed, a share of sales, or the higher of the two.`,
+  },
+  ...(f?.suits?.length
+    ? [{ q: `What kind of F&B brand suits ${p.name}?`, a: `SpoonAsia’s read: it suits ${f.suits.map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join('; ')}.${f.think_twice?.length ? ` Think twice if you are: ${f.think_twice.map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join('; ')}.` : ''}` }]
+    : []),
+];
+
+const schemaType = p.type === 'department' ? 'DepartmentStore' : p.type === 'mall' || p.type === 'community' ? 'ShoppingCenter' : 'Place';
+const sameAs = (f?.sources ?? []).map((s) => s.url).filter((u) => /wikipedia\.(org|com)/.test(u)).map((u) => u.replace('wikipedia.com', 'en.wikipedia.org'));
+const jsonLd = [
+  {
+    '@type': schemaType,
+    '@id': `${url}#place`,
+    name: p.name,
+    url,
+    description: desc,
+    ...(photos.length ? { image: photos.slice(0, 4).map((ph) => new URL(ph.src, origin).href) } : {}),
+    address: { '@type': 'PostalAddress', addressLocality: p.district, addressRegion: province, addressCountry: 'TH' },
+    geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
+    containedInPlace: { '@type': 'Place', name: `${z.name}, ${province}`, url: `${origin}${zoneUrl(p.zone as string)}` },
+    ...(p.opened ? { foundingDate: String(p.opened) } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+    amenityFeature: p.tags.map((t) => ({ '@type': 'LocationFeatureSpecification', name: TAGS[t], value: true })),
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${url}#page`,
+    url,
+    name: `${p.name} — F&B location profile`,
+    description: metaDesc,
+    isPartOf: { '@id': `${origin}/#website` },
+    about: { '@id': `${url}#place` },
+    inLanguage: 'en',
+    ...(photos[0] ? { primaryImageOfPage: new URL(photos[0].src, origin).href } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Locations', item: `${origin}/locations/` },
+      { '@type': 'ListItem', position: 2, name: z.name, item: `${origin}${zoneUrl(p.zone as string)}` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+  },
+];
+const hero = photos[0];
+---
+
+<BaseLayout
+  title={`${p.name}, ${province === 'Bangkok' ? 'Bangkok' : province}: F&B Location Profile | SpoonAsia`}
+  description={metaDesc}
+  image={hero?.src}
+  imageAlt={hero ? p.name : undefined}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <article class="loc">
+    <div class="container-narrow">
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="/locations/">Locations</a></li>
+          <li><a href={zoneUrl(p.zone as string)}>{z.name}</a></li>
+          <li aria-current="page">{p.name}</li>
+        </ol>
+      </nav>
+
+      <p class="tag">▍ Location profile · <b>{type.name}</b></p>
+      <h1>{p.name}</h1>
+      <p class="answer">{desc}</p>
+
+      <div class="meta">
+        <span>{z.name}</span><span class="dot">·</span>
+        <span>{ring.name}</span><span class="dot">·</span>
+        <span>{p.district} · {p.district_th}</span><span class="dot">·</span>
+        <span class="st">{STATUS[p.status]}{p.opened ? ` · ${p.opened}` : ''}</span>
+      </div>
+
+      {hero && (
+        <figure class="loc-hero">
+          <div class="frame"><img src={hero.src} alt={`${p.name}, ${z.name}, ${province}`} width="1600" height="900" loading="eager" referrerpolicy="no-referrer" /></div>
+          <figcaption>
+            {hero.official ? 'Photo courtesy of ' : 'Photo: '}
+            {hero.creditHref ? <a href={hero.creditHref} target="_blank" rel="noopener">{hero.credit}</a> : hero.credit}
+            {hero.license && <> · {hero.licenseHref ? <a href={hero.licenseHref} target="_blank" rel="noopener">{hero.license}</a> : hero.license}</>}
+          </figcaption>
+        </figure>
+      )}
+      {photos.length > 1 && (
+        <ul class="strip" aria-label={`More photos of ${p.name}`}>
+          {photos.slice(1, 7).map((ph, i) => (
+            <li>
+              <a href={ph.creditHref || ph.src} target="_blank" rel="noopener" title={`${ph.official ? 'Courtesy of' : 'Photo:'} ${ph.credit}${ph.license ? ` · ${ph.license}` : ''}`}>
+                <img src={ph.thumb} alt={`${p.name} — photo ${i + 2}${ph.caption ? `: ${ph.caption}` : ''}`} width="400" height="300" loading="lazy" referrerpolicy="no-referrer" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div class="h2k"><span class="k">At a glance</span><h2>{p.name} for an F&amp;B operator</h2></div>
+      <dl class="facts">
+        <dt>Format</dt><dd>{type.name}</dd>
+        <dt>Operator</dt><dd>{p.operator}</dd>
+        <dt>Landlord group</dt><dd>{landlord}</dd>
+        <dt>Zone</dt><dd><a href={zoneUrl(p.zone as string)}>{z.name}</a> · {ring.name}</dd>
+        <dt>District</dt><dd>{p.district} ({p.district_th}), {province}</dd>
+        <dt>Rail</dt><dd>{railLine}</dd>
+        <dt>Audience</dt><dd>{p.segments.map((s) => <span class="chip">{SEGS[s]}</span>)}</dd>
+        <dt>Highlights</dt><dd>{p.tags.length ? p.tags.map((t) => <span class="chip">{TAGS[t]}</span>) : <span class="muted">—</span>}</dd>
+        <dt>Rent benchmark</dt><dd>{rentLine}{z.rent && <> (<a href={RENT_SOURCE.href} target="_blank" rel="noopener">source</a>)</>}</dd>
+        <dt>NLA · shops · F&amp;B spec</dt><dd class="muted">Being collected from the landlord (gas, hood, grease trap, unit sizes)</dd>
+      </dl>
+      <p class="draft">Draft file. Format, audience and access are SpoonAsia’s reading of public sources and are being checked with the landlord; coordinates are approximate. Landlords: <a href="/contact/">send a correction</a>.</p>
+
+      {f?.known_for?.length && (<>
+        <div class="h2k"><span class="k">Known for</span><h2>What draws people to {p.name}</h2></div>
+        <ul class="read">{f.known_for.map((x) => <li>{x}</li>)}</ul>
+      </>)}
+
+      {f?.suits?.length && (<>
+        <div class="h2k"><span class="k">SpoonAsia’s read</span><h2>Who it suits</h2></div>
+        <ul class="read">{f.suits.map((x) => <li>{x}</li>)}</ul>
+      </>)}
+
+      {f?.think_twice?.length && (<>
+        <div class="h2k"><span class="k">SpoonAsia’s read</span><h2>Think twice if…</h2></div>
+        <ul class="read">{f.think_twice.map((x) => <li>{x}</li>)}</ul>
+      </>)}
+
+      {p.file && (
+        <p style="margin-top:22px"><a href={`/properties/${p.file}/`}>Read the full property file on {p.name} →</a></p>
+      )}
+
+      <div class="h2k"><span class="k">Compare</span><h2>Also in {z.name}</h2></div>
+      {sameZone.length ? (
+        <ul class="cards">
+          {sameZone.slice(0, 6).map((o) => { const ph = photosOf(o)[0]; return (
+            <li><a href={projectUrl(o)}>
+              <span class="ph">{ph ? <img src={ph.thumb} alt={o.name} width="300" height="200" loading="lazy" referrerpolicy="no-referrer" /> : null}</span>
+              <b>{o.name}</b><span>{TYPES[o.type].name} · {STATUS[o.status]}</span>
+            </a></li>
+          ); })}
+        </ul>
+      ) : <p class="muted">{p.name} is the only project we map in this zone so far.</p>}
+      {near.length > 0 && (
+        <p style="margin-top:14px">Nearby in other zones: {near.map((n, i) => (<>{i > 0 && ' · '}<a href={projectUrl(n.p)}>{n.p.name}</a> <span class="muted">(~{n.km.toFixed(1)} km)</span></>))}</p>
+      )}
+
+      <div class="h2k"><span class="k">FAQ</span><h2>Questions operators ask about {p.name}</h2></div>
+      {faq.map((x, i) => (<details open={i === 0}><summary>{x.q}</summary><p>{x.a}</p></details>))}
+
+      <div class="cta">
+        <span class="k">Penguin X — market entry</span>
+        <p>Weighing {p.name} against other sites? Penguin X helps foreign F&amp;B brands shortlist locations, open landlord conversations and model the P&amp;L before the LOI.</p>
+        <a class="go" href="/penguin-x/">Request a location briefing →</a>
+      </div>
+
+      {f?.sources?.length && (
+        <p class="src">Sources: {f.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="noopener">{s.title}</a></>))}{f.checked && ` · checked ${f.checked}`}. Rent benchmark: <a href={RENT_SOURCE.href} target="_blank" rel="noopener">{RENT_SOURCE.label}</a>. The read on who it suits is SpoonAsia’s own view, not the landlord’s. <a href="/locations/#map">Back to the map</a>.</p>
+      )}
+    </div>
+  </article>
+</BaseLayout>

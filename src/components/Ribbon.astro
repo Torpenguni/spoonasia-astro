@@ -6,7 +6,7 @@ const { tickers, asOf, live } = await loadTickers();
 const scrollSeconds = Math.max(60, Math.round(tickers.length * 2.8));
 ---
 
-<div class="ticker-bar" data-ticker-bar>
+<div class="ticker-bar" data-ticker-bar data-nosnippet>
   <div class="ticker-inner">
     <div class="ticker-label">F&B Markets</div>
     <div class="ticker-asof" data-ticker-asof title={live ? 'Live data via Yahoo Finance (SET delayed 15 min)' : 'Showing cached fallback'}>
@@ -24,7 +24,7 @@ const scrollSeconds = Math.max(60, Math.round(tickers.length * 2.8));
           </div>
         ))}
         {tickers.map(t => (
-          <div class="ticker-item">
+          <div class="ticker-item" aria-hidden="true">
             <span class="ticker-name">{t.label}</span>
             <span class="ticker-value">{t.value}</span>
             <span class={`ticker-change ${t.positive ? 'positive' : 'negative'}`}>
@@ -58,7 +58,8 @@ const scrollSeconds = Math.max(60, Math.round(tickers.length * 2.8));
         <span class="ticker-change ${t.positive ? 'positive' : 'negative'}">${escapeHtml(t.change)}</span>
       </div>
     `).join('');
-    return oneSet + oneSet; // duplicate for seamless scroll
+    // The second copy only exists for the seamless loop; keep it out of the accessibility tree.
+    return oneSet + oneSet.replaceAll('class="ticker-item"', 'class="ticker-item" aria-hidden="true"');
   }
 
   async function refresh() {

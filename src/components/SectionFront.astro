@@ -12,17 +12,22 @@ interface Topic {
 
 interface Props {
   title: string;
+  /** Optional second line of the h1 — tells search what the section is about. */
+  subtitle?: string;
+  /** Optional one-paragraph answer under the title. */
+  dek?: string;
   topics?: Topic[];
   activeTopic?: string;
 }
 
-const { title, topics = [], activeTopic } = Astro.props;
+const { title, subtitle, dek, topics = [], activeTopic } = Astro.props;
 ---
 
 <section class="band">
   <div class="container">
     <div class="sec-title-band">
-      <h1 class="sec-title">{title}</h1>
+      <h1 class="sec-title">{title}{subtitle && <span class="sec-subtitle">{subtitle}</span>}</h1>
+      {dek && <p class="sec-dek">{dek}</p>}
     </div>
   </div>
 </section>

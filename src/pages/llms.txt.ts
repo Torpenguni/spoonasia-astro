@@ -1,0 +1,49 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { properties } from '../data/properties';
+import { ZONES, RINGS, RING_ORDER, PROJECTS, TYPES, projectUrl, zoneUrl, zoneSummary, profileOf } from '../lib/locations';
+
+// A plain-text map of the site for AI answer engines (llmstxt.org format):
+// what SpoonAsia is, and where the citable pages live.
+export const GET: APIRoute = async ({ site }) => {
+  const o = (site?.href ?? '/').replace(/\/$/, '');
+  const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const news = (await getCollection('market-watch', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const one = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+  const lines = [
+    '# SpoonAsia',
+    '',
+    '> F&B business intelligence on Thailand and Asia: market news, M&A and deals, operator stories, supplier intelligence and location data for restaurant and café brands. Published in English with Penguin X (Bangkok). Figures are quoted from named sources; rent figures are CBRE market averages, not unit quotes.',
+    '',
+    '## Locations — Bangkok retail for F&B',
+    `- [Locations hub](${o}/locations/): ${PROJECTS.length} malls, department stores, community malls and mixed-use projects across ${ZONES.length} zones of Bangkok and vicinity, with landlord, audience, rail access and CBRE rent benchmarks; entry playbook and glossary for brands entering Thailand.`,
+    `- [Property files](${o}/properties/): the supply pipeline of new mega-projects, read for F&B operators.`,
+    '',
+    '## Zones',
+    ...RING_ORDER.flatMap((r) => ZONES.filter((z) => z.ring === r).map((z) => `- [${z.name} (${RINGS[r].name})](${o}${zoneUrl(z.key)}): ${one(zoneSummary(z.key))}`)),
+    '',
+    '## Retail projects',
+    ...PROJECTS.map((p) => {
+      const f = profileOf(p);
+      return `- [${p.name}](${o}${projectUrl(p)}): ${TYPES[p.type].name}, ${ZONES.find((z) => z.key === p.zone)?.name}. ${f ? one(f.about) : ''}`.trim();
+    }),
+    '',
+    '## Property files',
+    ...properties.map((p) => `- [${p.name}](${o}/properties/${p.slug}/): ${one(p.read)}`),
+    '',
+    '## Analysis',
+    ...articles.map((a) => `- [${one(a.data.title)}](${o}/analysis/${a.slug}/): ${one(a.data.dek)}`),
+    '',
+    '## News',
+    ...news.slice(0, 30).map((n) => `- [${one(n.data.headline)}](${o}/market-watch/${n.slug}/): ${one(n.data.dek)}`),
+    '',
+    '## Optional',
+    `- [Operator stories](${o}/operators/)`,
+    `- [Supplier intel](${o}/supplier-intel/)`,
+    `- [Events](${o}/events/)`,
+    `- [About SpoonAsia](${o}/about/)`,
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

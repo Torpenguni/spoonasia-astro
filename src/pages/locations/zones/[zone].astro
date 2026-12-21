@@ -1,0 +1,170 @@
+---
+// One page per micro-market on the map. The summary, table and FAQ are all
+// computed from the project file, so they stay true as the data is verified.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/locations-pages.css';
+import {
+  ZONES, RINGS, GROUPS, TYPES, SEGS, STATUS, LINK, RENT_SOURCE, DOSSIERS, SIGNALS,
+  zoneUrl, projectUrl, provinceOf, projectsIn, photosOf, profileOf, countBy, listJoin, fmt, zoneSummary, zoneIndexable, type Zone,
+} from '../../../lib/locations';
+
+export function getStaticPaths() {
+  return ZONES.map((z) => ({ params: { zone: z.slug }, props: { z } }));
+}
+
+const { z } = Astro.props as { z: Zone };
+const ring = RINGS[z.ring];
+const ps = projectsIn(z.key);
+const province = provinceOf(z.key);
+const dossier = DOSSIERS.find((d) => d.zone === z.key);
+const signals = SIGNALS.filter((s) => s.zones.includes(z.key));
+const siblings = ZONES.filter((o) => o.ring === z.ring && o.key !== z.key);
+const origin = (Astro.site?.href ?? Astro.url.origin + '/').replace(/\/$/, '');
+const url = `${origin}${zoneUrl(z.key)}`;
+const summary = zoneSummary(z.key);
+
+const landlords = countBy(ps, (p) => p.group as string).map(([g, n]) => `${GROUPS[g]} (${n})`);
+const audiences = countBy(ps, (p) => p.segments).slice(0, 4).map(([s, n]) => `${SEGS[s]} (${n})`);
+const railNames = ps.filter((p) => p.link === 'direct').map((p) => p.name);
+const tourist = ps.filter((p) => p.segments.includes('tourist')).map((p) => p.name);
+const office = ps.filter((p) => p.segments.includes('office')).map((p) => p.name);
+const upcoming = ps.filter((p) => p.status !== 'open');
+const rentText = z.rent
+  ? `CBRE put average mall rent for the ${z.rent.area === 'CBD' ? 'CBD' : z.rent.area.toLowerCase()} at ฿${fmt(z.rent.thb)} per sqm per month in Q1 2026. That is a market average, not a quote: prime units in flagship malls usually price above it, and leases may be fixed rent, a share of sales, or the higher of the two.`
+  : 'CBRE publishes no average mall rent for this zone, so there is no public benchmark yet. Ask landlords for fixed rent, sales-share and service-charge terms side by side.';
+
+const faq = [
+  { q: `What is the average retail rent in ${z.name}?`, a: rentText },
+  { q: `Which malls and retail projects are in ${z.name}?`, a: `SpoonAsia maps ${ps.length} ${ps.length === 1 ? 'project' : 'projects'} in ${z.name}: ${listJoin(ps.map((p) => `${p.name} (${TYPES[p.type].name.toLowerCase()}${p.status !== 'open' ? `, ${STATUS[p.status].toLowerCase()}` : ''})`))}.` },
+  { q: `Which projects in ${z.name} have a direct rail link?`, a: railNames.length ? `${listJoin(railNames)} ${railNames.length === 1 ? 'has' : 'have'} a direct link to a BTS, MRT or rail station.` : `None of the projects we map in ${z.name} has a direct station link; access is mainly by road${ps.some((p) => p.link === 'walk') ? ', though some are within walking distance of a station' : ''}.` },
+  ...(tourist.length ? [{ q: `Where in ${z.name} do F&B brands reach tourists?`, a: `On our read, the projects with a strong tourist audience are ${listJoin(tourist)}.` }] : []),
+  ...(office.length ? [{ q: `Which ${z.name} projects serve office workers?`, a: `${listJoin(office)} draw weekday office trade — strong for coffee, lunch and grab-and-go, often quieter at weekends.` }] : []),
+];
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${url}#page`,
+    url,
+    name: `${z.name} retail locations for F&B`,
+    description: summary,
+    isPartOf: { '@id': `${origin}/#website` },
+    inLanguage: 'en',
+    about: {
+      '@type': 'Place',
+      name: `${z.name}, ${province}`,
+      containedInPlace: { '@type': 'Place', name: province === 'Bangkok' ? 'Bangkok, Thailand' : `${province}, Bangkok Metropolitan Region, Thailand` },
+      geo: { '@type': 'GeoCoordinates', latitude: z.lp[1], longitude: z.lp[0] },
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: ps.length,
+      itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${origin}${projectUrl(p)}` })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Locations', item: `${origin}/locations/` },
+      { '@type': 'ListItem', position: 2, name: z.name, item: url },
+    ],
+  },
+  { '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+];
+const hero = dossier ? `/images/locations/${dossier.img}.webp` : (ps[0] ? photosOf(ps[0])[0]?.src : undefined);
+---
+
+<BaseLayout
+  title={`${z.name} Retail Locations for F&B: ${ps.length} ${ps.length === 1 ? 'Project' : 'Projects'}, Rent & Landlords | SpoonAsia`}
+  description={summary.length > 158 ? `${summary.slice(0, 155).replace(/\s+\S*$/, '')}…` : summary}
+  image={hero}
+  jsonLd={jsonLd}
+  noindex={!zoneIndexable(z.key)}
+>
+  <article class="loc">
+    <div class="container-narrow">
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="/locations/">Locations</a></li>
+          <li><a href="/locations/#directory">Zones</a></li>
+          <li aria-current="page">{z.name}</li>
+        </ol>
+      </nav>
+
+      <p class="tag">▍ Zone file · <b>{ring.name}</b>{province !== 'Bangkok' && ` · ${province}`}</p>
+      <h1>{z.name}: where to open F&amp;B</h1>
+      <p class="answer">{summary}</p>
+
+      {dossier && (
+        <figure class="loc-hero">
+          <div class="frame"><img src={`/images/locations/${dossier.img}.webp`} alt={`${dossier.name}, Bangkok`} width="960" height="640" loading="eager" /></div>
+          <figcaption><a href={dossier.creditHref} target="_blank" rel="noopener">Photo: {dossier.credit}</a></figcaption>
+        </figure>
+      )}
+
+      <div class="h2k"><span class="k">At a glance</span><h2>{z.name} in numbers</h2></div>
+      <dl class="facts">
+        <dt>City ring</dt><dd>{ring.name} — {ring.blurb}</dd>
+        <dt>Province</dt><dd>{province}</dd>
+        <dt>Projects mapped</dt><dd>{ps.length}{upcoming.length ? ` (${upcoming.length} not yet fully open)` : ''}</dd>
+        <dt>Formats</dt><dd>{countBy(ps, (p) => p.type).map(([t, n]) => <span class="chip">{TYPES[t].name} · {n}</span>)}</dd>
+        <dt>Landlords</dt><dd>{landlords.join(' · ')}</dd>
+        <dt>Audience mix</dt><dd>{audiences.join(' · ')}</dd>
+        <dt>Direct rail link</dt><dd>{railNames.length} of {ps.length} projects</dd>
+        <dt>Rent benchmark</dt><dd>{z.rent ? <>฿{fmt(z.rent.thb)}/sqm/month · CBRE {z.rent.area} average, Q1 2026 (<a href={RENT_SOURCE.href} target="_blank" rel="noopener">source</a>)</> : <span class="muted">No public benchmark</span>}</dd>
+      </dl>
+
+      {dossier && (<>
+        <div class="h2k"><span class="k">SpoonAsia’s read · {dossier.tag}</span><h2>{dossier.name}</h2></div>
+        <p>{dossier.note}</p>
+      </>)}
+
+      <div class="h2k"><span class="k">The projects</span><h2>Retail projects in {z.name}</h2></div>
+      <table class="list">
+        <thead><tr><th>Project</th><th>Format</th><th>Landlord</th><th>Rail</th><th>Audience</th></tr></thead>
+        <tbody>
+          {ps.map((p) => (
+            <tr>
+              <td><a href={projectUrl(p)}>{p.name}</a>{p.status !== 'open' && <span class="muted"> · {STATUS[p.status]}</span>}</td>
+              <td data-l="Format">{TYPES[p.type].name}</td>
+              <td data-l="Landlord">{GROUPS[p.group as string]}</td>
+              <td data-l="Rail">{p.station ? `${p.station} · ${LINK[p.link as string]}` : '—'}</td>
+              <td data-l="Audience">{p.segments.map((s) => SEGS[s]).join(', ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <ul class="read" style="list-style:none;padding:0;margin-top:18px">
+        {ps.map((p) => { const f = profileOf(p); return f ? (<li style="margin:10px 0"><a href={projectUrl(p)}><b>{p.name}</b></a> — {f.about}</li>) : null; })}
+      </ul>
+
+      {signals.length > 0 && (<>
+        <div class="h2k"><span class="k">What’s changing</span><h2>Signals that could re-price {z.name}</h2></div>
+        {signals.map((s) => (
+          <div class="signal">
+            <span class="k">{s.tag}</span>
+            <h3>{s.name}</h3>
+            <p>{s.note}{s.src && <> <a href={s.src} target="_blank" rel="noopener">Source</a></>}</p>
+          </div>
+        ))}
+      </>)}
+
+      <div class="h2k"><span class="k">FAQ</span><h2>Questions operators ask about {z.name}</h2></div>
+      {faq.map((x, i) => (<details open={i === 0}><summary>{x.q}</summary><p>{x.a}</p></details>))}
+
+      {siblings.length > 0 && (<>
+        <div class="h2k"><span class="k">Compare</span><h2>Other {ring.name === 'CBD' ? 'CBD' : ring.name.toLowerCase()} zones</h2></div>
+        <p>{siblings.map((o, i) => (<>{i > 0 && ' · '}<a href={zoneUrl(o.key)}>{o.name}</a> <span class="muted">({projectsIn(o.key).length})</span></>))}</p>
+      </>)}
+
+      <div class="cta">
+        <span class="k">Penguin X — market entry</span>
+        <p>Shortlisting sites in {z.name}? Penguin X helps foreign F&amp;B brands compare locations, open landlord conversations and test the P&amp;L before signing.</p>
+        <a class="go" href="/penguin-x/">Request a location briefing →</a>
+      </div>
+
+      <p class="src">Project list and attributes are SpoonAsia’s draft, being checked with landlords. Rent benchmark: <a href={RENT_SOURCE.href} target="_blank" rel="noopener">{RENT_SOURCE.label}</a>. <a href="/locations/#map">Open the interactive map</a>.</p>
+    </div>
+  </article>
+</BaseLayout>

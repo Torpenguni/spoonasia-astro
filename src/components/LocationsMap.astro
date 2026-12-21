@@ -211,6 +211,7 @@
   import PROJ from '../data/locations/projects.json';
   import OWNER from '../data/locations/owner-photos.json';
 import PROFILES from '../data/locations/profiles.json';
+import { slugify } from '../lib/locations';
 
   type Proj = (typeof PROJ)[number];
   type ZoneKey = keyof typeof GEO.zones;
@@ -593,7 +594,9 @@ import PROFILES from '../data/locations/profiles.json';
   list.addEventListener('keydown', (e) => { const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-id]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectProj(+li.dataset.id!); } });
 
   const rentLine = (z: string) => { const r = zones[z]?.rent; return r ? `Zone avg ฿${fmt(r.thb)}/sqm/mo <span class="muted">(CBRE ${esc(r.area)}, Q1 2026)</span>` : '<span class="muted">No public benchmark yet</span>'; };
-  const dossierLink = (z: string) => { const d = DOSSIER[z]; return d ? `<a href="#zone-${d[1]}">${esc(d[0])} dossier</a>` : '<span class="muted">No zone note yet</span>'; };
+  // Every zone now has its own file page; the dossier card name is kept as the link text where one exists.
+  const zoneHref = (z: string) => `/locations/zones/${slugify(zones[z].name)}/`;
+  const dossierLink = (z: string) => { const d = DOSSIER[z]; return `<a href="${zoneHref(z)}">${esc(d ? `${d[0]} · ${zones[z].name}` : zones[z].name)} zone file</a>`; };
 
   type Photo = { thumb: string; src: string; page: string; author: string; license: string; licenseUrl: string; via?: string; note?: string };
   const ownerPhotos = (p: Proj): Photo[] => {
@@ -683,7 +686,7 @@ import PROFILES from '../data/locations/profiles.json';
         <dt>F&amp;B spec</dt><dd class="muted">Gas, hood, grease trap — phase 2</dd>
         <dt>Highlights</dt><dd>${p.tags.map((t) => `<span class="lm-tag">${esc(TAGS[t])}</span>`).join('') || '<span class="muted">—</span>'}</dd>
         <dt>Audience</dt><dd>${p.segments.map((t) => `<span class="lm-tag">${esc(SEGS[t])}</span>`).join('')}</dd>
-        <dt>Read</dt><dd>${p.file ? `<a href="/properties/${esc(p.file)}">Property file</a> · ` : ''}${dossierLink(z)}</dd>
+        <dt>Read</dt><dd><a href="/locations/${esc(p.slug)}/"><b>Full profile</b></a> · ${p.file ? `<a href="/properties/${esc(p.file)}">Property file</a> · ` : ''}${dossierLink(z)}</dd>
       </dl>
       ${profileSources(p)}
       <p style="margin:14px 0 0"><button type="button" class="lm-chip" id="lm-close">Close</button></p>`;

@@ -1,9 +1,25 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { ZONES, zoneIndexable } from './src/lib/locations.ts';
+
+// The public origin every canonical, sitemap and structured-data URL is built
+// from. Set SITE_URL in Railway once the custom domain points at this app;
+// until then the live Railway origin is the honest canonical.
+const SITE = (process.env.SITE_URL || 'https://spoonasia-astro-production.up.railway.app').replace(/\/$/, '');
+
+const NOINDEX = ZONES.filter((z) => !zoneIndexable(z.key)).map((z) => z.slug);
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://spoonasia.com',
+  site: SITE,
+  trailingSlash: 'ignore',
+  integrations: [
+    sitemap({
+      // Thin zone pages carry noindex; keep them out of the sitemap too.
+      filter: (page) => !/\/(admin|404)(\/|$)/.test(page) && !NOINDEX.some((slug) => page.includes(`/locations/zones/${slug}/`)),
+    }),
+  ],
   build: {
     inlineStylesheets: 'auto',
   },

@@ -396,6 +396,25 @@ a:focus-visible {
   margin: 0;
 }
 
+.sec-subtitle {
+  display: block;
+  font-size: clamp(17px, 1.9vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+.sec-dek {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin: 12px 0 0;
+}
+
 .sec-topics {
   display: flex;
   flex-wrap: wrap;

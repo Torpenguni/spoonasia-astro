@@ -25,7 +25,7 @@ const today = new Date().toLocaleDateString('en-US', {
       </button>
 
       <div class="masthead-left">
-        <span class="masthead-date">{today} · Bangkok</span>
+        <span class="masthead-date" data-masthead-date>{today} · Bangkok</span>
       </div>
 
       <a href="/" class="masthead-logo" aria-label="SpoonAsia home">
@@ -208,3 +208,12 @@ const today = new Date().toLocaleDateString('en-US', {
     .primary-nav-link { font-size: 12px; padding: 11px 12px; }
   }
 </style>
+
+<script>
+  // The page is built ahead of time, so the server-rendered date can be days old.
+  // Repaint it with today's date in Bangkok when the page loads.
+  const el = document.querySelector<HTMLElement>('[data-masthead-date]');
+  if (el) {
+    el.textContent = `${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Bangkok' })} · Bangkok`;
+  }
+</script>

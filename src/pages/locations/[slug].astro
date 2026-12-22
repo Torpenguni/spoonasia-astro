@@ -204,7 +204,7 @@ const hero = photos[0];
       <div class="cta">
         <span class="k">Penguin X — market entry</span>
         <p>Weighing {p.name} against other sites? Penguin X helps foreign F&amp;B brands shortlist locations, open landlord conversations and model the P&amp;L before the LOI.</p>
-        <a class="go" href="/penguin-x/">Request a location briefing →</a>
+        <a class="go" href={`/shortlist/?at=${encodeURIComponent(p.name)}`}>Request a location shortlist →</a>
       </div>
 
       {f?.sources?.length && (

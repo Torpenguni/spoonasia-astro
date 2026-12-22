@@ -50,9 +50,15 @@ const beatCards = categories
 
 <BaseLayout
   title="Market Analysis — SpoonAsia"
-  description="Long-form F&B investment analysis for the Thailand market. Unit economics, neighborhood alpha, market entry, and supplier intel — 3,000–4,000 word reports."
+  description="Long-form F&B investment analysis for the Thailand market. Unit economics, neighborhood alpha, market entry, and supplier intel."
 >
-  <SectionFront title="Market Analysis" topics={topics}>
+  <SectionFront title="Market Analysis" topics={topics.filter((t) => t.count > 0)}>
+    {!longRead && (
+      <div class="notice">
+        <div class="notice-label">Nothing published yet</div>
+        <p class="notice-text">Our first sourced reports are in progress. Until then, read the <a href="/properties">property files</a> and the <a href="/locations">Bangkok location map</a>.</p>
+      </div>
+    )}
 
     {lead && (
       <div class="hero">
@@ -124,7 +130,7 @@ const beatCards = categories
       <RailTopVideo />
     </Fragment>
 
-    <div slot="full" class="band close">
+    {beatCards.length > 0 && <div slot="full" class="band close">
       <div class="container">
         <div class="zone-label">Start with a beat</div>
         <div class="grid4">
@@ -139,7 +145,7 @@ const beatCards = categories
           ))}
         </div>
       </div>
-    </div>
+    </div>}
 
   </SectionFront>
 </BaseLayout>

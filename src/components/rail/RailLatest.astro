@@ -29,7 +29,7 @@ function age(d: Date): string {
   return days < 7 ? `${days} d` : `${Math.round(days / 7)} w`;
 }
 ---
-<div class="mod">
+{items.length > 0 && <div class="mod">
   <div class="mod-head">
     <h2>Latest</h2>
     <a href="/market-watch" class="mod-more">See all ↗</a>
@@ -42,4 +42,4 @@ function age(d: Date): string {
       </li>
     ))}
   </ul>
-</div>
+</div>}

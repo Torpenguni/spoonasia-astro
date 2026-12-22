@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextStep from '../../components/NextStep.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 type MWEntry = CollectionEntry<'market-watch'>;
@@ -28,6 +29,22 @@ const story = {
   date: entry.data.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
 };
 
+// Tells search and AI engines who wrote the piece, when, and who publishes it.
+const o = (Astro.site?.href ?? Astro.url.origin).replace(/\/$/, '');
+const articleLd = [{
+  '@type': 'NewsArticle',
+  '@id': `${o}/market-watch/${entry.slug}/#article`,
+  headline: entry.data.headline,
+  description: entry.data.dek,
+  articleSection: entry.data.tag,
+  datePublished: entry.data.date.toISOString(),
+  inLanguage: 'en',
+  author: { '@type': 'Person', name: 'Torpenguin' },
+  publisher: { '@id': `${o}/#org` },
+  mainEntityOfPage: `${o}/market-watch/${entry.slug}/`,
+  ...(entry.data.image ? { image: new URL(entry.data.image, o).href } : {}),
+}];
+
 const related = allEntries
   .filter((e) => e.slug !== entry.slug)
   .slice(0, 2)
@@ -42,6 +59,9 @@ const related = allEntries
 <BaseLayout
   title={`${story.headline} — SpoonAsia Market Watch`}
   description={story.dek}
+  type="article"
+  image={entry.data.image}
+  jsonLd={articleLd}
 >
   <section class="st-head">
     <div class="container-narrow">
@@ -72,7 +92,7 @@ const related = allEntries
         <div class="author-photo" aria-hidden="true"></div>
         <div class="author-body">
           <div class="author-name">Torpenguin</div>
-          <div class="author-creds">Founder · SpoonAsia · 8 years Thai F&B operations</div>
+          <div class="author-creds">Founder · SpoonAsia · 13 years in Thai F&B</div>
           <p class="author-bio">
             Founder of Penguin X, Bangkok. Decodes Thailand's F&B landscape for international investors. Writes on unit economics, neighborhood alpha, and the gap between pitch decks and operational reality.
           </p>
@@ -99,6 +119,7 @@ const related = allEntries
       </div>
     </section>
   )}
+  <NextStep />
 </BaseLayout>
 
 <style>

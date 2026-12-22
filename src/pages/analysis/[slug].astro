@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import NextStep from '../../components/NextStep.astro';
 import { categories, type Category } from '../../data/content';
 
 type ArticleEntry = CollectionEntry<'articles'>;
@@ -56,6 +57,24 @@ const related = !isCategory
       .filter((e) => e.slug !== article!.slug && e.data.category !== article!.category)
       .slice(0, 2)
       .map(flatten)
+  : [];
+
+// Tells search and AI engines who wrote the piece, when, and who publishes it.
+const o = (Astro.site?.href ?? Astro.url.origin).replace(/\/$/, '');
+const articleLd = entry
+  ? [{
+      '@type': 'Article',
+      '@id': `${o}/analysis/${entry.slug}/#article`,
+      headline: entry.data.title,
+      description: entry.data.dek,
+      articleSection: entry.data.tag,
+      datePublished: entry.data.date.toISOString(),
+      inLanguage: 'en',
+      author: { '@type': /desk|editorial/i.test(entry.data.author) ? 'Organization' : 'Person', name: entry.data.author },
+      publisher: { '@id': `${o}/#org` },
+      mainEntityOfPage: `${o}/analysis/${entry.slug}/`,
+      ...(entry.data.image ? { image: new URL(entry.data.image, o).href } : {}),
+    }]
   : [];
 
 // For non-flagship articles, render the markdown body
@@ -125,6 +144,9 @@ const sources = [
     ? `${category!.label} — SpoonAsia Analysis`
     : `${article!.title} — SpoonAsia Analysis`}
   description={isCategory ? category!.description : article!.dek}
+  type={isCategory ? 'website' : 'article'}
+  image={entry?.data.image}
+  jsonLd={articleLd}
 >
   {isCategory ? (
     <>
@@ -385,7 +407,7 @@ const sources = [
             <div class="author-photo" aria-hidden="true"></div>
             <div class="author-body">
               <div class="author-name">Torpenguin</div>
-              <div class="author-creds">Founder · SpoonAsia · 8 years Thai F&B operations</div>
+              <div class="author-creds">Founder · SpoonAsia · 13 years in Thai F&B</div>
               <p class="author-bio">
                 Founder of Penguin X, Bangkok. Decodes Thailand's F&B landscape for international investors. Writes on unit economics, neighborhood alpha, and the gap between pitch decks and operational reality.
               </p>
@@ -470,6 +492,7 @@ const sources = [
       )}
     </article>
   )}
+  {!isCategory && <NextStep />}
 </BaseLayout>
 
 <style>

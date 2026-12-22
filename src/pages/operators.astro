@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NextStep from '../components/NextStep.astro';
 import SectionFront from '../components/SectionFront.astro';
 import RailSignup from '../components/rail/RailSignup.astro';
 import RailPromo from '../components/rail/RailPromo.astro';
@@ -220,6 +221,7 @@ const topics = [
       <RailTopVideo />
     </Fragment>
 
+  <NextStep slot="full" />
   </SectionFront>
 </BaseLayout>
 

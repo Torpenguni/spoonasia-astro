@@ -6,7 +6,7 @@ tag: "Markets"
 author: "SpoonAsia Desk"
 date: 2026-05-12
 readTime: "7 min read"
-draft: false
+draft: true
 ---
 
 F&B vacancy at Bangkok's premium malls has reached its highest level since 2018, with EmQuartier, ICONSIAM, and Central Embassy each reporting double-digit turnover at the casual-dining tier.

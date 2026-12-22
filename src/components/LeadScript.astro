@@ -1,0 +1,70 @@
+---
+// Sends every <form data-lead="newsletter|shortlist|briefing"> on the site to
+// Supabase. Rendered once from BaseLayout.
+import { LEADS } from '../data/network';
+---
+<div hidden data-lead-config data-endpoint={LEADS.endpoint} data-key={LEADS.key} data-mail={LEADS.fallbackEmail}></div>
+
+<script>
+  const cfg = document.querySelector<HTMLElement>('[data-lead-config]')!.dataset;
+  const FIELDS = ['email', 'name', 'company', 'country', 'role', 'location', 'message'];
+  const done: Record<string, string> = {
+    newsletter: 'You are on the list. Thank you.',
+    shortlist: 'Request received. We will reply by email.',
+    briefing: 'Request received. We will reply by email.',
+  };
+
+  document.querySelectorAll<HTMLFormElement>('form[data-lead]').forEach((form) => {
+    const kind = form.dataset.lead!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const msg = document.createElement('p');
+    msg.className = 'lead-msg';
+    msg.setAttribute('role', 'status');
+    msg.setAttribute('aria-live', 'polite');
+    form.after(msg);
+    // Hidden field that only bots fill in.
+    const trap = Object.assign(document.createElement('input'), { name: 'website', type: 'text', tabIndex: -1, autocomplete: 'off', className: 'lead-trap' });
+    trap.setAttribute('aria-hidden', 'true');
+    form.append(trap);
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (trap.value || btn.disabled) return;
+      const data = new FormData(form);
+      const row: Record<string, string> = { site: 'spoonasia', kind, page: location.pathname.slice(0, 300) };
+      FIELDS.forEach((f) => { const v = String(data.get(f) ?? '').trim(); if (v) row[f] = v; });
+      if (document.referrer) row.referrer = document.referrer.split('?')[0].slice(0, 300);
+
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      let ok = false;
+      try {
+        const res = await fetch(cfg.endpoint!, {
+          method: 'POST',
+          headers: { apikey: cfg.key!, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify(row),
+        });
+        // 409: this address is already on the newsletter list.
+        ok = res.ok || (kind === 'newsletter' && res.status === 409);
+      } catch { /* offline: handled below */ }
+      btn.disabled = false;
+      btn.textContent = label;
+      msg.dataset.state = ok ? 'ok' : 'err';
+      msg.textContent = ok ? done[kind] : `That did not go through. Please try again, or email ${cfg.mail}.`;
+      if (ok) {
+        form.reset();
+        const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+        w.gtag?.('event', kind === 'newsletter' ? 'sign_up' : 'generate_lead', { method: kind, lead_type: kind });
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .lead-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .lead-msg { font-size: 13px; line-height: 1.5; margin-top: 10px; }
+  .lead-msg:empty { display: none; }
+  .lead-msg[data-state='ok'] { color: var(--up); }
+  .lead-msg[data-state='err'] { color: var(--down); }
+</style>

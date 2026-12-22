@@ -23,12 +23,12 @@ export interface Promo {
 
 export const promos: Promo[] = [
   {
-    eyebrow: 'SpoonAsia Events',
-    title: 'Bangkok F&B Investor Briefing',
-    when: 'Join us · 14 Nov 2026',
-    cta: 'Reserve a seat',
-    place: 'Sathorn',
-    href: '/penguin-x',
+    eyebrow: 'Penguin X',
+    title: 'Find the right Bangkok location for your restaurant',
+    when: 'Location shortlist',
+    cta: 'Send a request',
+    place: 'Bangkok',
+    href: '/shortlist/',
   },
 ];
 

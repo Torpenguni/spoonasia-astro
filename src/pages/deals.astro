@@ -61,31 +61,19 @@ const news = newsEntries.slice(0, 4).map((e) => ({
   date: fmt(e.data.date),
 }));
 
-// The watchlist. `figure` is only set where the note already carries the
-// number — nothing here is estimated.
-const watchlist = [
-  { type: 'Acquisition', name: 'Minor International eyes regional shabu category', note: 'Quiet diligence on at least two operators.', figure: 'Q3 2026', figureLabel: 'close target, rumored' },
-  { type: 'Fundraise', name: 'Bangkok specialty coffee chain in Series B talks', note: 'Singapore family office and a Japanese strategic on the cap table.', figure: '$8–12M', figureLabel: 'round size' },
-  { type: 'Exit', name: 'PE-backed bubble tea brand testing strategic buyers', note: 'Returns capped by post-2024 margin compression.', figure: '8 yr', figureLabel: 'hold period' },
-  { type: 'Joint Venture', name: 'Japanese udon chain × Thai mall operator', note: 'Master franchise structure under construction.', figure: '3', figureLabel: 'flagship slots' },
-];
-
-const [featured, ...situations] = watchlist;
-
-const topics = [
-  { label: 'Acquisition', count: 0 },
-  { label: 'Fundraise', count: 0 },
-  { label: 'Exit', count: 0 },
-  { label: 'Joint Venture', count: 0 },
-  { label: 'Deal News', href: '/market-watch/deals' },
-];
 ---
 
 <BaseLayout
   title="M&A & Deals — SpoonAsia"
   description="Thai F&B deal flow: acquisitions, fundraises, exits, joint ventures, and the structural shifts behind them."
 >
-  <SectionFront title="M&A & Deals" topics={topics}>
+  <SectionFront title="M&A & Deals">
+    {!lead && (
+      <div class="notice">
+        <div class="notice-label">Nothing published yet</div>
+        <p class="notice-text">We publish a deal once a named party or a filing confirms it. See who runs Thailand’s chains in <a href="/operators">Operators</a>.</p>
+      </div>
+    )}
 
     {lead && (
       <div class="hero">
@@ -100,22 +88,10 @@ const topics = [
           <div class="meta">{lead.date}</div>
         </article>
 
-        <article>
-          <div class="plate plate-tall" aria-hidden="true">
-            <span class="plate-figure">{featured.figure}<small>{featured.figureLabel}</small></span>
-            <span class="plate-type">{featured.type}</span>
-          </div>
-          <span class="kicker">Situation of the week</span>
-          <h2 class="hero-head second">{featured.name}</h2>
-          <p class="dek">{featured.note}</p>
-          <div class="meta">
-            Deal coverage launches Q3 2026 — alerts via <a href="/newsletter">The Dispatch</a>.
-          </div>
-        </article>
       </div>
     )}
 
-    <div class="feed">
+    {feed.length > 0 && <div class="feed">
       <div class="roster-head">
         <h2>From the desk</h2>
         <span class="roster-count">{feed.length} reports</span>
@@ -129,38 +105,17 @@ const topics = [
           </li>
         ))}
       </ul>
-    </div>
+    </div>}
 
     <Fragment slot="rail">
       <RailSignup />
       <RailPromo section="deals" />
-      <RailMovers title="Possible acquirers" limit={5} />
+      <RailMovers title="Listed F&B movers" limit={5} />
     </Fragment>
 
     <Fragment slot="full">
 
-      <section class="band deal-band">
-        <div class="container">
-          <div class="roster-head">
-            <h2>Live situations</h2>
-            <span class="roster-count">{situations.length} on the watchlist</span>
-          </div>
-          <div class="grid3 deal-grid situations">
-            {situations.map((w) => (
-              <article>
-                <div class="plate plate-wide" aria-hidden="true">
-                  <span class="plate-figure">{w.figure}<small>{w.figureLabel}</small></span>
-                  <span class="plate-type">{w.type}</span>
-                </div>
-                <h3>{w.name}</h3>
-                <p class="dek">{w.note}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="band deal-band">
+      {capital.length > 0 && <section class="band deal-band">
         <div class="container">
           <div class="roster-head">
             <h2>Reading the capital</h2>
@@ -178,13 +133,13 @@ const topics = [
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
-      <section class="band deal-band last">
+      {news.length > 0 && <section class="band deal-band last">
         <div class="container">
           <div class="roster-head">
             <h2>Deal news</h2>
-            <a href="/market-watch/deals" class="roster-more">All deal news →</a>
+            <a href="/market-watch" class="roster-more">All news →</a>
           </div>
           <div class="grid4 deal-grid">
             {news.map((n) => (
@@ -196,7 +151,7 @@ const topics = [
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
     </Fragment>
 

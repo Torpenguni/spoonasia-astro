@@ -23,14 +23,6 @@ const stories = entries.map((e) => ({
 
 const [lead, second, ...rest] = stories;
 
-const topics = [
-  { label: 'Daily Brief', href: '/market-watch/daily' },
-  { label: 'Weekly Wrap', href: '/market-watch/weekly' },
-  { label: 'Deals', href: '/market-watch/deals' },
-  { label: 'Market Entry', href: '/market-watch/market-entry' },
-  { label: 'Operators', href: '/market-watch/operators' },
-];
-
 // Data Point band — the same feed the ticker runs on, ranked by the size of
 // the move. Nothing here is written by hand.
 const { tickers, asOf, live } = await loadTickers();
@@ -56,7 +48,13 @@ const fromAnalysis = articleEntries.slice(0, 4).map((e) => ({
   title="News — SpoonAsia"
   description="Quick takes on Thai F&B. News, observations, and short analysis. Faster than Analysis, shorter than a report."
 >
-  <SectionFront title="News" topics={topics}>
+  <SectionFront title="News">
+    {!lead && (
+      <div class="notice">
+        <div class="notice-label">Nothing published yet</div>
+        <p class="notice-text">Our first sourced stories are in progress. Until then, see the <a href="/locations">Bangkok location map</a> and <a href="/operators">operator profiles</a>.</p>
+      </div>
+    )}
 
     {lead && (
       <div class="hero">
@@ -120,7 +118,7 @@ const fromAnalysis = articleEntries.slice(0, 4).map((e) => ({
             rather than direction. The board refreshes every 15 minutes.
           </p>
           <div class="meta">
-            <a href="/data">Full ticker table →</a>
+            <a href="/supplier-intel">Supplier board →</a>
           </div>
         </div>
       </div>
@@ -132,7 +130,7 @@ const fromAnalysis = articleEntries.slice(0, 4).map((e) => ({
       <RailMovers />
     </Fragment>
 
-    <div slot="full" class="band close">
+    {fromAnalysis.length > 0 && <div slot="full" class="band close">
       <div class="container">
         <div class="zone-label">From Market Analysis</div>
         <div class="grid4">
@@ -147,7 +145,7 @@ const fromAnalysis = articleEntries.slice(0, 4).map((e) => ({
           ))}
         </div>
       </div>
-    </div>
+    </div>}
 
   </SectionFront>
 </BaseLayout>

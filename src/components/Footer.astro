@@ -1,22 +1,29 @@
 ---
+import { network } from '../data/network';
+import { isPaused } from '../lib/published.mjs';
+
 const currentYear = new Date().getFullYear();
 
 const footerSections = [
   {
-    title: 'Editorial',
+    title: 'Explore',
     links: [
+      { label: 'Bangkok Locations', href: '/locations' },
+      { label: 'Operators', href: '/operators' },
+      { label: 'Supplier Intel', href: '/supplier-intel' },
       { label: 'Analysis', href: '/analysis' },
       { label: 'Videos', href: '/videos' },
       { label: 'Market Watch', href: '/market-watch' },
       { label: 'Property Files', href: '/properties' },
-    ],
+    ].filter((l) => !isPaused(l.href)),
   },
   {
     title: 'Company',
     links: [
       { label: 'About', href: '/about' },
       { label: 'Events', href: '/events' },
-      { label: 'Penguin X', href: '/penguin-x' },
+      { label: 'Work with us', href: '/penguin-x' },
+      { label: 'Location shortlist', href: '/shortlist/' },
       { label: 'Contact', href: '/contact' },
     ],
   },
@@ -28,6 +35,10 @@ const footerSections = [
       { label: 'Newsletter', href: '/newsletter' },
     ],
   },
+  {
+    title: 'Penguin X network',
+    links: network.map((n) => ({ label: n.label, href: n.href, external: true })),
+  },
 ];
 ---
 
@@ -38,12 +49,13 @@ const footerSections = [
       <div class="cols sa-newsletter">
         <div>
           <div class="section-tag sa-kicker">The Dispatch</div>
-          <h2 class="sa-newsletter-head">F&B intelligence on Asia, every Sunday.</h2>
+          <h2 class="sa-newsletter-head">Thailand F&B intelligence in your inbox.</h2>
         </div>
         <div>
-          <form class="sa-newsletter-form" onsubmit="event.preventDefault()">
+          <form class="sa-newsletter-form" data-lead="newsletter" method="post">
             <input
               type="email"
+              name="email"
               placeholder="your@email.com"
               class="sa-newsletter-input"
               aria-label="Email address"
@@ -52,8 +64,8 @@ const footerSections = [
             <button type="submit" class="sa-newsletter-submit">Subscribe</button>
           </form>
           <p class="sa-newsletter-note">
-            Unit economics, neighborhood alpha, and the gaps in pitch decks. Read by
-            operators across SG · JP · KR · UK · CN.
+            Bangkok locations, operators and suppliers, for brands and investors
+            looking at Thailand. Free, unsubscribe anytime.
           </p>
         </div>
       </div>
@@ -68,7 +80,7 @@ const footerSections = [
           <p class="sa-footer-tagline">
             Decoding Thailand's F&B landscape for international investors, suppliers, and operators.
           </p>
-          <div class="sa-footer-origin">A Torpenguin publication · Bangkok</div>
+          <div class="sa-footer-origin">Published by Penguin X · Bangkok</div>
         </div>
 
         {footerSections.map(section => (
@@ -174,7 +186,7 @@ const footerSections = [
   }
 
   .sa-footer-main {
-    grid-template-columns: 1.6fr repeat(3, 1fr);
+    grid-template-columns: 1.5fr repeat(4, 1fr);
     padding: 32px 0;
   }
 

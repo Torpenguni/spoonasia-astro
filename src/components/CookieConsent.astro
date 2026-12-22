@@ -1,0 +1,52 @@
+---
+// Measurement is off until PUBLIC_GA_ID (GA4, e.g. G-XXXXXXX) is set in Railway,
+// and then only runs for visitors who accept. Without an ID nothing renders.
+const id = import.meta.env.PUBLIC_GA_ID ?? '';
+---
+{id && (
+  <section class="ck" data-consent data-ga={id} aria-label="Cookie choice" hidden>
+    <p>May we use cookies to see which pages are read? The site works the same either way. <a href="/privacy">Privacy</a></p>
+    <div>
+      <button type="button" data-answer="no">Decline</button>
+      <button type="button" data-answer="yes" class="yes">Accept</button>
+    </div>
+  </section>
+)}
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-consent]');
+  if (card) {
+    const KEY = 'sa-consent';
+    const KEEP = 180 * 864e5;
+    const start = () => {
+      const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      w.gtag('js', new Date());
+      w.gtag('config', card.dataset.ga);
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(card.dataset.ga!)}`;
+      document.head.append(s);
+    };
+    let saved: { a: string; t: number } | null = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* storage blocked: ask again */ }
+    const answer = saved && Date.now() - saved.t < KEEP ? saved.a : null;
+    if (answer === 'yes') start();
+    if (!answer) card.hidden = false;
+    card.querySelectorAll<HTMLButtonElement>('[data-answer]').forEach((b) => b.addEventListener('click', () => {
+      try { localStorage.setItem(KEY, JSON.stringify({ a: b.dataset.answer, t: Date.now() })); } catch { /* ditto */ }
+      card.hidden = true;
+      if (b.dataset.answer === 'yes') start();
+    }));
+  }
+</script>
+
+<style>
+  .ck { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; max-width: 560px; padding: 16px 18px; background: var(--paper-pure); border: 1px solid var(--rule-hard); font-size: 13px; line-height: 1.5; }
+  .ck a { text-decoration: underline; }
+  .ck div { display: flex; gap: 10px; margin-top: 12px; }
+  .ck button { font: 500 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+  .ck .yes { background: var(--ink); color: var(--paper); }
+</style>

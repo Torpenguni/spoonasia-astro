@@ -3,72 +3,40 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const bullets = [
   {
-    head: 'Sunday morning analysis',
-    body: 'One thing worth your time. Unit economics, a neighborhood read, or a pitch-deck assumption worth questioning.',
+    head: 'Where to open',
+    body: 'Bangkok zones and retail projects worth a look, with the rent benchmark and the source.',
   },
   {
-    head: 'Monthly intelligence brief',
-    body: 'Market shifts and data points across Bangkok, Tokyo, and Singapore. Compact format, dense signal.',
+    head: 'Who is moving',
+    body: 'What Thailand’s restaurant groups and suppliers are doing, from filings and public reports.',
   },
   {
-    head: 'Member-only Analysis reports',
-    body: 'Exclusive long-form analysis released to subscribers first. The reports that do not make it onto the public site.',
-  },
-];
-
-const pastIssues = [
-  {
-    date: '11 May 2026',
-    headline: "Bangkok rent is up 12%. Three concepts that survive it.",
-    desc: 'CBRE Q1 numbers and the three operator playbooks that still clear the math.',
-    slug: 'issue-bangkok-rent-12-percent',
-  },
-  {
-    date: '04 May 2026',
-    headline: 'Why Ari is winning, in one chart.',
-    desc: 'The neighborhood rent curve that explains why independents outperform chains in the same zone.',
-    slug: 'issue-ari-winning-chart',
-  },
-  {
-    date: '20 Apr 2026',
-    headline: 'Three foreign coffee chains, three outcomes.',
-    desc: 'Same capital, same brand strength, different rent burden. The story is in the lease terms.',
-    slug: 'issue-three-coffee-chains',
-  },
-  {
-    date: '13 Apr 2026',
-    headline: 'Tokyo standing bars and what Bangkok can learn.',
-    desc: 'High-density F&B economics from Shimbashi. Why the format does not travel cleanly.',
-    slug: 'issue-tokyo-standing-bars',
-  },
-  {
-    date: '06 Apr 2026',
-    headline: 'Singapore family offices and Thai F&B exposure.',
-    desc: 'Where lifestyle capital is flowing in 2026. Five themes worth tracking.',
-    slug: 'issue-singapore-family-offices',
+    head: 'Where to meet',
+    body: 'Trade shows and Penguin X events where foreign brands can meet Thai restaurant owners.',
   },
 ];
 ---
 
 <BaseLayout
   title="The Dispatch — SpoonAsia Newsletter"
-  description="F&B intelligence on Asia, every Sunday. Unit economics, neighborhood alpha, and the gaps in pitch decks. Free."
+  description="Bangkok locations, restaurant operators, suppliers and events, by email, for brands and investors looking at Thailand. Free."
 >
   <section class="news-hero">
     <div class="container-narrow">
       <div class="section-tag">▍ The Dispatch</div>
       <h1 class="news-title">
-        F&B intelligence on Asia, every <em>Sunday</em>
+        Thailand F&B intelligence in your <em>inbox</em>
       </h1>
       <p class="news-dek">
         <em>
-          Unit economics, neighborhood alpha, and the gaps in pitch decks. Free.
+          Bangkok locations, operators, suppliers and events. Free.
         </em>
       </p>
 
-      <form class="news-form" onsubmit="event.preventDefault()">
+      <form class="news-form" data-lead="newsletter" method="post">
         <input
           type="email"
+          name="email"
           class="news-input"
           placeholder="your@email.com"
           aria-label="Email address"
@@ -77,7 +45,7 @@ const pastIssues = [
         <button type="submit" class="news-btn">Subscribe →</button>
       </form>
       <p class="news-readers">
-        Read by operators across SG · JP · KR · UK · CN
+        Unsubscribe anytime
       </p>
     </div>
   </section>
@@ -104,28 +72,6 @@ const pastIssues = [
     </div>
   </section>
 
-  <section class="news-archive">
-    <div class="container-narrow">
-      <div class="sec-head">
-        <div class="section-tag">▍ Past issues</div>
-      </div>
-
-      <ul class="issue-list">
-        {
-          pastIssues.map((issue) => (
-            <li class="issue-item">
-              <a href="#" class="issue-link">
-                <div class="issue-date">{issue.date}</div>
-                <h3 class="issue-h">{issue.headline}</h3>
-                <p class="issue-desc">{issue.desc}</p>
-                <div class="issue-cta">Read past issue →</div>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>

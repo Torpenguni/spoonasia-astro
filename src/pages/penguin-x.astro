@@ -1,208 +1,61 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { PENGUINX } from '../data/network';
 
+// The same services, under the same names, as penguinx.co. Details live there;
+// this page only helps a SpoonAsia reader pick one. Keep the two in step.
+const S = `${PENGUINX}/services`;
 const services = [
-  {
-    num: '01',
-    head: 'Unit Economics Audit',
-    body: 'We tear apart your pro forma against Thai cost structure and dwell-time data. The output is a P&L that maps to operational reality, not Singapore comparables.',
-  },
-  {
-    num: '02',
-    head: 'Neighborhood Selection',
-    body: 'Where does your concept actually work in Bangkok? We map nine neighborhoods against your unit economics, rent burden tolerance, and customer-intent profile.',
-  },
-  {
-    num: '03',
-    head: 'Partner Introductions',
-    body: 'The right Thai operating partner is the difference between a clean entry and a 24-month bleed. We make selective introductions from a network built over 8 years of operations.',
-  },
-  {
-    num: '04',
-    head: 'Market Entry Strategy',
-    body: 'A decision document that says what to do, in what order, with what capital. We end with go / no-go / wait clarity, not a 60-slide deck.',
-  },
-];
-
-const process = [
-  { num: '01', label: 'Brief', body: '90-minute call. You walk us through the concept, the markets you have considered, and the constraints.' },
-  { num: '02', label: 'Field Work', body: '2–6 weeks on the ground in Bangkok. We walk locations, interview operators, and run the numbers.' },
-  { num: '03', label: 'Analysis', body: 'We build the model, the neighborhood comparison, and the partner shortlist offline. No status decks in between.' },
-  { num: '04', label: 'Decision Document', body: 'A 12–20 page document plus working model. One read and you know what to do next.' },
-];
-
-const work = [
-  {
-    client: 'Singapore-based coffee chain',
-    engagement: 'Market Entry Audit · 2025',
-    outcome: 'Recommended postponing Bangkok entry for 6 months and switching from Sukhumvit flagship to Ari pilot. Client signed Ari lease in Q4 2025.',
-  },
-  {
-    client: 'Japanese specialty F&B operator',
-    engagement: 'Neighborhood Selection · 2024',
-    outcome: 'Mapped 11 Bangkok zones against client unit economics. Identified 3 viable locations. Two are now open and tracking ahead of pro forma.',
-  },
-  {
-    client: 'European family office',
-    engagement: 'Full Advisory · 2024–25',
-    outcome: 'Built thesis for ASEAN F&B portfolio focused on Thai operator partnerships. Five investments completed; all five tracking above plan at 18 months.',
-  },
-];
-
-const tiers = [
-  {
-    name: 'Brief Consult',
-    price: '$5K',
-    desc: 'One 90-minute working session plus written follow-up. Use for a specific question or a go / no-go on a concept.',
-  },
-  {
-    name: 'Market Entry Audit',
-    price: '$15K–25K',
-    desc: 'Full unit economics review, neighborhood selection, and decision document. 4–6 week engagement. The most common starting point.',
-  },
-  {
-    name: 'Full Advisory',
-    price: '$40K+',
-    desc: 'Retainer engagement including partner introductions, lease review, and ongoing decision support. Custom-scoped.',
-  },
+  { head: 'Business Matching', body: 'Meet distributors, franchisees and investors in Thailand.', href: `${S}/partner-matching.html` },
+  { head: 'Market Testing', body: 'Put your product in front of Thai restaurant owners before you commit.', href: `${S}/market-testing.html` },
+  { head: 'Exhibit & Meet', body: 'Take a booth at restaurant and café events and talk to owners face to face.', href: `${S}/exhibit-and-meet.html` },
+  { head: 'Franchise Growth', body: 'Reach people who are ready to buy a franchise.', href: `${S}/franchise-growth.html` },
+  { head: 'Brand Storytelling', body: 'Content for restaurant owners, made with Torpenguin.', href: `${S}/brand-storytelling.html` },
+  { head: 'Co-host Seminars', body: 'Teach a topic you know well to a room of Thai restaurant owners.', href: `${S}/co-host-seminars.html` },
+  { head: 'Team Training', body: 'Train your sales team to sell to restaurants.', href: `${S}/team-training.html` },
+  { head: 'Location shortlist', body: 'Tell us your concept and get Bangkok zones and projects worth a site visit.', href: '/shortlist/' },
 ];
 ---
 
 <BaseLayout
-  title="Penguin X — Advisory · SpoonAsia"
-  description="Ground-truth due diligence for Thai market entry. Unit economics audits, neighborhood selection, and partner introductions for international F&B operators."
+  title="Work With Penguin X in Thailand | SpoonAsia"
+  description="Penguin X, the publisher of SpoonAsia, helps foreign F&B brands and suppliers enter Thailand: business matching, market testing, events, franchise growth and location shortlists."
 >
   <section class="px-hero">
     <div class="container-narrow">
-      <div class="section-tag">▍ Penguin X — Advisory</div>
-      <h1 class="px-h1">
-        Ground-truth due diligence for <em>Thai market entry</em>
-      </h1>
+      <h1 class="px-h1">Enter Thailand’s restaurant market with Penguin X</h1>
       <p class="px-dek">
-        <em>
-          For international F&B operators, suppliers, and investors evaluating Thailand.
-          We help you see what the local broker can't show you and the consultancy won't tell you.
-        </em>
+        Penguin X publishes SpoonAsia and runs events, media and education for Thai restaurant owners.
+        Foreign brands, suppliers and investors use that network to test, sell and find partners here.
       </p>
-      <a href="#contact" class="px-cta-btn">Request a Briefing →</a>
+      <a href="#contact" class="px-cta-btn">Send an enquiry</a>
     </div>
   </section>
 
   <section class="px-services">
     <div class="container">
-      <div class="sec-head">
-        <div class="section-tag">▍ What we do</div>
-      </div>
+      <div class="sec-head"><h2 class="section-tag">How we can help</h2></div>
       <div class="svc-grid">
-        {
-          services.map((s) => (
+        {services.map((s) => {
+          const out = s.href.startsWith('http');
+          return (
             <article class="svc-card">
-              <div class="svc-num">{s.num}</div>
               <h3 class="svc-head">{s.head}</h3>
               <p class="svc-body">{s.body}</p>
+              <a class="svc-more" href={s.href} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}>{out ? 'Details on penguinx.co ↗' : 'Request a shortlist →'}</a>
             </article>
-          ))
-        }
+          );
+        })}
       </div>
-    </div>
-  </section>
-
-  <section class="px-process">
-    <div class="container">
-      <div class="sec-head">
-        <div class="section-tag">▍ How engagements work</div>
-      </div>
-      <ol class="proc-row">
-        {
-          process.map((p) => (
-            <li class="proc-step">
-              <div class="proc-num">{p.num}</div>
-              <div class="proc-label">{p.label}</div>
-              <p class="proc-body">{p.body}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="px-work">
-    <div class="container">
-      <div class="sec-head">
-        <div class="section-tag">▍ Selected work</div>
-        <p class="sec-note">
-          Engagements are confidential. Client identities are not disclosed.
-        </p>
-      </div>
-      <div class="work-grid">
-        {
-          work.map((w) => (
-            <article class="work-card">
-              <div class="work-client">{w.client}</div>
-              <div class="work-eng">{w.engagement}</div>
-              <p class="work-outcome">{w.outcome}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="px-pricing">
-    <div class="container">
-      <div class="sec-head">
-        <div class="section-tag">▍ Pricing</div>
-        <h2 class="px-pricing-h">Engagements typically begin at $5K.</h2>
-      </div>
-      <div class="tier-grid">
-        {
-          tiers.map((t) => (
-            <div class="tier-card">
-              <div class="tier-price">{t.price}</div>
-              <div class="tier-name">{t.name}</div>
-              <p class="tier-desc">{t.desc}</p>
-            </div>
-          ))
-        }
-      </div>
+      <p class="px-all">See past projects and clients at <a href={`${PENGUINX}/#work`} target="_blank" rel="noopener">penguinx.co ↗</a></p>
     </div>
   </section>
 
   <section class="px-contact" id="contact">
     <div class="container-narrow">
-      <div class="sec-head">
-        <div class="section-tag">▍ Request a Briefing</div>
-        <p class="sec-note">We respond within 48 hours.</p>
-      </div>
-
-      <form class="contact-form" onsubmit="event.preventDefault()">
-        <div class="form-row">
-          <label class="form-field">
-            <span class="form-label">Name</span>
-            <input type="text" name="name" class="form-input" required />
-          </label>
-          <label class="form-field">
-            <span class="form-label">Email</span>
-            <input type="email" name="email" class="form-input" required />
-          </label>
-        </div>
-        <div class="form-row">
-          <label class="form-field">
-            <span class="form-label">Company</span>
-            <input type="text" name="company" class="form-input" />
-          </label>
-          <label class="form-field">
-            <span class="form-label">Country</span>
-            <input type="text" name="country" class="form-input" />
-          </label>
-        </div>
-        <label class="form-field form-field-full">
-          <span class="form-label">Brief description</span>
-          <textarea name="brief" rows="5" class="form-textarea" placeholder="What concept, what markets, what stage."></textarea>
-        </label>
-        <button type="submit" class="form-submit">Request Briefing →</button>
-        <p class="form-note">We respond within 48 hours.</p>
-      </form>
+      <div class="sec-head"><h2 class="section-tag">Send an enquiry</h2></div>
+      <LeadForm kind="briefing" submit="Send enquiry" messageLabel="What do you want to do in Thailand?" messageHint="Your product or concept, the stage you are at, and what you need" />
     </div>
   </section>
 </BaseLayout>
@@ -314,210 +167,21 @@ const tiers = [
     color: var(--ink-soft);
   }
 
-  /* ========== PROCESS ========== */
-  .px-process {
-    padding: 56px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .proc-row {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 28px;
-  }
-  .proc-step {
-    border-top: 1px solid var(--rule-hard);
-    padding-top: 16px;
-  }
-  .proc-num {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    margin-bottom: 10px;
-  }
-  .proc-label {
-    font-family: var(--font-sans);
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 10px;
-  }
-  .proc-body {
-    font-family: var(--font-serif);
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-  }
-
-  /* ========== WORK ========== */
-  .px-work {
-    padding: 56px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-  .work-card {
-    background: var(--paper-warm);
-    padding: 24px;
-    border-left: 2px solid var(--accent);
-  }
-  .work-client {
-    font-family: var(--font-sans);
-    font-size: 17px;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 8px;
-    letter-spacing: -0.01em;
-  }
-  .work-eng {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-  .work-outcome {
-    font-family: var(--font-serif);
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-
-  /* ========== PRICING ========== */
-  .px-pricing {
-    padding: 56px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .px-pricing-h {
-    font-family: var(--font-sans);
-    font-size: clamp(26px, 3vw, 34px);
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    margin: 0;
-  }
-  .tier-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-  .tier-card {
-    border-top: 1px solid var(--rule);
-    padding: 24px 0;
-  }
-  .tier-price {
-    font-family: var(--font-mono);
-    font-size: 28px;
-    color: var(--accent);
-    margin-bottom: 10px;
-  }
-  .tier-name {
-    font-family: var(--font-sans);
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 14px;
-  }
-  .tier-desc {
-    font-family: var(--font-serif);
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-
   /* ========== CONTACT FORM ========== */
   .px-contact {
     padding: 56px 0 96px;
   }
-  .contact-form {
-    margin-top: 8px;
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 16px;
-  }
-  .form-field {
-    display: block;
-  }
-  .form-field-full {
-    margin-bottom: 24px;
-  }
-  .form-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 8px;
-  }
-  .form-input,
-  .form-textarea {
-    width: 100%;
-    font-family: var(--font-serif);
-    font-size: 16px;
-    padding: 12px 14px;
-    border: 1px solid var(--rule);
-    background: var(--paper);
-    color: var(--ink);
-    outline: none;
-    transition: border-color 0.15s ease;
-  }
-  .form-textarea {
-    resize: vertical;
-    min-height: 120px;
-  }
-  .form-input:focus,
-  .form-textarea:focus { border-color: var(--ink); }
-  .form-input::placeholder,
-  .form-textarea::placeholder { color: var(--ink-faint); }
-
-  .form-submit {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 14px 24px;
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
-  .form-submit:hover {
-    background: var(--accent);
-  }
-  .form-note {
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
+  .svc-head a:hover { color: var(--accent); }
+  .svc-more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--accent); }
+  .px-all { margin-top: 36px; font-size: 15px; }
+  .px-all a { text-decoration: underline; }
 
   /* ========== RESPONSIVE ========== */
   @media (max-width: 900px) {
     .px-hero { padding: 48px 0 40px; }
-    .svc-grid,
-    .work-grid,
-    .tier-grid {
+    .svc-grid {
       grid-template-columns: 1fr;
       gap: 24px;
     }
-    .proc-row {
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .form-row { grid-template-columns: 1fr; }
   }
 </style>

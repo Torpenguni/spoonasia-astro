@@ -4,6 +4,7 @@ import SectionFront from '../components/SectionFront.astro';
 import RailSignup from '../components/rail/RailSignup.astro';
 import RailPromo from '../components/rail/RailPromo.astro';
 import RailMovers from '../components/rail/RailMovers.astro';
+import NextStep from '../components/NextStep.astro';
 import { loadTickers, SYMBOLS } from '../lib/tickers';
 
 // The supplier board: every listed Thai company in our coverage that sells
@@ -19,7 +20,7 @@ const board = SYMBOLS.filter((s) => s.group === 'supplier').map((s) => ({
 
 // Editorial pipeline — what the desk is researching, not what is published.
 const watchlist = [
-  { tag: 'Importers', name: 'The Thai specialty coffee duopoly', note: 'Two firms control 78% of single-origin bean flow. Volume share, origin breakdown, exclusive estate relationships.' },
+  { tag: 'Importers', name: 'Who imports Thailand’s specialty coffee', note: 'Who imports specialty beans into Thailand, from which origins, and how cafés buy.' },
   { tag: 'Distribution', name: 'Cold-chain operators serving Bangkok F&B', note: 'Who moves dairy, seafood, frozen proteins. Reliability scores by zone, capacity constraints, pricing transparency.' },
   { tag: 'Packaging', name: 'Sustainable F&B packaging — supply vs hype', note: 'PLA, sugarcane bagasse, mushroom mycelium — which are actually shipping at scale to Thai operators.' },
   { tag: 'Equipment', name: 'Kitchen equipment imports — Japan vs Italy vs Thai-made', note: 'Lead times, service network coverage, total cost of ownership across the three main supplier origins.' },
@@ -50,8 +51,8 @@ const topics = [
         Every listed Thai company in our coverage that sells into a kitchen,
         priced off the same feed as the ticker. Coverage runs the whole chain
         behind the service sector — importers, distributors, equipment, and
-        the OEM plants that manufacture for the chains. Written coverage
-        launches Q3 2026 — the research pipeline is below the board.
+        the OEM plants that manufacture for the chains. The topics we are
+        researching next are below the board.
       </p>
     </div>
 
@@ -104,6 +105,8 @@ const topics = [
       <RailPromo section="supplier-intel" />
       <RailMovers group="supplier" title="Supplier movers" />
     </Fragment>
+
+    <NextStep slot="full" title="Selling to Thai restaurants" />
 
   </SectionFront>
 </BaseLayout>

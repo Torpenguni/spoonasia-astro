@@ -3,6 +3,9 @@ import '../styles/global.css';
 import Ribbon from '../components/Ribbon.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import LeadScript from '../components/LeadScript.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import { isPaused } from '../lib/published.mjs';
 
 interface Props {
   title: string;
@@ -35,7 +38,7 @@ const graph = [
     url: `${origin}/`,
     logo: `${origin}/logo.svg`,
     description: 'F&B business intelligence on Thailand and Asia — market news, deals, operator stories and location data — published with Penguin X.',
-    parentOrganization: { '@type': 'Organization', name: 'Penguin X Co., Ltd.', url: 'https://penguinx.co' },
+    parentOrganization: { '@type': 'Organization', name: 'Penguin X Co., Ltd.', url: 'https://www.penguinx.co/', '@id': 'https://www.penguinx.co/#organization' },
   },
   {
     '@type': 'WebSite',
@@ -58,7 +61,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+  <meta name="robots" content={noindex || isPaused(Astro.url.pathname) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   <link rel="sitemap" href="/sitemap-index.xml" />
 
   <meta property="og:title" content={title} />
@@ -89,5 +92,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <slot />
     <Footer />
   </div>
+  <LeadScript />
+  <CookieConsent />
 </body>
 </html>

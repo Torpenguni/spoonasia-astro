@@ -161,7 +161,7 @@ const hero = dossier ? `/images/locations/${dossier.img}.webp` : (ps[0] ? photos
       <div class="cta">
         <span class="k">Penguin X — market entry</span>
         <p>Shortlisting sites in {z.name}? Penguin X helps foreign F&amp;B brands compare locations, open landlord conversations and test the P&amp;L before signing.</p>
-        <a class="go" href="/penguin-x/">Request a location briefing →</a>
+        <a class="go" href={`/shortlist/?at=${encodeURIComponent(z.name)}`}>Request a location shortlist →</a>
       </div>
 
       <p class="src">Project list and attributes are SpoonAsia’s draft, being checked with landlords. Rent benchmark: <a href={RENT_SOURCE.href} target="_blank" rel="noopener">{RENT_SOURCE.label}</a>. <a href="/locations/#map">Open the interactive map</a>.</p>

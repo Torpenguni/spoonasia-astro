@@ -6,7 +6,7 @@ tag: "Operators"
 author: "SpoonAsia Editorial"
 date: 2026-05-07
 readTime: "10 min read"
-draft: false
+draft: true
 ---
 
 Cloud kitchens — the post-pandemic darling of Thai F&B — are facing the first sustained slowdown in their category since the format took hold in 2019.

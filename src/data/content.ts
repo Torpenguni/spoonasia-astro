@@ -92,7 +92,7 @@ export const categories: Category[] = [
   {
     slug: 'torpenguin',
     label: "Torpenguin's Take",
-    description: 'First-person reads from eight years of operating Thai F&B. The patterns I see, the calls I\'m making, and where I think I\'m wrong.',
+    description: 'First-person reads from 13 years in Thai F&B. The patterns I see, the calls I\'m making, and where I think I\'m wrong.',
   },
 ];
 

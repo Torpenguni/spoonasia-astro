@@ -208,3 +208,19 @@ To delete permanently: remove the .md file from `src/content/<collection>/`, com
 - **Schema question:** check `src/content/config.ts` (the source of truth for fields and types)
 - **TinaCMS bug:** check TinaCloud event log at `https://app.tina.io/projects/<project-id>/events`
 - **Build failing:** Railway → Deployments → click the failed deploy → read build logs
+
+
+---
+
+## Sections that hide themselves
+
+News, Deals, Analysis and Videos leave the menu, the sitemap and search results while they hold nothing but drafts. Switch **Draft** off on one entry and the section returns at the next deploy (`src/lib/published.mjs`).
+
+The May 2026 entries were set to draft on 23 Dec 2026: their figures and claims carry no checkable source. Before publishing any of them, add the source for every number, and drop anything that cannot be confirmed.
+
+## Leads and links to sister sites
+
+- Newsletter signups, shortlist requests and enquiries go to the Supabase project `torpenguin`, table `site_leads` (`kind` = `newsletter`, `shortlist` or `briefing`).
+- Links to Penguin X, Torpenguin, Restech and CafCon live in `src/data/network.ts`.
+- Set `PUBLIC_GA_ID` in Railway to turn on GA4 (visitors are asked first).
+- Set `SITE_URL` in Railway when the custom domain is ready.

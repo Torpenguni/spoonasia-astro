@@ -3,7 +3,7 @@ headline: "Why % Arabica is opening in Bangkok next month"
 dek: "Japan-based specialty coffee operator confirms Thonglor location for June 2026. Pricing strategy revealed."
 tag: "Brand Watch"
 date: 2026-05-08
-draft: false
+draft: true
 ---
 
 Japan-headquartered specialty coffee chain % Arabica has confirmed a Thonglor location opening in June 2026. The brand becomes the eighth international specialty operator to enter Bangkok since 2023.

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { network } from '../data/network';
 import { properties } from '../data/properties';
 import { ZONES, RINGS, RING_ORDER, PROJECTS, TYPES, projectUrl, zoneUrl, zoneSummary, profileOf } from '../lib/locations';
 
@@ -32,11 +33,18 @@ export const GET: APIRoute = async ({ site }) => {
     '## Property files',
     ...properties.map((p) => `- [${p.name}](${o}/properties/${p.slug}/): ${one(p.read)}`),
     '',
-    '## Analysis',
+    ...(articles.length ? ['## Analysis'] : []),
     ...articles.map((a) => `- [${one(a.data.title)}](${o}/analysis/${a.slug}/): ${one(a.data.dek)}`),
     '',
-    '## News',
+    ...(news.length ? ['', '## News'] : []),
     ...news.slice(0, 30).map((n) => `- [${one(n.data.headline)}](${o}/market-watch/${n.slug}/): ${one(n.data.dek)}`),
+    '',
+    '## Work with the publisher',
+    `- [Request a Bangkok location shortlist](${o}/shortlist/): for restaurant and café brands choosing a site.`,
+    `- [Work with Penguin X](${o}/penguin-x/): business matching, market testing, events and franchise growth in Thailand.`,
+    '',
+    '## Penguin X network',
+    ...network.map((n) => `- [${n.label}](${n.href}): ${n.note}`),
     '',
     '## Optional',
     `- [Operator stories](${o}/operators/)`,

@@ -24,28 +24,19 @@ const videos = entries.map((e) => ({
 
 const [lead] = videos;
 
-const channels = [
-  { label: 'Operator Stories', href: '/videos/operators', blurb: 'Inside the P&L, told by the people running it.' },
-  { label: 'Walking Tours', href: '/videos/walking-tours', blurb: 'Reading a street the way an operator reads a lease.' },
-  { label: 'Torpenguin', href: '/videos/torpenguin', blurb: 'The founder channel, in long form.' },
-  { label: 'Founder Stories', href: '/videos/founder-stories', blurb: 'Opening soon.' },
-];
-
-const topics = [
-  { label: 'All Episodes', href: '/videos' },
-  { label: 'Operator Stories', href: '/videos/operators' },
-  { label: 'Walking Tours', href: '/videos/walking-tours' },
-  { label: 'Torpenguin', href: '/videos/torpenguin' },
-  { label: 'Founder Stories', href: '/videos/founder-stories', count: 0 },
-  { label: 'Restaurant Tech', href: '/videos/restaurant-tech', count: 0 },
-];
 ---
 
 <BaseLayout
   title="Videos — SpoonAsia"
-  description="Long-form breakdowns of brands, neighborhoods, and unit economics. New episode every Tuesday."
+  description="Long-form breakdowns of brands, neighborhoods, and unit economics."
 >
-  <SectionFront title="Videos" topics={topics} activeTopic="All Episodes">
+  <SectionFront title="Videos">
+    {!lead && (
+      <div class="notice">
+        <div class="notice-label">Nothing published yet</div>
+        <p class="notice-text">The first SpoonAsia episodes are in production. For Thai-language videos, watch <a href="https://www.youtube.com/@torpenguin" target="_blank" rel="noopener">Torpenguin on YouTube ↗</a>.</p>
+      </div>
+    )}
 
     {lead && (
       <div class="vid-hero">
@@ -55,7 +46,7 @@ const topics = [
             <span class="dur">{lead.duration}</span>
           </div>
         </a>
-        <span class="kicker">Ep. {lead.episode} · {lead.views} views</span>
+        <span class="kicker">Ep. {lead.episode}</span>
         <h2 class="hero-head"><a href={`/videos/${lead.slug}`}>{lead.title}</a></h2>
         <p class="dek">{lead.description}</p>
         <div class="meta">{lead.date} · {lead.duration}</div>
@@ -72,7 +63,7 @@ const topics = [
                 <span class="dur">{v.duration}</span>
               </div>
             </a>
-            <span class="kicker tight">Ep. {v.episode} · {v.views} views</span>
+            <span class="kicker tight">Ep. {v.episode}</span>
             <h3><a href={`/videos/${v.slug}`}>{v.title}</a></h3>
           </article>
         ))}
@@ -84,23 +75,6 @@ const topics = [
       <RailPromo section="videos" />
       <RailLatest />
     </Fragment>
-
-    <div slot="full" class="band close">
-      <div class="container">
-        <div class="zone-label">Channels</div>
-        <div class="grid4">
-          {channels.map((c) => (
-            <article>
-              <a href={c.href}>
-                <div class="well grid-well" aria-hidden="true"></div>
-              </a>
-              <h3><a href={c.href}>{c.label}</a></h3>
-              <p class="dek">{c.blurb}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </div>
 
   </SectionFront>
 </BaseLayout>

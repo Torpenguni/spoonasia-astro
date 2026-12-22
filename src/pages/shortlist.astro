@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { PROJECTS, ZONES } from '../lib/locations';
+---
+<BaseLayout
+  title="Request a Bangkok Location Shortlist | SpoonAsia"
+  description="Opening a restaurant or café in Bangkok? Tell us your concept, size and rent range, and Penguin X will suggest zones and retail projects worth a site visit."
+>
+  <section class="sl">
+    <div class="container-narrow">
+      <h1>Request a Bangkok location shortlist</h1>
+      <p class="sl-dek">
+        Our map covers {PROJECTS.length} retail projects in {ZONES.length} zones. Tell us what you want to open
+        and Penguin X will suggest which ones deserve a site visit, and which to skip.
+      </p>
+      <LeadForm
+        kind="shortlist"
+        submit="Send request"
+        withLocation
+        messageLabel="Your concept"
+        messageHint="Format, unit size in sqm, rent range, target opening date"
+      />
+      <p class="sl-back">Still exploring? <a href="/locations/">Browse the Bangkok location map</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Arriving from a project or zone page carries its name along.
+  const at = new URLSearchParams(location.search).get('at');
+  const field = document.querySelector<HTMLInputElement>('form[data-lead] input[name="location"]');
+  if (at && field) field.value = at.slice(0, 160);
+</script>
+
+<style>
+  .sl { padding: 44px 0 72px; }
+  h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 700; letter-spacing: -.032em; line-height: 1.08; }
+  .sl-dek { font-size: 17px; line-height: 1.6; color: var(--ink-soft); max-width: 60ch; margin: 16px 0 34px; }
+  .sl-back { margin-top: 30px; font-size: 15px; }
+  .sl-back a { text-decoration: underline; }
+</style>

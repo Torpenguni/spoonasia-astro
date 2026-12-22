@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { ZONES, zoneIndexable } from './src/lib/locations.ts';
+import { isPaused } from './src/lib/published.mjs';
 
 // The public origin every canonical, sitemap and structured-data URL is built
 // from. Set SITE_URL in Railway once the custom domain points at this app;
@@ -17,7 +18,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Thin zone pages carry noindex; keep them out of the sitemap too.
-      filter: (page) => !/\/(admin|404)(\/|$)/.test(page) && !NOINDEX.some((slug) => page.includes(`/locations/zones/${slug}/`)),
+      // So do sections with nothing published yet.
+      filter: (page) => !isPaused(new URL(page).pathname) && !/\/(admin|404)(\/|$)/.test(page) && !NOINDEX.some((slug) => page.includes(`/locations/zones/${slug}/`)),
     }),
   ],
   build: {

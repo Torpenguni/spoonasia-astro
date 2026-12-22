@@ -1,0 +1,42 @@
+---
+// The enquiry form, shared by the shortlist page and the Penguin X page.
+interface Props { kind: 'shortlist' | 'briefing'; submit: string; messageLabel: string; messageHint: string; withLocation?: boolean }
+const { kind, submit, messageLabel, messageHint, withLocation = false } = Astro.props;
+---
+<form class="lf" data-lead={kind} method="post">
+  <div class="lf-grid">
+    <label><span>Name</span><input name="name" autocomplete="name" maxlength="120" required /></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+    <label><span>Company or brand</span><input name="company" autocomplete="organization" maxlength="160" /></label>
+    <label><span>Country</span><input name="country" autocomplete="country-name" maxlength="80" /></label>
+    <label>
+      <span>You are a</span>
+      <select name="role" required>
+        <option value="" disabled selected>Select one</option>
+        <option>Restaurant or café brand</option>
+        <option>Supplier or manufacturer</option>
+        <option>Investor or franchisor</option>
+        <option>Landlord or developer</option>
+        <option>Other</option>
+      </select>
+    </label>
+    {withLocation && <label><span>Location of interest</span><input name="location" maxlength="160" placeholder="Zone or project, if you have one" /></label>}
+  </div>
+  <label class="lf-wide"><span>{messageLabel}</span><textarea name="message" rows="5" maxlength="3000" placeholder={messageHint}></textarea></label>
+  <button type="submit">{submit}</button>
+</form>
+<p class="lf-note">Penguin X, publisher of SpoonAsia, uses these details to reply to your enquiry. <a href="/privacy">Privacy</a></p>
+
+<style>
+  .lf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; margin-bottom: 18px; }
+  .lf span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+  .lf input, .lf select, .lf textarea { width: 100%; font: 400 16px var(--font-sans); color: var(--ink); background: var(--paper-pure); border: 1px solid var(--ink-mute); border-radius: 0; padding: 11px 12px; }
+  .lf select { height: 46px; }
+  .lf textarea { resize: vertical; }
+  .lf :is(input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .lf button { margin-top: 20px; font: 600 14px var(--font-sans); background: var(--ink); color: var(--paper); border: 0; padding: 14px 22px; cursor: pointer; }
+  .lf button:hover { background: var(--accent); }
+  .lf-note { font-size: 13px; color: var(--ink-faint); margin-top: 14px; }
+  .lf-note a { text-decoration: underline; }
+  @media (max-width: 640px) { .lf-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

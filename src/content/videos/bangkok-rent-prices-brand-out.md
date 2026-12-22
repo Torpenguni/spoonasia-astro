@@ -6,7 +6,7 @@ duration: "13:42"
 views: "24K"
 date: 2026-05-04
 youtubeId: "dQw4w9WgXcQ"
-draft: false
+draft: true
 ---
 
 A walkthrough of three failed Sukhumvit flagships, the rent escalator math that killed them, and the alternative deal structure that would have worked.

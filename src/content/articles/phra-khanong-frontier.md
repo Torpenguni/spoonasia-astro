@@ -6,7 +6,7 @@ tag: "Neighborhood"
 author: "SpoonAsia Desk"
 date: 2026-05-08
 readTime: "8 min read"
-draft: false
+draft: true
 ---
 
 Phra Khanong, the BTS station between Ekkamai and On Nut, has historically been a residential pass-through. As of mid-2025, it is becoming something else.

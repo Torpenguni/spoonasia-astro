@@ -1,175 +1,112 @@
 ---
+// The homepage leads with what is checked and useful today: the location map,
+// property files, operator profiles and the event calendar. Stories join the
+// top of the page by themselves as soon as they are published.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NextStep from '../components/NextStep.astro';
 import { getCollection } from 'astro:content';
+import { PROJECTS, ZONES } from '../lib/locations';
+import { properties } from '../data/properties';
+import { groups } from '../data/operators-map';
+import { upcomingEvents, formatRun } from '../data/events-upcoming';
 
-const videoEntries = await getCollection('videos', ({ data }) => !data.draft);
-videoEntries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const videos = videoEntries.slice(0, 3).map((v) => ({
-  number: v.data.episode,
-  title: v.data.title,
-  duration: v.data.duration,
-  views: v.data.views,
-  slug: v.slug,
-}));
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const stories = [
+  ...(await getCollection('articles', ({ data }) => !data.draft)).map((e) => ({ tag: e.data.tag, title: e.data.title, dek: e.data.dek, date: e.data.date, image: e.data.image, href: `/analysis/${e.slug}/` })),
+  ...(await getCollection('market-watch', ({ data }) => !data.draft)).map((e) => ({ tag: e.data.tag, title: e.data.headline, dek: e.data.dek, date: e.data.date, image: e.data.image, href: `/market-watch/${e.slug}/` })),
+].sort((a, b) => +b.date - +a.date).slice(0, 6);
 
-const featuredTout = {
-  tag: 'Unit Economics',
-  headline: "Why foreign coffee chains keep failing in Thailand",
-  dek: "Three international chains entered in 2023. Two are closing outlets in 2025. The difference wasn't the coffee — it was the rent escalator, the staff turnover, and the math no broker shows you.",
-  author: 'SpoonAsia Desk',
-  date: '13 May 2026',
-  readTime: '12 min read',
-  slug: 'why-foreign-coffee-chains-fail-thailand',
-};
+const heroFile = properties[0];
+// Skip files whose photo only shows the surrounding street.
+const files = properties.slice(1).filter((p) => !p.imageNote).slice(0, 6);
+const events = upcomingEvents().slice(0, 5);
+const operators = [...groups].sort((a, b) => b.brands.length - a.brands.length).slice(0, 6);
 
-const fascinatingReads = [
-  { tag: 'Neighborhood', headline: "Why Ari became Bangkok's most underrated F&B zone", slug: 'ari-bangkok-fb-zone' },
-  { tag: 'Market Entry', headline: "The hidden costs no Thai broker will tell you about", slug: 'hidden-costs-thai-market-entry' },
-  { tag: 'Operator', headline: "After Inflation: how three Bangkok chains rewrote their menus to survive", slug: 'menu-engineering-bangkok' },
+const start = [
+  { head: 'Compare Bangkok locations', note: `${PROJECTS.length} retail projects in ${ZONES.length} zones, on one map`, href: '/locations/' },
+  { head: 'See who runs the restaurant chains', note: `${groups.length} operator groups and their brands`, href: '/operators/' },
+  { head: 'Check listed food suppliers', note: 'Thai-listed companies that sell into kitchens', href: '/supplier-intel/' },
+  { head: 'Plan a trade show visit', note: 'Industry events in Thailand and abroad', href: '/events/' },
+  { head: 'Ask for a location shortlist', note: 'Send your concept to Penguin X', href: '/shortlist/' },
 ];
-
-const quickLinks = [
-  'Thai REIT yields are bottoming — and F&B operators should care',
-  'Why Japanese chains are quietly winning Bangkok malls',
-  'The shrinking margin on bubble tea, in one chart',
-  'Sukhumvit 31 is the new 49. Here\'s why',
-  '7-Eleven\'s F&B push reshapes supplier dynamics',
-];
-
-const floodArticles = [
-  {
-    tag: 'Markets',
-    headline: 'Bangkok mall F&B vacancy hits 7-year high as anchor tenants exit',
-    dek: 'EmQuartier, ICONSIAM, and Central Embassy all report double-digit F&B turnover.',
-    date: '13 May 2026',
-    slug: 'bangkok-mall-fb-vacancy',
-  },
-  {
-    tag: 'Operators',
-    headline: 'After Inflation: how three Bangkok chains rewrote their menus to survive',
-    dek: 'A close read of menu engineering, portion calibration, and price-tier strategy.',
-    date: '12 May 2026',
-    slug: 'menu-engineering-bangkok',
-  },
-  {
-    tag: 'Suppliers',
-    headline: 'The hidden duopoly behind Thailand\'s coffee bean trade',
-    dek: 'Two importers control 78% of specialty bean flow into Bangkok cafés.',
-    date: '11 May 2026',
-    slug: 'coffee-duopoly-thailand',
-  },
-  {
-    tag: 'Investment',
-    headline: 'Why Singaporean family offices keep funding Thai F&B — even when it loses money',
-    dek: 'Lifestyle capital, brand portfolios, and the ASEAN halo trade.',
-    date: '10 May 2026',
-    slug: 'singapore-family-office-thai-fb',
-  },
-  {
-    tag: 'Neighborhood',
-    headline: 'Phra Khanong is quietly becoming Bangkok\'s next F&B frontier',
-    dek: 'Three signals: rents up 18%, BTS upgrades, and Gen Z creator clusters.',
-    date: '09 May 2026',
-    slug: 'phra-khanong-frontier',
-  },
-  {
-    tag: 'Operators',
-    headline: 'Thai cloud kitchens are pivoting hard — and most won\'t survive',
-    dek: 'GrabFood data shows the order curve flattening for the first time since 2019.',
-    date: '08 May 2026',
-    slug: 'thai-cloud-kitchens-pivot',
-  },
-];
-
-// The rank column carries real information, so each row names its desk.
-const popularStories = [
-  { headline: 'Why every Japanese ramen chain in Bangkok looks the same now', desk: 'Operators' },
-  { headline: 'The unit economics of a 60-seat Sukhumvit izakaya', desk: 'Analysis' },
-  { headline: 'How CentralWorld broke its own F&B floor plan', desk: 'Locations' },
-  { headline: 'A field guide to Thai partner contracts (and the clauses that ruin foreigners)', desk: 'Market Entry' },
-  { headline: 'The case for buying — not opening — your first Thai F&B outlet', desk: 'Deals' },
-];
-
-const greatRead = {
-  tag: 'Investigation',
-  headline: 'Bangkok rent is not a number — it is a story about who the city is becoming',
-  dek: 'A five-month investigation into how landlords price retail F&B space across nine Bangkok neighborhoods. What we found rewrites the standard market-entry playbook.',
-  author: 'SpoonAsia Editorial',
-  date: '07 May 2026',
-  readTime: '24 min read',
-  slug: 'bangkok-rent-story',
-};
 ---
 
 <BaseLayout
-  title="SpoonAsia — F&B Investment Intelligence for Asia"
-  description="Decoding Thailand's F&B landscape for international investors, suppliers, and operators. Unit economics, neighborhood alpha, and the gaps in pitch decks."
+  title="SpoonAsia: Thailand Restaurant Market, Locations and Operators"
+  description="Where to open, who runs the chains and who supplies them. Bangkok retail locations, restaurant operators and F&B events for foreign brands, suppliers and investors."
 >
-
-  <!-- ===== Hero band: lead column and rail, split by a full-height rule ===== -->
   <div class="band close">
     <div class="container">
       <div class="cols hero">
-
         <div class="hero-lead">
-          <article>
-            <a href={`/analysis/${featuredTout.slug}`} class="hero-image-link">
-              <div class="well hero-well" aria-hidden="true"></div>
-            </a>
-            <span class="kicker">{featuredTout.tag}</span>
-            <h1 class="hero-headline">
-              <a href={`/analysis/${featuredTout.slug}`}>{featuredTout.headline}</a>
-            </h1>
-            <p class="hero-dek">{featuredTout.dek}</p>
-            <div class="meta">
-              {featuredTout.author} · {featuredTout.date} · {featuredTout.readTime}
-            </div>
-          </article>
-
-          <!-- The three related heads, divided the way a wire service sets them -->
+          <a href="/locations/" class="hero-image-link" tabindex="-1" aria-hidden="true">
+            <div class="well hero-well"><img src={heroFile.image} alt="" width="1600" height="900" /></div>
+          </a>
+          <p class="credit-line">{heroFile.name}{heroFile.imageCredit && <> · Photo: <a href={heroFile.imageCreditHref} target="_blank" rel="noopener">{heroFile.imageCredit}</a></>}</p>
+          <h1 class="hero-headline"><a href="/locations/">Where should your restaurant open in Bangkok?</a></h1>
+          <p class="hero-dek">
+            Compare {PROJECTS.length} malls, community malls and mixed-use projects by landlord, audience,
+            rail access and CBRE rent benchmark, then shortlist the ones worth a site visit.
+          </p>
           <div class="cols hero-sub">
-            {fascinatingReads.map(item => (
-              <a href={`/analysis/${item.slug}`}>
-                <span class="kicker tight">{item.tag}</span>
-                <h3 class="hero-sub-head">{item.headline}</h3>
+            {files.slice(0, 3).map((p) => (
+              <a href={`/properties/${p.slug}/`}>
+                <span class="kicker tight">{p.district}</span>
+                <h2 class="hero-sub-head">{p.name}: who should sign here</h2>
               </a>
             ))}
           </div>
         </div>
 
         <aside class="hero-rail">
-          <div class="rail-label">Quick Links</div>
+          <div class="rail-label">Start here</div>
           <ul class="rail-list">
-            {quickLinks.map(link => (
-              <li class="rail-item"><a href="#" class="rail-head">{link}</a></li>
+            {start.map((l) => (
+              <li class="rail-item"><a href={l.href} class="rail-head">{l.head}<span class="rail-note">{l.note}</span></a></li>
             ))}
           </ul>
         </aside>
-
       </div>
     </div>
   </div>
 
-  <!-- ===== Today's coverage: ruled on both axes ===== -->
+  {stories.length > 0 && (
+    <section class="band">
+      <div class="container">
+        <div class="label-bar"><h2 class="section-tag">Latest coverage</h2></div>
+        <div class="band-body">
+          <div class="flood-grid">
+            {stories.map((a) => (
+              <article class="flood-card">
+                {a.image && <a href={a.href} class="flood-image-link" tabindex="-1" aria-hidden="true"><div class="well flood-well"><img src={a.image} alt="" loading="lazy" /></div></a>}
+                <span class="kicker">{a.tag}</span>
+                <h3 class="flood-headline"><a href={a.href}>{a.title}</a></h3>
+                <p class="flood-dek">{a.dek}</p>
+                <div class="meta">{fmt(a.date)}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="band">
     <div class="container">
       <div class="label-bar">
-        <h2 class="section-tag">Today's Coverage</h2>
-        <a href="/analysis" class="label-more">All coverage ↗</a>
+        <h2 class="section-tag">Property files</h2>
+        <a href="/properties/" class="label-more">All {properties.length} files →</a>
       </div>
       <div class="band-body">
         <div class="flood-grid">
-          {floodArticles.map(article => (
+          {files.map((p) => (
             <article class="flood-card">
-              <a href={`/analysis/${article.slug}`} class="flood-image-link">
-                <div class="well flood-well" aria-hidden="true"></div>
+              <a href={`/properties/${p.slug}/`} class="flood-image-link" tabindex="-1" aria-hidden="true">
+                <div class="well flood-well"><img src={p.image} alt="" width="1600" height="900" loading="lazy" /></div>
               </a>
-              <span class="kicker">{article.tag}</span>
-              <h3 class="flood-headline">
-                <a href={`/analysis/${article.slug}`}>{article.headline}</a>
-              </h3>
-              <p class="flood-dek">{article.dek}</p>
-              <div class="meta">{article.date}</div>
+              <h3 class="flood-headline"><a href={`/properties/${p.slug}/`}>{p.name}</a></h3>
+              <p class="flood-dek">{p.read}</p>
+              <div class="meta">{p.status}</div>
             </article>
           ))}
         </div>
@@ -177,76 +114,47 @@ const greatRead = {
     </div>
   </section>
 
-  <!-- ===== Most read: a ranked table ===== -->
   <section class="band">
     <div class="container">
       <div class="label-bar">
-        <h2 class="section-tag">Most Read This Week</h2>
+        <h2 class="section-tag">Thailand’s restaurant groups</h2>
+        <a href="/operators/" class="label-more">All {groups.length} groups →</a>
       </div>
       <div class="band-body">
-        <ol class="popular-list">
-          {popularStories.map((story, i) => (
-            <li class="popular-item">
-              <span class="popular-num">{String(i + 1).padStart(2, '0')}</span>
-              <a href="#" class="popular-headline">{story.headline}</a>
-              <span class="popular-desk">{story.desk}</span>
+        <ul class="popular-list">
+          {operators.map((g) => (
+            <li class="popular-item op">
+              <a href={`/operators/${g.id}/`} class="popular-headline">{g.name}</a>
+              <span class="popular-desk">{g.brands.length} brands on file</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ===== The long read: the one place serif still earns its keep ===== -->
-  <section class="band">
-    <div class="container">
-      <div class="label-bar">
-        <h2 class="section-tag">The Long Read</h2>
-      </div>
-      <div class="band-body">
-        <div class="cols longread">
-          <div>
-            <a href={`/analysis/${greatRead.slug}`}>
-              <div class="well longread-well" aria-hidden="true"></div>
-            </a>
-          </div>
-          <div>
-            <span class="kicker">{greatRead.readTime} · {greatRead.tag}</span>
-            <h3 class="longread-headline">
-              <a href={`/analysis/${greatRead.slug}`}>{greatRead.headline}</a>
-            </h3>
-            <p class="longread-dek serif">{greatRead.dek}</p>
-            <div class="meta">{greatRead.author} · {greatRead.date}</div>
-          </div>
+  {events.length > 0 && (
+    <section class="band">
+      <div class="container">
+        <div class="label-bar">
+          <h2 class="section-tag">Next on the calendar</h2>
+          <a href="/events/" class="label-more">All events →</a>
+        </div>
+        <div class="band-body">
+          <ul class="popular-list">
+            {events.map((e) => (
+              <li class="popular-item op">
+                <a href={e.href} target="_blank" rel="noopener" class="popular-headline">{e.name} ↗</a>
+                <span class="popular-desk">{formatRun(e)} · {e.city}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
-  <!-- ===== Videos: the footer's rule closes this one ===== -->
-  <section>
-    <div class="container">
-      <div class="label-bar">
-        <h2 class="section-tag">Videos</h2>
-        <a href="/videos" class="label-more">All episodes ↗</a>
-      </div>
-      <div class="band-body">
-        <div class="cols videos">
-          {videos.map(video => (
-            <a href={`/videos/${video.slug}`} class="video">
-              <div class="well video-well" aria-hidden="true">
-                <span class="video-play">▶</span>
-                <span class="video-duration">{video.duration}</span>
-              </div>
-              <span class="kicker tight">Ep. {video.number} · {video.views} views</span>
-              <h3 class="video-headline">{video.title}</h3>
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <NextStep />
 </BaseLayout>
 
 <style>
@@ -285,6 +193,10 @@ const greatRead = {
 
   .hero-image-link { display: block; margin-bottom: 20px; }
   .hero-well { aspect-ratio: 16 / 9; }
+  .well img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .rail-note { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; line-height: 1.45; color: var(--ink-soft); margin-top: 4px; }
+  .credit-line { font-size: 12px; color: var(--ink-faint); margin: -12px 0 18px; }
+  .credit-line a { text-decoration: underline; }
 
   .hero-headline {
     font-size: clamp(30px, 3.6vw, 44px);
@@ -377,7 +289,7 @@ const greatRead = {
     margin-top: 10px;
   }
 
-  /* ---- most read --------------------------------------------- */
+  /* ---- operators, most read --------------------------------------------- */
   .popular-list { list-style: none; }
 
   .popular-item {
@@ -389,6 +301,7 @@ const greatRead = {
     border-bottom: 1px solid var(--rule);
   }
   .popular-item:last-child { border-bottom: none; }
+  .popular-item.op { grid-template-columns: 1fr auto; }
 
   .popular-num {
     font-family: var(--font-mono);
@@ -413,69 +326,6 @@ const greatRead = {
     color: var(--ink-mute);
   }
 
-  /* ---- long read ---------------------------------------------- */
-  .longread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .longread > *:first-child { padding-right: 32px; }
-  .longread > *:last-child { padding-left: 32px; }
-
-  .longread-well { aspect-ratio: 4 / 3; }
-
-  .longread-headline {
-    font-size: clamp(26px, 2.6vw, 34px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
-  }
-
-  .longread-dek {
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    margin-top: 16px;
-  }
-
-  /* ---- videos -------------------------------------------------- */
-  .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-  .video-well {
-    aspect-ratio: 16 / 9;
-    margin-bottom: 14px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .video-play {
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    color: var(--ink);
-  }
-
-  .video-duration {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 2px 6px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .video-headline {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.018em;
-    line-height: 1.25;
-  }
-
   @media (max-width: 900px) {
     .hero-lead, .hero-rail { padding: 22px 0 !important; }
     .hero-sub { margin-top: 20px; }
@@ -492,9 +342,7 @@ const greatRead = {
       grid-template-columns: 32px 1fr;
       gap: 10px;
     }
-    .popular-desk { grid-column: 2; }
+    .popular-item.op { grid-template-columns: 1fr; gap: 4px; }
 
-    .longread > *:first-child,
-    .longread > *:last-child { padding: 22px 0 !important; }
   }
 </style>

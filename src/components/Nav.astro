@@ -1,16 +1,19 @@
 ---
+import { isPaused } from '../lib/published.mjs';
+
 const currentPath = Astro.url.pathname;
 
 const primaryItems = [
   { label: 'News',             href: '/market-watch' },
   { label: 'M&A & Deals',      href: '/deals' },
   { label: 'Market Analysis',  href: '/analysis' },
-  { label: 'Operator Stories', href: '/operators' },
+  { label: 'Operators',        href: '/operators' },
   { label: 'Supplier Intel',   href: '/supplier-intel' },
   { label: 'Events',           href: '/events' },
   { label: 'Locations',        href: '/locations' },
+  { label: 'Property Files',   href: '/properties' },
   { label: 'Videos',           href: '/videos' },
-];
+].filter((i) => !isPaused(i.href)); // sections return once something is published
 
 const today = new Date().toLocaleDateString('en-US', {
   weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
@@ -33,9 +36,8 @@ const today = new Date().toLocaleDateString('en-US', {
       </a>
 
       <div class="masthead-right">
-        <button class="mast-link search-btn" aria-label="Search">Search</button>
-        <a href="/newsletter" class="mast-link">Newsletters</a>
-        <a href="/penguin-x" class="subscribe-btn">Subscribe</a>
+        <a href="/shortlist/" class="mast-link">Location shortlist</a>
+        <a href="/newsletter" class="subscribe-btn">Subscribe</a>
       </div>
     </div>
   </div>
@@ -53,7 +55,7 @@ const today = new Date().toLocaleDateString('en-US', {
         );
       })}
       <a href="/penguin-x" class={`primary-nav-link cta ${currentPath.startsWith('/penguin-x') ? 'active' : ''}`}>
-        Penguin X ↗
+        Work with us
       </a>
     </div>
   </div>

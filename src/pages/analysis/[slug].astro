@@ -1,4 +1,5 @@
 ---
+import SampleNote from '../../components/SampleNote.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import NextStep from '../../components/NextStep.astro';
@@ -148,6 +149,7 @@ const sources = [
   image={entry?.data.image}
   jsonLd={articleLd}
 >
+  {entry?.data.sample && <SampleNote />}
   {isCategory ? (
     <>
       <section class="cat-hero">
@@ -214,7 +216,7 @@ const sources = [
             <span class="sep">·</span>
             <span>12 min read</span>
             <span class="sep">·</span>
-            <span>Updated 2 days ago</span>
+            <span>Sample</span>
           </div>
         </div>
       </section>

@@ -8,8 +8,8 @@ import { ZONES, RINGS, RING_ORDER, PROJECTS, TYPES, projectUrl, zoneUrl, zoneSum
 // what SpoonAsia is, and where the citable pages live.
 export const GET: APIRoute = async ({ site }) => {
   const o = (site?.href ?? '/').replace(/\/$/, '');
-  const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-  const news = (await getCollection('market-watch', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const articles = (await getCollection('articles', ({ data }) => !data.draft && !data.sample)).sort((a, b) => +b.data.date - +a.data.date);
+  const news = (await getCollection('market-watch', ({ data }) => !data.draft && !data.sample)).sort((a, b) => +b.data.date - +a.data.date);
   const one = (s: string) => s.replace(/\s+/g, ' ').trim();
 
   const lines = [

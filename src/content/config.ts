@@ -23,6 +23,8 @@ const articles = defineCollection({
     date: z.coerce.date(),
     readTime: z.string(),
     draft: z.boolean().default(false),
+    // Test content: labelled on the page and kept out of search.
+    sample: z.boolean().default(false),
     image: z.string().optional(),
   }),
 });
@@ -35,6 +37,8 @@ const marketWatch = defineCollection({
     tag: z.string(),
     date: z.coerce.date(),
     draft: z.boolean().default(false),
+    // Test content: labelled on the page and kept out of search.
+    sample: z.boolean().default(false),
     image: z.string().optional(),
   }),
 });
@@ -50,6 +54,8 @@ const videos = defineCollection({
     date: z.coerce.date(),
     youtubeId: z.string().default('dQw4w9WgXcQ'),
     draft: z.boolean().default(false),
+    // Test content: labelled on the page and kept out of search.
+    sample: z.boolean().default(false),
   }),
 });
 

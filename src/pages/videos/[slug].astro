@@ -1,4 +1,5 @@
 ---
+import SampleNote from '../../components/SampleNote.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
@@ -95,6 +96,7 @@ const relatedReads = allArticles
   title={`EP. ${video.episode} — ${video.title} — SpoonAsia Watch`}
   description={video.description}
 >
+  {entry.data.sample && <SampleNote />}
   {isFlagship ? (
     <>
       <!-- HEADER -->
@@ -105,7 +107,7 @@ const relatedReads = allArticles
           <div class="ep-meta">
             <span>{video.date}</span>
             <span class="sep">·</span>
-            <span>{video.views} views</span>
+            <span></span>
             <span class="sep">·</span>
             <span>{video.duration}</span>
           </div>
@@ -243,7 +245,7 @@ const relatedReads = allArticles
         <div class="ep-meta">
           <span>{video.date}</span>
           <span class="sep">·</span>
-          <span>{video.views} views</span>
+          <span></span>
           <span class="sep">·</span>
           <span>{video.duration}</span>
         </div>

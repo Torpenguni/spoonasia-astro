@@ -12,8 +12,8 @@ import { upcomingEvents, formatRun } from '../data/events-upcoming';
 
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const stories = [
-  ...(await getCollection('articles', ({ data }) => !data.draft)).map((e) => ({ tag: e.data.tag, title: e.data.title, dek: e.data.dek, date: e.data.date, image: e.data.image, href: `/analysis/${e.slug}/` })),
-  ...(await getCollection('market-watch', ({ data }) => !data.draft)).map((e) => ({ tag: e.data.tag, title: e.data.headline, dek: e.data.dek, date: e.data.date, image: e.data.image, href: `/market-watch/${e.slug}/` })),
+  ...(await getCollection('articles', ({ data }) => !data.draft)).map((e) => ({ tag: e.data.sample ? `Sample · ${e.data.tag}` : e.data.tag, title: e.data.title, dek: e.data.dek, date: e.data.date, image: e.data.image, href: `/analysis/${e.slug}/` })),
+  ...(await getCollection('market-watch', ({ data }) => !data.draft)).map((e) => ({ tag: e.data.sample ? `Sample · ${e.data.tag}` : e.data.tag, title: e.data.headline, dek: e.data.dek, date: e.data.date, image: e.data.image, href: `/market-watch/${e.slug}/` })),
 ].sort((a, b) => +b.date - +a.date).slice(0, 6);
 
 const heroFile = properties[0];

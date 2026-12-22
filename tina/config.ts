@@ -112,6 +112,11 @@ export default defineConfig({
             label: 'Draft (hide from site)',
           },
           {
+            type: 'boolean',
+            name: 'sample',
+            label: 'Sample (test content: labelled, hidden from search)',
+          },
+          {
             type: 'rich-text',
             name: 'body',
             label: 'Body',
@@ -174,6 +179,11 @@ export default defineConfig({
             type: 'boolean',
             name: 'draft',
             label: 'Draft (hide from site)',
+          },
+          {
+            type: 'boolean',
+            name: 'sample',
+            label: 'Sample (test content: labelled, hidden from search)',
           },
           {
             type: 'rich-text',
@@ -253,6 +263,11 @@ export default defineConfig({
             type: 'boolean',
             name: 'draft',
             label: 'Draft (hide from site)',
+          },
+          {
+            type: 'boolean',
+            name: 'sample',
+            label: 'Sample (test content: labelled, hidden from search)',
           },
           {
             type: 'rich-text',

@@ -13,6 +13,7 @@ function live(collection) {
       return {
         slug: f.replace(/\.mdx?$/, ''),
         draft: /^draft:\s*true\s*$/m.test(front),
+        sample: /^sample:\s*true\s*$/m.test(front),
         category: front.match(/^category:\s*["']?([\w-]+)/m)?.[1] ?? '',
       };
     })
@@ -48,4 +49,20 @@ export function isPaused(pathname) {
   const m = p.match(/^\/analysis\/([\w-]+)$/);
   if (m) return !articles.some((a) => a.slug === m[1] || a.category === m[1]);
   return false;
+}
+
+/** True when search engines should skip a page: nothing there yet, or only test content. */
+export function isHidden(pathname) {
+  if (isPaused(pathname)) return true;
+  const p = pathname.replace(/\/+$/, '') || '/';
+  const onlySamples = (list) => list.length > 0 && list.every((e) => e.sample);
+  if (p === '/analysis') return onlySamples(articles);
+  if (p === '/market-watch') return onlySamples(news);
+  if (p === '/videos') return onlySamples(videos);
+  if (p === '/deals') return onlySamples(articles.filter((a) => ['deals', 'investment'].includes(a.category)));
+  const m = p.match(/^\/(analysis|market-watch|videos)\/([\w-]+)$/);
+  if (!m) return false;
+  const list = { analysis: articles, 'market-watch': news, videos }[m[1]];
+  const entry = list.find((e) => e.slug === m[2]);
+  return entry ? entry.sample : m[1] === 'analysis' && onlySamples(list.filter((e) => e.category === m[2]));
 }

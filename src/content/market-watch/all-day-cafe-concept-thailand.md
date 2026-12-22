@@ -3,7 +3,8 @@ headline: "The death of the all-day café concept in Thailand"
 dek: "Three closures in two months suggest the model doesn't survive Thai weekday occupancy patterns."
 tag: "Observation"
 date: 2026-04-30
-draft: true
+draft: false
+sample: true
 ---
 
 Three Bangkok cafés operating the all-day model — open 8 AM to 10 PM, breakfast through dinner, single concept — have closed in the past 60 days. None of the closures cited financial trouble in their public statements. All three were operating in B-tier locations with reasonable rent burden.

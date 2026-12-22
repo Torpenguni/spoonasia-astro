@@ -216,7 +216,7 @@ To delete permanently: remove the .md file from `src/content/<collection>/`, com
 
 News, Deals, Analysis and Videos leave the menu, the sitemap and search results while they hold nothing but drafts. Switch **Draft** off on one entry and the section returns at the next deploy (`src/lib/published.mjs`).
 
-The May 2026 entries were set to draft on 23 Dec 2026: their figures and claims carry no checkable source. Before publishing any of them, add the source for every number, and drop anything that cannot be confirmed.
+The May 2026 entries are test content (`sample: true`): labelled Sample on the page, and kept out of the sitemap, `llms.txt` and search results. Remove that line from an entry once every number has a source.
 
 ## Leads and links to sister sites
 

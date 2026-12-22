@@ -114,7 +114,7 @@ export default defineConfig({
           {
             type: 'boolean',
             name: 'sample',
-            label: 'Sample (test content: labelled, hidden from search)',
+            label: 'Sample (test content, hidden from search)',
           },
           {
             type: 'rich-text',
@@ -183,7 +183,7 @@ export default defineConfig({
           {
             type: 'boolean',
             name: 'sample',
-            label: 'Sample (test content: labelled, hidden from search)',
+            label: 'Sample (test content, hidden from search)',
           },
           {
             type: 'rich-text',
@@ -267,7 +267,7 @@ export default defineConfig({
           {
             type: 'boolean',
             name: 'sample',
-            label: 'Sample (test content: labelled, hidden from search)',
+            label: 'Sample (test content, hidden from search)',
           },
           {
             type: 'rich-text',

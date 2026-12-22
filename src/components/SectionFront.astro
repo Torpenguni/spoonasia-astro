@@ -1,6 +1,4 @@
 ---
-import SampleNote from './SampleNote.astro';
-import { isHidden, isPaused } from '../lib/published.mjs';
 // The shell every section front shares: the section names itself, its beats
 // run as a plain row of links, then two columns — content, and a rail beside
 // it. Anything placed in the "full" slot lands below the rail, full width.
@@ -23,12 +21,8 @@ interface Props {
 }
 
 const { title, subtitle, dek, topics = [], activeTopic } = Astro.props;
-// Every story in this section is test content: say so once, at the top.
-const here = Astro.url.pathname;
-const allSamples = isHidden(here) && !isPaused(here);
 ---
 
-{allSamples && <SampleNote />}
 <section class="band">
   <div class="container">
     <div class="sec-title-band">

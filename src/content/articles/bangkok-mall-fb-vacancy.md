@@ -1,6 +1,6 @@
 ---
 title: "Bangkok mall F&B vacancy hits 7-year high as anchor tenants exit"
-dek: "EmQuartier, ICONSIAM, and Central Embassy all report double-digit F&B turnover."
+dek: "Three premium malls all report double-digit F&B turnover."
 category: markets
 tag: "Markets"
 author: "SpoonAsia Desk"
@@ -10,7 +10,7 @@ draft: false
 sample: true
 ---
 
-F&B vacancy at Bangkok's premium malls has reached its highest level since 2018, with EmQuartier, ICONSIAM, and Central Embassy each reporting double-digit turnover at the casual-dining tier.
+F&B vacancy at Bangkok's premium malls has reached its highest level since 2018, with three premium malls each reporting double-digit turnover at the casual-dining tier.
 
 The triggers are visible: post-pandemic rent re-escalation, a soft consumer spending environment for mid-tier dining, and the migration of premium F&B operators toward street-level Sukhumvit and the Ari corridor.
 

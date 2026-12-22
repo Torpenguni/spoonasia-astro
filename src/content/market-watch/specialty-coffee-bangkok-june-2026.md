@@ -1,5 +1,5 @@
 ---
-headline: "Why % Arabica is opening in Bangkok next month"
+headline: "Why a Japanese specialty coffee brand is opening in Bangkok next month"
 dek: "Japan-based specialty coffee operator confirms Thonglor location for June 2026. Pricing strategy revealed."
 tag: "Brand Watch"
 date: 2026-05-08
@@ -7,7 +7,7 @@ draft: false
 sample: true
 ---
 
-Japan-headquartered specialty coffee chain % Arabica has confirmed a Thonglor location opening in June 2026. The brand becomes the eighth international specialty operator to enter Bangkok since 2023.
+Japan-headquartered specialty coffee chain has confirmed a Thonglor location opening in June 2026. The brand becomes the eighth international specialty operator to enter Bangkok since 2023.
 
 The pricing strategy disclosed by the brand is notably more aggressive than its Kyoto or Hong Kong stores: signature espresso drinks will price at roughly 180–230 THB, against the 300+ THB equivalent in Hong Kong. Sources close to the brand confirm this is a deliberate accommodation to Thai dwell-time economics.
 

@@ -1,5 +1,4 @@
 ---
-import SampleNote from '../../components/SampleNote.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
@@ -58,7 +57,7 @@ const transcript = [
   { ts: '00:42', text: "Let's start with the math nobody wants to look at: rent burden as a percentage of revenue. In Singapore, healthy F&B operates at 12–18% rent burden. In Bangkok premium retail, the same square meter pulls you into 28–40%. Same brand, different math." },
   { ts: '01:35', text: "Walk down Sukhumvit at 9 AM and you see foot traffic — thousands of people moving past the storefront. The mistake is assuming foot traffic equals customer traffic. In Bangkok, it doesn't. Productivity-mode workers don't convert at the same rate as in Singapore or Tokyo." },
   { ts: '02:48', text: "Now walk down Ari at 2 PM. Lower foot traffic, much higher intent. The people walking are walking to the cafés. This is the part the pitch deck can't show you because it doesn't fit on a slide." },
-  { ts: '04:12', text: "Let's run the model on three real Bangkok lease comps from CBRE's Q1 2026 report. Sukhumvit Asok: $95 USD per square meter. Thonglor: $78. Silom CBD: $110. Ari: $42. Now overlay realistic Thai revenue per seat at 1.2× table turn, not 4×." },
+  { ts: '04:12', text: "Let's run the model on three real Bangkok lease comps from a Q1 2026 rent report. Sukhumvit Asok: $95 USD per square meter. Thonglor: $78. Silom CBD: $110. Ari: $42. Now overlay realistic Thai revenue per seat at 1.2× table turn, not 4×." },
   { ts: '06:30', text: "The chain that opened in Ari? They observed for nine months before signing. The chains that opened in Sukhumvit and Silom signed within 90 days of board approval. Time in market is the cheapest due diligence you can buy and most foreign operators skip it entirely." },
   { ts: '08:55', text: "Three questions to ask before any Bangkok lease. One: what's your dwell-time-adjusted revenue per seat? Two: what's your rent burden at 1.2× table turn? Three: are you optimizing for foot traffic or intent traffic?" },
   { ts: '11:20', text: "If you're evaluating Thailand and the answer to any of these makes you uncomfortable, don't sign. The successful entrants we've tracked all said no to multiple Sukhumvit leases before saying yes to a B-tier location that actually worked." },
@@ -96,7 +95,6 @@ const relatedReads = allArticles
   title={`EP. ${video.episode} — ${video.title} — SpoonAsia Watch`}
   description={video.description}
 >
-  {entry.data.sample && <SampleNote />}
   {isFlagship ? (
     <>
       <!-- HEADER -->
@@ -154,7 +152,7 @@ const relatedReads = allArticles
           <div class="table-wrap">
             <div class="table-head-bar">
               <span class="tab-num">Tab. 01 — Key data from EP. {video.episode}</span>
-              <span class="tab-src">Source: CBRE Thailand · Operator interviews</span>
+              <span class="tab-src">Source: sample data · Operator interviews</span>
             </div>
             <table class="data-table">
               <thead>

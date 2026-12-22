@@ -1,5 +1,4 @@
 ---
-import SampleNote from '../../components/SampleNote.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import NextStep from '../../components/NextStep.astro';
@@ -133,8 +132,8 @@ const faqs = [
 ];
 
 const sources = [
-  'CBRE Thailand — Q1 2026 Bangkok Retail Rental Report (March 2026)',
-  'Krungsri Research — Thailand Coffee Industry Outlook 2026 (February 2026)',
+  'Sample source — Bangkok retail rent report',
+  'Sample source — coffee industry outlook',
   'Author interviews with 3 foreign coffee chain operators in Thailand (April–May 2026)',
   'Walking observation across 12 Bangkok neighborhoods (January–May 2026)',
 ];
@@ -149,7 +148,6 @@ const sources = [
   image={entry?.data.image}
   jsonLd={articleLd}
 >
-  {entry?.data.sample && <SampleNote />}
   {isCategory ? (
     <>
       <section class="cat-hero">
@@ -303,7 +301,7 @@ const sources = [
           <div class="table-wrap">
             <div class="table-head-bar">
               <span class="tab-num">Tab. 01 — Rent burden by location, 2025</span>
-              <span class="tab-src">Source: CBRE Thailand</span>
+              <span class="tab-src">Source: sample data</span>
             </div>
             <table class="data-table">
               <thead>

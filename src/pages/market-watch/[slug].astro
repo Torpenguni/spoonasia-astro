@@ -1,5 +1,4 @@
 ---
-import SampleNote from '../../components/SampleNote.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NextStep from '../../components/NextStep.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -64,7 +63,6 @@ const related = allEntries
   image={entry.data.image}
   jsonLd={articleLd}
 >
-  {entry.data.sample && <SampleNote />}
   <section class="st-head">
     <div class="container-narrow">
       <div class="section-tag">▍ {story.tag}</div>

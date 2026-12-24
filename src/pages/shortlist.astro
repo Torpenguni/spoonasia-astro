@@ -1,18 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
-import { PROJECTS, ZONES } from '../lib/locations';
+import { PROJECTS } from '../lib/locations';
 ---
 <BaseLayout
-  title="Request a Bangkok Location Shortlist | SpoonAsia"
-  description="Opening a restaurant or café in Bangkok? Tell us your concept, size and rent range, and Penguin X will suggest zones and retail projects worth a site visit."
+  title="Request a Location Shortlist in Thailand | SpoonAsia"
+  description="Opening a restaurant or café in Thailand? Tell us your concept, size and rent range, and Penguin X will suggest zones and retail projects worth a site visit."
 >
   <section class="sl">
     <div class="container-narrow">
-      <h1>Request a Bangkok location shortlist</h1>
+      <h1>Request a location shortlist</h1>
       <p class="sl-dek">
-        Our map covers {PROJECTS.length} retail projects in {ZONES.length} zones. Tell us what you want to open
-        and Penguin X will suggest which ones deserve a site visit, and which to skip.
+        Our map covers {PROJECTS.length} retail projects in and around Bangkok. Tell us what you want to open
+        and Penguin X will suggest which ones deserve a site visit. Looking at another province? Say so in the form.
       </p>
       <LeadForm
         kind="shortlist"
@@ -21,7 +21,7 @@ import { PROJECTS, ZONES } from '../lib/locations';
         messageLabel="Your concept"
         messageHint="Format, unit size in sqm, rent range, target opening date"
       />
-      <p class="sl-back">Still exploring? <a href="/locations/">Browse the Bangkok location map</a></p>
+      <p class="sl-back">Still exploring? <a href="/locations/">Browse the location map</a></p>
     </div>
   </section>
 </BaseLayout>

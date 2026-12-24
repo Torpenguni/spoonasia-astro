@@ -7,7 +7,7 @@ const { stories, empty } = Astro.props;
 const [lead, second, third, ...rest] = stories;
 const meta = (s: Story) => `${showDate(s.date)} · ${s.minutes} min read`;
 ---
-{!lead && <div class="notice"><p class="notice-text">{empty} Until then, see the <a href="/locations/">Bangkok location map</a> and <a href="/operators/">operator profiles</a>.</p></div>}
+{!lead && <div class="notice"><p class="notice-text">{empty} Until then, see the <a href="/locations/">location map</a> and <a href="/operators/">operator profiles</a>.</p></div>}
 {lead && (
   <div class="hero">
     <article>

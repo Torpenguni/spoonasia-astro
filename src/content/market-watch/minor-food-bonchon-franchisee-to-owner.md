@@ -38,4 +38,4 @@ A large Thai franchise partner can become your buyer. That is good news if you w
 
 Which new Asian markets Minor opens for Bonchon first.
 
-[Find a Thai partner through Penguin X](/penguin-x/)
+[Find a Thai partner through Penguin X](/about/#contact)

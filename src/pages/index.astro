@@ -5,10 +5,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NextStep from '../components/NextStep.astro';
 import Cover from '../components/Cover.astro';
-import { TAGLINE, INTRO } from '../data/network';
+import { TAGLINE, INTRO, PROMISE } from '../data/network';
 import { allStories, showDate } from '../lib/story';
 import { isPaused } from '../lib/published.mjs';
-import { PROJECTS, ZONES } from '../lib/locations';
+import { PROJECTS } from '../lib/locations';
 import { properties } from '../data/properties';
 import { groups } from '../data/operators-map';
 import { upcomingEvents, formatRun } from '../data/events-upcoming';
@@ -22,7 +22,7 @@ const events = upcomingEvents().slice(0, 5);
 const operators = groups.map((g) => ({ ...g, live: g.brands.filter((b) => b.status === 'active').length })).sort((a, b) => b.live - a.live).slice(0, 6);
 
 const start = [
-  { head: 'Compare Bangkok locations', note: `${PROJECTS.length} retail projects in ${ZONES.length} zones, on one map`, href: '/locations/' },
+  { head: 'Compare locations', note: `${PROJECTS.length} retail projects in and around Bangkok, on one map`, href: '/locations/' },
   { head: 'See who runs the restaurant chains', note: `${groups.length} operator groups and their brands`, href: '/operators/' },
   { head: 'Check listed food suppliers', note: 'Thai-listed companies that sell into kitchens', href: '/supplier-intel/' },
   { head: 'Plan a trade show visit', note: 'Industry events in Thailand and abroad', href: '/events/' },
@@ -39,8 +39,8 @@ const start = [
       <div class="intro">
         <h1>{TAGLINE}</h1>
         <div>
-          <p>{INTRO}</p>
-          <div class="intro-go"><a href="/locations/" class="go">Explore Bangkok locations</a><a href="/penguin-x/" class="go plain">Talk to us</a></div>
+          {PROMISE.map((p) => <p>{p}</p>)}
+          <div class="intro-go"><a href="/locations/" class="go">Explore locations</a><a href="/about/#contact" class="go plain">Talk to us</a></div>
         </div>
       </div>
     </div>
@@ -54,10 +54,10 @@ const start = [
             <div class="well hero-well"><img src={heroFile.image} alt="" width="1600" height="900" /></div>
           </a>
           <p class="credit-line">{heroFile.name}{heroFile.imageCredit && <> · Photo: <a href={heroFile.imageCreditHref} target="_blank" rel="noopener">{heroFile.imageCredit}</a></>}</p>
-          <h2 class="hero-headline"><a href="/locations/">Where should your restaurant open in Bangkok?</a></h2>
+          <h2 class="hero-headline"><a href="/locations/">Where should your restaurant open in Thailand?</a></h2>
           <p class="hero-dek">
-            Compare {PROJECTS.length} malls, community malls and mixed-use projects by landlord, audience,
-            rail access and CBRE rent benchmark, then shortlist the ones worth a site visit.
+            Start with Bangkok, where most of the trade is. Compare {PROJECTS.length} malls and mixed-use projects by
+            landlord, audience, rail access and rent, then shortlist the ones worth a site visit.
           </p>
           <div class="cols hero-sub">
             {files.slice(0, 3).map((p) => (
@@ -195,8 +195,9 @@ const start = [
   .band-body { padding: 26px 0 34px; }
 
   /* ---- what this site is for --------------------------------- */
-  .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; padding: 38px 0 34px; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; padding: 38px 0 34px; }
   .intro h1 { font-size: clamp(34px, 4.6vw, 56px); letter-spacing: -.038em; line-height: 1.02; }
+  .intro p + p { margin-top: 10px; }
   .intro p { font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
   .intro-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .go { font-size: 14px; font-weight: 600; padding: 12px 18px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }

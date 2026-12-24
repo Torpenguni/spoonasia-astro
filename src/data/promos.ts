@@ -24,10 +24,10 @@ export interface Promo {
 export const promos: Promo[] = [
   {
     eyebrow: 'Penguin X',
-    title: 'Find the right Bangkok location for your restaurant',
+    title: 'Find the right location for your restaurant',
     when: 'Location shortlist',
     cta: 'Send a request',
-    place: 'Bangkok',
+    place: 'Thailand',
     href: '/shortlist/',
   },
 ];

@@ -4,6 +4,7 @@
 // on the page, and rent is always CBRE's zone benchmark, never a unit quote.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/locations-pages.css';
+import { clip, fitTitle } from '../../lib/schema';
 import {
   PROJECTS, GROUPS, TYPES, SEGS, TAGS, STATUS, LINK, RINGS, RENT_SOURCE,
   zoneByKey, zoneUrl, projectUrl, provinceOf, profileOf, projectsIn, photosOf, nearest, fmt, listJoin, type Project,
@@ -33,7 +34,7 @@ const rentLine = z.rent
 const segText = listJoin(p.segments.map((s) => SEGS[s].toLowerCase()));
 
 const desc = (f?.about ?? `${p.name} is a ${type.name.toLowerCase()} in ${z.name}, ${province}.`).replace(/\s+/g, ' ');
-const metaDesc = desc.length > 158 ? `${desc.slice(0, 155).replace(/\s+\S*$/, '')}…` : desc;
+const metaDesc = clip(desc);
 
 // Questions an operator actually asks before a site visit, answered from the file.
 const faq = [
@@ -99,7 +100,7 @@ const hero = photos[0];
 ---
 
 <BaseLayout
-  title={`${p.name}, ${province === 'Bangkok' ? 'Bangkok' : province}: F&B Location Profile | SpoonAsia`}
+  title={fitTitle(`${p.name}, ${province}: F&B Location Profile | SpoonAsia`, `${p.name}: F&B Location Profile | SpoonAsia`, `${p.name}: F&B Location | SpoonAsia`)}
   description={metaDesc}
   image={hero?.src}
   imageAlt={hero ? p.name : undefined}

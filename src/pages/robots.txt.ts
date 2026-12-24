@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
     'Allow: /',
     'Disallow: /admin/',
     '',
-    ...(isPrelaunch(site) ? [] : [`Sitemap: ${origin}/sitemap-index.xml`, '']),
+    ...(isPrelaunch(site) ? [] : [`Sitemap: ${origin}/sitemap-index.xml`, `Sitemap: ${origin}/news-sitemap.xml`, '']),
   ].join('\n');
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

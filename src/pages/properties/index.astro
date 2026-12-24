@@ -6,6 +6,7 @@ import RailSignup from '../../components/rail/RailSignup.astro';
 import RailPromo from '../../components/rail/RailPromo.astro';
 import RailLatest from '../../components/rail/RailLatest.astro';
 import { properties, groupLabels, type PropertyGroup } from '../../data/properties';
+import { breadcrumb, collection, originOf } from '../../lib/schema';
 
 const order: PropertyGroup[] = ['open', 'next', 'announced'];
 const grouped = order.map((g) => ({
@@ -17,11 +18,16 @@ const topics = order.map((g) => ({
   label: groupLabels[g],
   count: properties.filter((p) => p.group === g).length,
 }));
+
+const description = `${properties.length} mega-projects and malls in and around Bangkok, read for restaurant operators: who should sign, who should not, and when.`;
+const o = originOf(Astro.site, Astro.url);
+const ld = [collection(o, '/properties/', 'Property files', description, grouped.flatMap((g) => g.items).map((p) => ({ name: p.name, path: `/properties/${p.slug}/` }))), breadcrumb(o, [['Locations', '/locations/'], ['Property files', '/properties/']])];
 ---
 
 <BaseLayout
-  title="Property Files — SpoonAsia"
-  description="Every Bangkok mega-project and mall the market is talking about, read through an operator's P&L — who should sign, who shouldn't, and when. One file per property."
+  title="Bangkok Mega-Projects & New Malls for F&B | SpoonAsia"
+  description={description}
+  jsonLd={ld}
 >
   <SectionFront title="Property Files" topics={topics}>
 

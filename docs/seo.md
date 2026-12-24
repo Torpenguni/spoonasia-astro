@@ -19,13 +19,26 @@
 - `/for/<ประเทศ>/` เกิดขึ้นเองเมื่อมีบทความอังกฤษที่ติ๊กประเทศนั้นครบ 3 บทความ (`MARKET_MIN` ใน `src/lib/published.mjs`) น้อยกว่านี้จะเป็นหน้าบางที่เครื่องมือค้นหาไม่สนใจ
 - บทความญี่ปุ่นและเกาหลีเขียนใหม่ให้คนอ่านประเทศนั้น ไม่แปล และให้เจ้าของภาษาอ่านก่อน ใส่ช่อง "บทความอังกฤษที่เป็นเรื่องเดียวกัน" เฉพาะเมื่อเนื้อหาตรงกันจริง
 
+## โครงของทุกบทความ (แบบเดียวกับ torpenguin.com)
+
+1. ย่อหน้าแรกตอบคำถามหลักทันที
+2. สรุปคำตอบ 2–5 ข้อ ใต้รูปปก (`points`)
+3. เนื้อหาแบ่งด้วย H2
+4. คำถามที่พบบ่อย 2–4 ข้อ ตอบด้วยข้อมูลที่มีในบทความเท่านั้น (`faq`)
+5. แหล่งที่มาที่เปิดดูได้ และลิงก์ภายในอย่างน้อย 2 จุด
+
+หน้าโปรไฟล์ผู้ประกอบการใช้โครงเดียวกัน ย่อหน้าสรุปอยู่ใน `src/data/operators-about.ts` ส่วน FAQ สร้างจากข้อมูลใน `operators-map.ts` เอง
+
 ## สิ่งที่เว็บทำให้เอง
 
 | เรื่อง | ไฟล์ |
 |---|---|
 | ข้อมูลบทความ คำถาม และเส้นทางหน้าแบบที่เครื่องอ่านได้ (schema.org) | `src/components/StoryPage.astro` |
+| ข้อมูลแบบเดียวกันของหน้ารวม โปรไฟล์ผู้ประกอบการ property file และปฏิทินงาน | `src/lib/schema.ts` |
+| ผู้จัดทำเว็บ (Penguin X และผู้ก่อตั้ง) ใช้รหัสเดียวกับ penguinx.co | `src/layouts/BaseLayout.astro` |
 | บอกว่าหน้าไหนเป็นเรื่องเดียวกันคนละภาษา (hreflang) | `src/layouts/BaseLayout.astro` |
 | sitemap พร้อมวันที่แก้ล่าสุด | `astro.config.mjs` |
+| sitemap ข่าวใน 48 ชั่วโมง สำหรับ Google News | `src/pages/news-sitemap.xml.ts` |
 | RSS แต่ละภาษา | `src/pages/rss.xml.ts`, `src/pages/[lang]/rss.xml.ts` |
 | แจ้ง Bing และ Naver เมื่อบทความเปลี่ยน (IndexNow) | `scripts/indexnow.mjs` |
 | `llms.txt` สำหรับเครื่องมือ AI อื่น Google ไม่ใช้ไฟล์นี้ | `src/pages/llms.txt.ts` |
@@ -37,7 +50,7 @@
 1. ย้ายโดเมน แล้วตั้ง `SITE_URL` ใน Railway เป็นที่อยู่จริง
 2. ใน GitHub ของ repo นี้: Settings → Secrets and variables → Actions → Variables เพิ่ม `SITE_URL` ค่าเดียวกัน
 3. เปิดบัญชีแล้วเอารหัสยืนยันมาใส่ใน `src/data/search-engines.ts`: Google Search Console, Bing Webmaster Tools, Naver Search Advisor
-4. ส่ง `sitemap-index.xml` ในทั้งสามที่ และส่ง RSS ภาษาเกาหลีใน Naver
+4. ส่ง `sitemap-index.xml` ในทั้งสามที่ ส่ง `news-sitemap.xml` ใน Google และส่ง RSS ภาษาเกาหลีใน Naver
 5. ใน Search Console ตรวจว่าเว็บเปิดให้แสดงในฟีเจอร์ generative AI ของ Google แล้ว
 
 ## ดูแลต่อ

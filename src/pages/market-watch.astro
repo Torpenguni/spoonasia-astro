@@ -8,13 +8,19 @@ import RailPromo from '../components/rail/RailPromo.astro';
 import RailMovers from '../components/rail/RailMovers.astro';
 import { newsStories } from '../lib/story';
 import { has } from '../lib/published.mjs';
+import { breadcrumb, collection, originOf } from '../lib/schema';
 
 const stories = await newsStories();
 const topics = has.deals ? [{ label: 'All news', href: '/market-watch' }, { label: 'M&A', href: '/deals' }] : [];
+
+const description = "News on Thailand's restaurant market for foreign brands, suppliers and investors: brand entries, mall leasing, deals and market outlook.";
+const o = originOf(Astro.site, Astro.url);
+const ld = [collection(o, '/market-watch/', 'News', description, stories.map((s) => ({ name: s.title, path: s.href }))), breadcrumb(o, [['News', '/market-watch/']])];
 ---
 <BaseLayout
   title="Thailand Restaurant News | SpoonAsia"
-  description="News on Thailand's restaurant market for foreign brands, suppliers and investors: brand entries, mall leasing, deals and market outlook, with what each story means for you."
+  description={description}
+  jsonLd={ld}
 >
   <SectionFront title="News" dek="What is moving in Thailand's restaurant market, and what it means if you are planning to enter." topics={topics} activeTopic="All news">
     <StoryFront stories={stories} empty="Our first stories are on the way." />

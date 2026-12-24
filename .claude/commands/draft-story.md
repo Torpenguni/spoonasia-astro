@@ -28,6 +28,10 @@ A 250–500 word draft, saved to `src/content/market-watch/<slug>.md`. Default t
    sources:
      - label: "<Publisher: title>"
        url: "<link>"
+   question: "<the one question this story answers>"
+   seoTitle: "<max 48 characters, only when the headline is longer>"
+   points: ["<the news in short>", "<2–4 lines, each a full sentence that stands on its own>"]
+   faq: [{ q: "<follow-up question>", a: "<short answer, only facts from this story>" }]  # 2–3
    draft: true
    ---
    ```
@@ -35,7 +39,7 @@ A 250–500 word draft, saved to `src/content/market-watch/<slug>.md`. Default t
 4. **Body** — markdown:
    - Lead with the specific fact or move. Every number needs a source; never invent one
    - 2–3 paragraphs of context and implication
-   - Optional: 1 internal link to a related Analysis article (`[link](/analysis/<slug>)`)
+   - 2 internal links: an operator profile, a location page or a related article
    - Optional: 1 line of "what to watch" close
 
 5. **Verify** with `npm run build`. If errors, fix and re-run.

@@ -379,7 +379,7 @@ export async function articleView(ctx: Ctx, slug: string | null, planId?: string
           text('seoTitle', 'ชื่อในผลค้นหา (ไม่บังคับ)', { count: () => LENGTH[lang()].title, help: 'เว้นว่างไว้ = ใช้หัวข้อบทความ' }),
           lines('points', 'สรุปคำตอบ', 'บรรทัดละ 1 ข้อ รวม 2–5 ข้อ แสดงใต้รูปปก'),
           seoBox),
-        group('คำถามที่พบบ่อย (ไม่บังคับ)', !!data.faq?.length, h('p.note', {}, 'ใส่เฉพาะคำถามที่ลูกค้าถามจริงและเนื้อหายังไม่ได้ตอบ'), pairs('faq', ['q', 'คำถาม'], ['a', 'คำตอบ'], '+ เพิ่มคำถาม')),
+        group('คำถามที่พบบ่อย', !!data.faq?.length, h('p.note', {}, '2–4 คำถามที่ผู้อ่านจะถามต่อ ตอบสั้นๆ ด้วยข้อมูลที่มีในบทความเท่านั้น แสดงท้ายบทความ'), pairs('faq', ['q', 'คำถาม'], ['a', 'คำตอบ'], '+ เพิ่มคำถาม')),
         group('แหล่งที่มา', true, h('div.sources', {}, pairs('sources', ['label', 'ชื่อแหล่งที่มา'], ['url', 'https://'], '+ เพิ่มแหล่งที่มา'))),
         group('ตั้งค่าเพิ่มเติม (ไม่บังคับ)', false,
           text('imageAlt', 'รูปปกคืออะไร', { help: 'เช่น Atrium of ICONSIAM, Bangkok' }),

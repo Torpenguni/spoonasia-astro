@@ -4,6 +4,14 @@ dek: "Minor Food went from running the restaurants to owning the brand outside t
 tag: "M&A"
 author: "SpoonAsia Desk"
 date: 2026-12-23T09:00:00
+markets:
+  - "south-korea"
+question: "Who owns Bonchon now?"
+seoTitle: "Minor Food Buys Bonchon Outside the Americas"
+points:
+  - "Minor Food owns Bonchon everywhere outside the Americas. Serruya Private Equity took North, Central and South America."
+  - "Minor put its net investment at $50 million (about THB 1.66 billion). The total price was not disclosed."
+  - "Before you sign a master franchise, settle what happens if either side is sold, who has the first right to buy, and who owns the recipes."
 sources:
   - label: "Fast Casual: Bonchon acquisition closes"
     url: "https://www.fastcasual.com/news/bonchon-acquisition-by-minor-food-serruya-private-equity-closes/"
@@ -11,9 +19,16 @@ sources:
     url: "https://www.nationthailand.com/business/corporate/40069669"
   - label: "Entrepreneur Asia Pacific: Minor Food takes Bonchon beyond Thailand"
     url: "https://apac.entrepreneur.com/business-news/minor-food-takes-bonchon-beyond-thailand-in-global-ownership-deal"
+faq:
+  - q: "How many Bonchon restaurants are there?"
+    a: "About 500 in the chain. Minor was running 133 of them by the time it bought the brand."
+  - q: "When did Minor Food start running Bonchon in Thailand?"
+    a: "In 2019, when it bought the operator of more than 40 Bonchon restaurants. It secured the Thai master franchise rights in 2020."
+  - q: "Who sold Bonchon?"
+    a: "Korean private equity firm VIG Partners and the founding Seo family."
 ---
 
-Minor Food spent years running Bonchon restaurants in Thailand. Since the deal closed, as reported on September 2, 2026, it owns the Korean fried chicken brand everywhere outside the Americas. Canada's Serruya Private Equity took North, Central and South America.
+[Minor Food](/operators/minor-food/) spent years running Bonchon restaurants in Thailand. Since the deal closed, as reported on September 2, 2026, it owns the Korean fried chicken brand everywhere outside the Americas. Canada's Serruya Private Equity took North, Central and South America.
 
 ## The deal
 

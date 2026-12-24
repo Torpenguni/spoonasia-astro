@@ -1,0 +1,19 @@
+---
+// Questions and answers at the end of a page. The same pairs go into the page's FAQPage data (src/lib/schema.ts).
+import type { Faq } from '../lib/schema';
+interface Props { title: string; faq: Faq[] }
+const { title, faq } = Astro.props;
+---
+{faq.length > 0 && (
+  <section class="faq" id="faq">
+    <h2>{title}</h2>
+    {faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}
+  </section>
+)}
+<style>
+  .faq { margin-top: 40px; }
+  h2 { font-size: 22px; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 4px; }
+  div { padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  h3 { font-size: 17px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
+  p { font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+</style>

@@ -26,7 +26,8 @@ function story(e: Entry): Story {
     slug: e.slug, section: news ? 'news' : 'analysis', href: urlOf(news ? 'news' : 'analysis', e.slug, d.lang),
     title: 'headline' in d ? d.headline : d.title, dek: d.dek, tag: d.tag, topic: 'category' in d ? d.category : d.tag, author: d.author,
     date: d.date, updated: d.updated, image: d.image, imageAlt: d.imageAlt, imageCredit: d.imageCredit, imageCreditUrl: d.imageCreditUrl,
-    sources: d.sources, sample: d.sample, minutes: Math.max(1, Math.round(minutes)), entry: e,
+    // Our own pages cited as a source follow the site when it moves to its real domain.
+    sources: d.sources.map((x) => ({ ...x, url: x.url.replace('https://spoonasia-astro-production.up.railway.app', import.meta.env.SITE.replace(/\/$/, '')) })), sample: d.sample, minutes: Math.max(1, Math.round(minutes)), entry: e,
     lang: d.lang, markets: d.markets, seoTitle: d.seoTitle, points: d.points, faq: d.faq, pair: d.pair,
   };
 }

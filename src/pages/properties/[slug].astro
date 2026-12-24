@@ -2,6 +2,8 @@
 import NextStep from '../../components/NextStep.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { properties } from '../../data/properties';
+import { breadcrumb, clip, fitTitle, originOf } from '../../lib/schema';
+import { PROJECTS, projectUrl } from '../../lib/locations';
 
 export async function getStaticPaths() {
   return properties.map((p) => ({ params: { slug: p.slug }, props: { property: p } }));
@@ -23,11 +25,35 @@ const factsheet = [
   { label: 'Customer base', value: p.customers },
   { label: 'Market tier', value: p.tier },
 ];
+
+// The same building has a location profile (rail, audience, rent, FAQ). Both pages name one place, so they add up instead of competing.
+const profile = PROJECTS.find((x) => x.file === p.slug);
+const o = originOf(Astro.site, Astro.url);
+const path = `/properties/${p.slug}/`;
+const placeId = profile ? `${o}${projectUrl(profile)}#place` : `${o}${path}#place`;
+const description = clip(p.read);
+const ld = [
+  {
+    '@type': 'WebPage',
+    '@id': `${o}${path}#page`,
+    url: `${o}${path}`,
+    name: `${p.name}: property file`,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${o}/#website` },
+    primaryImageOfPage: new URL(p.image, o).href,
+    about: { '@type': 'Place', '@id': placeId, name: p.name, address: p.location },
+  },
+  breadcrumb(o, [['Locations', '/locations/'], ['Property files', '/properties/'], [p.name, path]]),
+];
 ---
 
 <BaseLayout
-  title={`${p.name} — Property File — SpoonAsia`}
-  description={p.read}
+  title={fitTitle(`${p.name}: F&B Property File | SpoonAsia`, `${p.name} Property File | SpoonAsia`)}
+  description={description}
+  image={p.image}
+  imageAlt={p.name}
+  jsonLd={ld}
 >
   <article class="file">
     <div class="container-narrow">
@@ -92,6 +118,8 @@ const factsheet = [
         </dl>
       </div>
 
+      {profile && <p class="profile">Rail access, audience and rent benchmark: <a href={projectUrl(profile)}>{p.name} location profile</a></p>}
+
       {p.sections.map((s) => (
         <section class="story">
           <h2 class="story-head">{s.head}</h2>
@@ -128,6 +156,8 @@ const factsheet = [
 
 <style>
   .file { padding: 40px 0 80px; }
+  .profile { font-size: 15px; line-height: 1.6; margin: 18px 0 0; }
+  .profile a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
   .crumbs {
     font-family: var(--font-mono);

@@ -15,6 +15,8 @@ const NOINDEX = ZONES.filter((z) => !zoneIndexable(z.key)).map((z) => z.slug);
 export default defineConfig({
   site: SITE,
   trailingSlash: 'ignore',
+  // One About us page. torpenguin.com and older links still point at /penguin-x.
+  redirects: { '/penguin-x': '/about/' },
   integrations: [
     sitemap({
       // Thin zone pages carry noindex; keep them out of the sitemap too.

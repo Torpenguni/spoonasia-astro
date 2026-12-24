@@ -26,7 +26,7 @@ const today = new Date().toLocaleDateString('en-US', {
       </button>
 
       <div class="masthead-left">
-        <span class="masthead-date" data-masthead-date>{today} · Bangkok</span>
+        <span class="masthead-date" data-masthead-date>{today} · Thailand</span>
       </div>
 
       <div class="masthead-brand">
@@ -55,8 +55,8 @@ const today = new Date().toLocaleDateString('en-US', {
           </a>
         );
       })}
-      <a href="/penguin-x" class={`primary-nav-link cta ${currentPath.startsWith('/penguin-x') ? 'active' : ''}`}>
-        Work with us
+      <a href="/about/" class={`primary-nav-link cta ${currentPath.startsWith('/about') ? 'active' : ''}`}>
+        About us
       </a>
     </div>
   </div>
@@ -220,6 +220,6 @@ const today = new Date().toLocaleDateString('en-US', {
   // Repaint it with today's date in Bangkok when the page loads.
   const el = document.querySelector<HTMLElement>('[data-masthead-date]');
   if (el) {
-    el.textContent = `${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Bangkok' })} · Bangkok`;
+    el.textContent = `${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Bangkok' })} · Thailand`;
   }
 </script>

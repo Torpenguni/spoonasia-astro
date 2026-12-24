@@ -57,4 +57,4 @@ The biggest name is not always the safest choice. A large group can close a smal
 
 The useful question is who loses more if your brand fails in Thailand: you, or your partner?
 
-[See all 19 operator profiles](/operators/) or [find a partner through Penguin X](/penguin-x/)
+[See all 19 operator profiles](/operators/) or [find a partner through Penguin X](/about/#contact)

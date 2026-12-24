@@ -5,7 +5,12 @@ export const PENGUINX = 'https://www.penguinx.co';
 
 /** What SpoonAsia is for. Shown under the logo, on the homepage, in the footer and in search results. */
 export const TAGLINE = "Your gateway to Thailand's F&B market";
-export const INTRO = 'Compare Bangkok locations, see who runs the restaurant chains, and meet local partners. For foreign brands, suppliers and investors.';
+export const INTRO = 'For people abroad who want to expand, invest or work in Thailand’s restaurant business. From insiders with a network built over more than 10 years.';
+/** The same promise at full length, for the homepage. */
+export const PROMISE = [
+  'SpoonAsia is for people abroad who want to open in Thailand, invest in or buy a restaurant business here, or work in the industry.',
+  'Our view comes from insiders: people who work in this business and have built a network here for more than 10 years.',
+];
 
 export const network = [
   { label: 'Penguin X', href: `${PENGUINX}/`, note: 'Business services and market entry' },
@@ -18,7 +23,7 @@ export const network = [
 export const nextSteps = [
   {
     who: 'Restaurant & café brands',
-    head: 'Find the right Bangkok location',
+    head: 'Find the right location',
     body: 'Tell us your concept, size and rent range. We will suggest zones and projects worth a site visit.',
     cta: 'Request a location shortlist',
     href: '/shortlist/',

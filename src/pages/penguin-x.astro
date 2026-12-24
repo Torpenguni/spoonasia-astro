@@ -13,8 +13,8 @@ const figures = [
 ];
 
 const schools = [
-  { name: 'Restaurant Business Academy', logo: 'rba', h: 58, img: 'rba', body: 'Short courses on the parts of the business that decide whether a restaurant survives: costs, operations and marketing.', href: 'https://www.restaurantbusinessacademy.co/', site: 'restaurantbusinessacademy.co' },
-  { name: 'Restaurant MBA', logo: 'rmba', h: 46, img: 'rmba', body: 'A master’s programme for restaurant owners, run with the University of the Thai Chamber of Commerce.', href: 'https://gs.utcc.ac.th/master-degree/restaurant-mba/', site: 'gs.utcc.ac.th' },
+  { name: 'Restaurant Business Academy', logo: 'rba', h: 58, img: 'rba', body: 'Short courses on costs, operations and marketing.', href: 'https://www.restaurantbusinessacademy.co/' },
+  { name: 'Restaurant MBA', logo: 'rmba', h: 46, img: 'rmba', body: 'A master’s degree for restaurant owners at the University of the Thai Chamber of Commerce.', href: 'https://gs.utcc.ac.th/master-degree/restaurant-mba/' },
 ];
 const books = ['restaurant-bible', 'restaurant-101', 'food-delivery-101', 'jeng-nai-kradat', 'marketing', 'cafe-startup', 'khai-dee-mai-dai'];
 
@@ -57,7 +57,7 @@ const services = [
           <div class="px-btns"><a class="btn-a" href="#contact">Send an enquiry</a><a class="btn-b" href="#services">How we can help</a></div>
         </div>
       </div>
-      <img class="px-photo" src={`${I}/hero.webp`} alt="A full hall at the Thailand Restaurant Conference" width="1800" height="760" fetchpriority="high" />
+      <img class="px-photo" src={`${I}/hero.webp`} alt="A full hall at the Thailand Restaurant Conference" width="1800" height="600" fetchpriority="high" />
       <dl class="px-figs">
         {figures.map((f) => <div><dt>{f.t}</dt><dd>{f.n}</dd></div>)}
       </dl>
@@ -65,22 +65,25 @@ const services = [
     </div>
   </section>
 
-  <section class="px-sec" id="media">
+  <section class="px-media" id="media">
+    <picture>
+      <source media="(max-width: 720px)" srcset={`${I}/media-m.webp`} />
+      <img src={`${I}/media.webp`} alt="Thai restaurant owners and cooks at work" loading="lazy" />
+    </picture>
     <div class="container">
-      <header><h2>Media</h2><p>Where Thai restaurant owners get their news, and where foreign readers get ours.</p></header>
-      <div class="px-lead">
-        <img src={`${I}/torpenguin.webp`} alt="Tor interviews a restaurant owner for Torpenguin" width="1200" height="760" loading="lazy" />
-        <div>
-          <img class="lg" src={`${I}/logos/torpenguin.png`} alt="" width="128" height="128" style="height:72px" loading="lazy" />
+      <h2>Media</h2>
+      <div class="px-chan">
+        <article>
+          <img src={`${I}/logos/torpenguin.png`} alt="" width="56" height="56" loading="lazy" />
           <h3>Torpenguin</h3>
-          <p>Videos, articles and interviews about running a restaurant in Thailand, in Thai. More than two million people follow it across its channels.</p>
+          <p>Videos, articles and interviews with the people who run Thailand’s restaurants, in Thai. More than two million followers.</p>
           <a class="more" href="https://torpenguin.com/" target="_blank" rel="noopener">torpenguin.com ↗</a>
-        </div>
-      </div>
-      <div class="px-spoon">
-        <p class="word" aria-hidden="true"><b>Spoon</b>Asia<i></i></p>
-        <p>SpoonAsia covers the same market in English: where to open in Bangkok, who runs the restaurant chains, and what the news means for a brand planning to enter.</p>
-        <a class="more" href="/market-watch/">Read the news →</a>
+        </article>
+        <article>
+          <h3 class="word"><b>Spoon</b>Asia<i aria-hidden="true"></i></h3>
+          <p>The same market in English: where to open in Bangkok, who runs the chains, and what the news means for a brand planning to enter.</p>
+          <a class="more" href="/market-watch/">Read the news →</a>
+        </article>
       </div>
     </div>
   </section>
@@ -88,181 +91,191 @@ const services = [
   <section class="px-sec" id="school">
     <div class="container">
       <header><h2>Business school</h2><p>Courses taught by people who have run restaurants themselves.</p></header>
-      <div class="px-two">
+      <div class="px-three">
         {schools.map((s) => (
           <article>
-            <img class="ph" src={`${I}/${s.img}.webp`} alt={`A class at ${s.name}`} width="960" height="600" loading="lazy" />
+            <img class="ph" src={`${I}/${s.img}.webp`} alt={`A class at ${s.name}`} width="800" height="450" loading="lazy" />
             <div class="lgbox"><img class="lg" src={`${I}/logos/${s.logo}.png`} alt="" style={`height:${s.h}px`} loading="lazy" /></div>
-            <h3>{s.name}</h3>
+            <h3><a href={s.href} target="_blank" rel="noopener">{s.name} ↗</a></h3>
             <p>{s.body}</p>
-            <a class="more" href={s.href} target="_blank" rel="noopener">{s.site} ↗</a>
           </article>
         ))}
-      </div>
-      <div class="px-books">
-        <div><h3>Seven books</h3><p>Written by our founder, Tor, since 2019. Thai restaurant owners use them to plan, cost and run their shops.</p></div>
-        <ul>{books.map((b) => <li><img src={`${I}/book-${b}.webp`} alt="" width="280" height="410" loading="lazy" /></li>)}</ul>
+        <article>
+          <ul class="px-books">{books.map((b) => <li><img src={`${I}/book-${b}.webp`} alt="" width="280" height="410" loading="lazy" /></li>)}</ul>
+          <div class="lgbox"><img class="lg" src={`${I}/logos/torpenguin.png`} alt="" style="height:54px" loading="lazy" /></div>
+          <h3>Seven books</h3>
+          <p>Written by our founder, Tor, since 2019, on planning, costing and running a restaurant.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="px-sec" id="events">
     <div class="container">
-      <header><h2>Events</h2><p>Four events we run ourselves. Owners come to learn and to choose suppliers.</p></header>
+      <header><h2>Events</h2><p>Four events we run ourselves. Owners come to learn and to choose suppliers. <a href="/events/">See dates</a></p></header>
       <div class="px-four">
         {events.map((e) => (
           <article>
-            <img class="ph" src={`${I}/${e.img}.webp`} alt={`Visitors at ${e.name}`} width="960" height="600" loading="lazy" />
+            <img class="ph" src={`${I}/${e.img}.webp`} alt={`Visitors at ${e.name}`} width="800" height="450" loading="lazy" />
             <div class="lgbox"><img class="lg" src={`${I}/logos/${e.logo}.png`} alt="" style={`height:${e.h}px`} loading="lazy" /></div>
             <h3><a href={e.href} target="_blank" rel="noopener">{e.name} ↗</a></h3>
             <p>{e.body}</p>
           </article>
         ))}
       </div>
-      <a class="more" href="/events/">Dates and past events →</a>
     </div>
   </section>
 
   <section class="px-sec" id="community">
     <div class="container">
       <header><h2>Community</h2><p>The largest restaurant community in Thailand: more than 12,000 owners in 52 provinces.</p></header>
-      <div class="px-lead flip">
-        <img src={`${I}/lk-1.webp`} alt="Restaurant owners at a #LongKaek dinner" width="1000" height="640" loading="lazy" />
+      <div class="px-comm">
         <div>
-          <img class="lg" src={`${I}/logos/longkaek.png`} alt="" style="height:76px" loading="lazy" />
+          <img class="lg" src={`${I}/logos/longkaek.png`} alt="" style="height:64px" loading="lazy" />
           <h3>#LongKaek</h3>
-          <p>Long kaek is the old Thai custom of neighbours helping each other at harvest. Ours is a dinner: restaurant owners eat at another owner’s place, talk openly about the business and go home with people to call. We have hosted 102 of them.</p>
+          <p>Named after the old Thai custom of neighbours helping each other at harvest. Restaurant owners eat at another owner’s place, talk openly about the business and go home with people to call. 102 dinners so far.</p>
           <a class="more" href={`${PENGUINX}/events/longkaek.html`} target="_blank" rel="noopener">See the dinners ↗</a>
         </div>
-      </div>
-      <div class="px-row">
-        {[2, 3, 4].map((n) => <img src={`${I}/lk-${n}.webp`} alt="Owners meeting at a #LongKaek dinner" width="760" height="486" loading="lazy" />)}
+        <img class="big" src={`${I}/lk-1.webp`} alt="Restaurant owners at a #LongKaek dinner" width="1000" height="640" loading="lazy" />
+        <img src={`${I}/lk-2.webp`} alt="Owners talking over a meal" width="760" height="486" loading="lazy" />
+        <img src={`${I}/lk-3.webp`} alt="Owners on stage at a #LongKaek evening" width="760" height="486" loading="lazy" />
       </div>
     </div>
   </section>
 
   <section class="px-sec" id="services">
     <div class="container">
-      <header><h2>How we can help</h2><p>Foreign brands, suppliers and investors use this network to test a product, sell it and find partners in Thailand.</p></header>
+      <header><h2>How we can help</h2><p>Foreign brands, suppliers and investors use this network to test, sell and find partners. <a href={`${PENGUINX}/#work`} target="_blank" rel="noopener">See past projects ↗</a></p></header>
       <ul class="px-svc">
         {services.map((s) => {
           const out = s.href.startsWith('http');
           return <li><a href={s.href} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}><h3>{s.head}<span aria-hidden="true">{out ? '↗' : '→'}</span></h3><p>{s.body}</p></a></li>;
         })}
       </ul>
-      <a class="more" href={`${PENGUINX}/#work`} target="_blank" rel="noopener">Past projects and clients on penguinx.co ↗</a>
     </div>
   </section>
 
   <section class="px-sec" id="contact">
-    <div class="container">
-      <header><h2>Send an enquiry</h2><p>Tell us what you want to do in Thailand. We reply by email.</p></header>
-      <div class="px-form"><LeadForm kind="briefing" submit="Send enquiry" messageLabel="What do you want to do in Thailand?" messageHint="Your product or concept, the stage you are at, and what you need" /></div>
+    <div class="container px-contact">
+      <div><h2>Send an enquiry</h2><p>Tell us what you want to do in Thailand. We reply by email.</p></div>
+      <LeadForm kind="briefing" submit="Send enquiry" messageLabel="What do you want to do in Thailand?" messageHint="Your product or concept, the stage you are at, and what you need" />
     </div>
   </section>
 </BaseLayout>
 
 <style>
   img { display: block; max-width: 100%; }
-  h1 { font-size: clamp(32px, 4.6vw, 56px); font-weight: 700; line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
-  h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
-  h3 { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -.022em; }
-  p { font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
-  .more { display: inline-block; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+  h1 { font-size: clamp(30px, 4vw, 48px); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+  h2 { font-size: clamp(24px, 2.5vw, 30px); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
+  h3 { font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -.022em; margin-bottom: 6px; }
+  p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
+  .more { display: inline-block; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--accent); padding-bottom: 1px; margin-top: 12px; }
   .more:hover, h3 a:hover { color: var(--accent); }
 
-  .px-hero { padding: 40px 0 30px; }
-  .px-logo { width: 176px; height: auto; margin-bottom: 30px; }
+  .px-hero { padding: 30px 0 22px; }
+  .px-logo { width: 150px; height: auto; margin-bottom: 20px; }
   .px-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .px-hero-grid p { font-size: 18px; margin-bottom: 14px; }
-  .px-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-  .px-btns a { font-size: 14px; font-weight: 600; padding: 12px 18px; border: 1px solid var(--ink); }
+  .px-hero-grid p { font-size: 17px; margin-bottom: 12px; }
+  .px-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .px-btns a { font-size: 14px; font-weight: 600; padding: 11px 18px; border: 1px solid var(--ink); }
   .btn-a { background: var(--ink); color: var(--paper); }
   .btn-a:hover { background: var(--accent); border-color: var(--accent); }
   .btn-b:hover { color: var(--accent); border-color: var(--accent); }
-  .px-photo { width: 100%; height: auto; margin-top: 38px; }
-  .px-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
-  .px-figs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 22px 20px 20px; border-left: 1px solid var(--rule); }
+  .px-photo { width: 100%; height: auto; margin-top: 26px; }
+  .px-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .px-figs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px 18px 6px; border-left: 1px solid var(--rule); }
   .px-figs div:first-child { padding-left: 0; border-left: 0; }
-  .px-figs dd { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .px-figs dt { font-size: 15px; line-height: 1.45; color: var(--ink-soft); margin-top: 4px; }
-  .px-asof { font-size: 13px; color: var(--ink-faint); margin-top: 10px; }
+  .px-figs dd { margin: 0; font-size: clamp(26px, 2.8vw, 34px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .px-figs dt { font-size: 14px; line-height: 1.4; color: var(--ink-soft); margin-top: 3px; }
+  .px-asof { font-size: 13px; color: var(--ink-faint); margin-top: 8px; }
 
-  .px-sec { border-top: 1px solid var(--rule-hard); padding: 40px 0 48px; scroll-margin-top: 20px; }
-  .px-sec header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 48px; align-items: baseline; margin-bottom: 28px; }
-  .px-sec header p { font-size: 17px; }
-  .lg { width: auto; max-width: 100%; object-fit: contain; object-position: left; }
-
-  .px-lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: center; }
-  .px-lead > img { width: 100%; height: auto; }
-  .px-lead h3 { font-size: 28px; margin: 16px 0 10px; }
-  .px-lead p { margin-bottom: 16px; }
-  .px-lead.flip > img { order: 2; }
-  .px-lead.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-
-  .px-spoon { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; align-items: center; margin-top: 32px; padding: 24px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .word { font-size: 34px; line-height: 1; letter-spacing: -.035em; color: var(--ink); }
+  /* Media: words on the photo, so white type and the lighter red. */
+  .px-media { --accent: var(--accent-on-dark); position: relative; background: var(--ink); color: var(--paper); overflow: hidden; scroll-margin-top: 20px; }
+  .px-media picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .px-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18, 17, 16, .95) 12%, rgba(18, 17, 16, .72) 42%, rgba(18, 17, 16, 0) 74%); }
+  .px-media .container { position: relative; z-index: 1; min-height: 500px; display: flex; flex-direction: column; justify-content: space-between; padding-top: 28px; padding-bottom: 32px; }
+  .px-media h2, .px-media h3 { color: var(--paper); }
+  .px-media h2 { text-shadow: 0 1px 14px rgba(0, 0, 0, .9); }
+  .px-chan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: end; }
+  .px-media p { color: var(--paper); max-width: 46ch; }
+  .px-chan article > img { margin-bottom: 14px; }
+  .px-media .word { font-size: 32px; font-weight: 400; line-height: 1; letter-spacing: -.035em; margin-bottom: 14px; }
   .word b { font-weight: 800; }
   .word i { display: inline-block; width: 8px; height: 8px; margin-left: 3px; background: var(--accent); }
 
-  .px-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-  .px-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 28px; }
+  .px-sec { border-top: 1px solid var(--rule-hard); padding: 28px 0 32px; scroll-margin-top: 20px; }
+  .px-media + .px-sec { border-top: 0; }
+  .px-sec header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 4px 24px; align-items: baseline; margin-bottom: 18px; }
+  .px-sec header p a { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--accent); }
+  .lg { width: auto; max-width: 100%; object-fit: contain; object-position: left; }
+  .lgbox { display: flex; align-items: center; height: 78px; }
   .ph { width: 100%; height: auto; }
-  .lgbox { display: flex; align-items: center; height: 88px; }
-  article h3 { margin-bottom: 8px; }
-  .px-two article p { margin-bottom: 14px; max-width: 46ch; }
-  .px-four h3 { font-size: 18px; }
-  .px-four p { font-size: 15px; line-height: 1.55; }
 
-  .px-books { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: center; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--rule); }
-  .px-books h3 { margin-bottom: 8px; }
-  .px-books ul { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
-  .px-books li img { width: 100%; height: auto; border: 1px solid var(--rule); }
+  .px-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .px-books { list-style: none; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: var(--well); }
+  .px-books li { flex: 0 0 23%; }
+  .px-books li + li { margin-left: -11%; }
+  .px-books img { width: 100%; height: auto; box-shadow: -3px 0 10px rgba(18, 17, 16, .22); }
+  .px-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .px-four h3 { font-size: 17px; }
+  .px-four p { font-size: 15px; }
 
-  .px-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
-  .px-row img { width: 100%; height: auto; }
+  .px-comm { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); grid-template-rows: 1fr 1fr; gap: 10px; }
+  .px-comm > div { grid-row: 1 / 3; align-self: center; padding-right: 20px; }
+  .px-comm h3 { margin-top: 12px; }
+  .px-comm > img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+  .px-comm .big { grid-row: 1 / 3; }
 
-  .px-svc { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); margin-bottom: 28px; }
+  .px-svc { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
   .px-svc li { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .px-svc a { display: block; height: 100%; padding: 18px 18px 22px; }
+  .px-svc a { display: block; height: 100%; padding: 13px 14px 15px; }
   .px-svc a:hover { background: var(--well); }
-  .px-svc h3 { display: flex; justify-content: space-between; gap: 8px; font-size: 18px; margin-bottom: 8px; }
+  .px-svc h3 { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; margin-bottom: 4px; }
   .px-svc h3 span { color: var(--accent); font-weight: 500; }
-  .px-svc p { font-size: 15px; line-height: 1.55; }
-  .px-form { max-width: 760px; }
+  .px-svc p { font-size: 14px; line-height: 1.45; }
+
+  .px-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 32px; }
+  .px-contact > div { grid-row: 1 / 4; }
+  .px-contact > div p { margin-top: 10px; max-width: 28ch; }
 
   @media (max-width: 960px) {
     .px-four, .px-svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .px-books { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .px-spoon { grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
+    .px-comm { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+    .px-comm > div, .px-comm .big { grid-row: auto; }
   }
   @media (max-width: 720px) {
-    .px-hero { padding: 26px 0 24px; }
-    .px-logo { width: 140px; margin-bottom: 22px; }
-    .px-hero-grid, .px-sec header, .px-lead, .px-lead.flip, .px-two { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .px-hero-grid p { font-size: 17px; }
-    .px-photo { height: 240px; object-fit: cover; margin-top: 26px; }
+    .px-hero { padding: 22px 0 18px; }
+    .px-logo { width: 128px; margin-bottom: 16px; }
+    .px-hero-grid, .px-sec header, .px-contact { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .px-hero-grid p { font-size: 16px; }
+    .px-photo { height: 180px; object-fit: cover; margin-top: 20px; }
     .px-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .px-figs div { padding: 16px 0 14px 16px; }
+    .px-figs div { padding: 12px 0 8px 14px; }
     .px-figs div:nth-child(odd) { padding-left: 0; border-left: 0; }
-    .px-figs div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
-    .px-figs div:nth-child(even) { padding-right: 0; }
-    .px-sec { padding: 30px 0 36px; }
-    .px-sec header { gap: 8px; margin-bottom: 20px; }
-    .px-lead.flip > img { order: 0; }
-    .px-two { gap: 32px; }
-    .px-books ul { display: flex; overflow-x: auto; margin-right: -18px; padding-right: 18px; scrollbar-width: none; }
-    .px-books li { flex: 0 0 104px; }
-  }
-  @media (max-width: 480px) {
-    .px-four { gap: 26px 14px; }
-    .px-four h3 { font-size: 16px; }
-    .px-four p { font-size: 14px; }
-    .px-four .lgbox { height: 68px; }
-    .px-four .lg { max-height: 40px; }
-    .px-svc a { padding: 14px 12px 16px; }
-    .px-svc h3 { font-size: 16px; }
-    .px-svc p { font-size: 14px; }
-    .px-row { gap: 6px; margin-top: 20px; }
+    .px-media .container { min-height: 640px; padding-top: 22px; padding-bottom: 24px; }
+    .px-media::after { background: linear-gradient(0deg, rgba(18, 17, 16, 1) 46%, rgba(18, 17, 16, .7) 60%, rgba(18, 17, 16, 0) 80%); }
+    .px-media picture img { height: 56%; }
+    .px-chan { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .px-chan article > img { width: 48px; height: 48px; margin-bottom: 10px; }
+    .px-media .word { font-size: 28px; margin-bottom: 12px; }
+    .px-sec { padding: 24px 0 26px; }
+    .px-sec header { gap: 6px; margin-bottom: 16px; }
+    .px-three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+    .px-three article:last-child { grid-column: 1 / -1; }
+    .px-three article:last-child .lgbox { display: none; }
+    .px-three article:last-child h3 { margin-top: 12px; }
+    .px-books { aspect-ratio: auto; padding: 14px 0; }
+    .px-books li { flex-basis: 20%; }
+    .px-books li + li { margin-left: -7.5%; }
+    .px-four { gap: 22px 14px; }
+    .px-three h3, .px-four h3 { font-size: 16px; }
+    .px-three p, .px-four p { font-size: 14px; }
+    .lgbox { height: 62px; }
+    .lgbox .lg { max-height: 40px; }
+    .px-comm > div { grid-column: 1 / -1; padding: 0 0 8px; }
+    .px-comm .big { grid-column: 1 / -1; }
+    .px-svc a { padding: 12px; }
+    .px-contact > div { grid-row: auto; }
+    .px-contact > div p { max-width: none; margin-top: 6px; }
   }
 </style>

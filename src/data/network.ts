@@ -4,7 +4,7 @@
 export const PENGUINX = 'https://www.penguinx.co';
 
 /** What SpoonAsia is for. Shown under the logo, on the homepage, in the footer and in search results. */
-export const TAGLINE = "Your guide to entering Thailand's restaurant market";
+export const TAGLINE = "Your gateway to Thailand's F&B market";
 export const INTRO = 'Compare Bangkok locations, see who runs the restaurant chains, and meet local partners. For foreign brands, suppliers and investors.';
 
 export const network = [

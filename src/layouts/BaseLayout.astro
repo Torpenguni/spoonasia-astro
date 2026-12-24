@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import LeadScript from '../components/LeadScript.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { TAGLINE, INTRO } from '../data/network';
-import { isHidden } from '../lib/published.mjs';
+import { isHidden, isPrelaunch } from '../lib/published.mjs';
 
 interface Props {
   title: string;
@@ -22,6 +22,8 @@ interface Props {
 }
 
 const { title, description, image, imageAlt, type = 'website', jsonLd = [], noindex = false } = Astro.props;
+// Not launched yet: search engines stay out until SITE_URL points at the real domain.
+const prelaunch = isPrelaunch(Astro.site);
 
 const site = Astro.site ?? new URL(Astro.url.origin);
 const origin = site.href.replace(/\/$/, '');
@@ -63,7 +65,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="robots" content={noindex || isHidden(Astro.url.pathname) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+  <meta name="robots" content={prelaunch || noindex || isHidden(Astro.url.pathname) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   <link rel="sitemap" href="/sitemap-index.xml" />
 
   <meta property="og:title" content={title} />

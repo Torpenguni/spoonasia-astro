@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parsePost, hashOf } from './post-file.mjs';
-import { SECTIONS, fromFile } from './post-schema.mjs';
+import { SECTIONS, fromFile, urlOf } from './post-schema.mjs';
 
 export interface SourcePost { slug: string; key: string; hash: string; url: string; data: Record<string, any>; body: string }
 
@@ -13,7 +13,7 @@ export function sourcePosts(): SourcePost[] {
     const text = readFileSync(join(s.dir, f), 'utf8');
     const slug = f.slice(0, -3);
     const { data, body } = parsePost(text);
-    return { slug, key: slug, hash: hashOf(text), url: `${s.path}/${slug}/`, data: fromFile(section, data), body };
+    return { slug, key: slug, hash: hashOf(text), url: urlOf(section, slug, data.lang), data: fromFile(section, data), body };
   }));
   // The back office finds an article by its address alone, so one address may not be used in both sections.
   const twice = cache.map((p) => p.slug).filter((s, i, all) => all.indexOf(s) !== i);

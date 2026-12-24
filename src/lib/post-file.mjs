@@ -18,7 +18,7 @@ export function parsePost(text) {
   return { data: plain(yaml.load(m[1])), body: m[2].trim() };
 }
 
-const ORDER = ['title', 'headline', 'dek', 'category', 'tag', 'author', 'date', 'updated', 'image', 'imageAlt', 'imageCredit', 'imageCreditUrl', 'sample', 'draft'];
+const ORDER = ['title', 'headline', 'dek', 'category', 'tag', 'author', 'date', 'updated', 'image', 'imageAlt', 'imageCredit', 'imageCreditUrl', 'lang', 'markets', 'question', 'seoTitle', 'points', 'pair', 'plan', 'sample', 'draft'];
 const DATE = /^\d{4}-\d\d-\d\d(T\d\d:\d\d(:\d\d)?)?$/;
 const isDateKey = (k) => k === 'date' || k === 'updated';
 

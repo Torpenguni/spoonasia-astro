@@ -1,11 +1,15 @@
 // One shape for a story, whichever section it comes from.
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { urlOf } from './post-schema.mjs';
+
+export type Lang = 'en' | 'ja' | 'ko';
 
 export type Entry = CollectionEntry<'articles'> | CollectionEntry<'market-watch'>;
 export interface Story {
   slug: string; section: 'news' | 'analysis'; href: string; title: string; dek: string; tag: string; topic: string; author: string;
   date: Date; updated?: Date; image?: string; imageAlt?: string; imageCredit?: string; imageCreditUrl?: string;
-  sources: { label: string; url: string }[]; sample: boolean; minutes: number; entry: Entry;
+  sources: { label: string; url: string }[]; sample: boolean;
+  lang: Lang; markets: string[]; seoTitle?: string; points: string[]; faq: { q: string; a: string }[]; pair?: string; minutes: number; entry: Entry;
 }
 
 /** Dates in the files are Bangkok time written without a zone; they are read as UTC, so print them as UTC. */
@@ -15,15 +19,32 @@ export const isoBangkok = (d: Date) => d.toISOString().replace(/\.\d+Z$/, '+07:0
 function story(e: Entry): Story {
   const news = e.collection === 'market-watch';
   const d = e.data;
-  const words = e.body.replace(/<[^>]+>|\]\([^)]*\)/g, ' ').split(/\s+/).filter(Boolean).length;
+  const text = e.body.replace(/<[^>]+>|\]\([^)]*\)/g, ' ');
+  // Japanese is counted in characters: it has no spaces between words.
+  const minutes = d.lang === 'ja' ? text.replace(/\s/g, '').length / 500 : text.split(/\s+/).filter(Boolean).length / 220;
   return {
-    slug: e.slug, section: news ? 'news' : 'analysis', href: `${news ? '/market-watch' : '/analysis'}/${e.slug}/`,
+    slug: e.slug, section: news ? 'news' : 'analysis', href: urlOf(news ? 'news' : 'analysis', e.slug, d.lang),
     title: 'headline' in d ? d.headline : d.title, dek: d.dek, tag: d.tag, topic: 'category' in d ? d.category : d.tag, author: d.author,
     date: d.date, updated: d.updated, image: d.image, imageAlt: d.imageAlt, imageCredit: d.imageCredit, imageCreditUrl: d.imageCreditUrl,
-    sources: d.sources, sample: d.sample, minutes: Math.max(1, Math.round(words / 220)), entry: e,
+    sources: d.sources, sample: d.sample, minutes: Math.max(1, Math.round(minutes)), entry: e,
+    lang: d.lang, markets: d.markets, seoTitle: d.seoTitle, points: d.points, faq: d.faq, pair: d.pair,
   };
 }
 const newest = (a: Story, b: Story) => +b.date - +a.date;
-export const newsStories = async () => (await getCollection('market-watch', ({ data }) => !data.draft)).map(story).sort(newest);
-export const analysisStories = async () => (await getCollection('articles', ({ data }) => !data.draft)).map(story).sort(newest);
-export const allStories = async () => [...(await newsStories()), ...(await analysisStories())].sort(newest);
+const live = (lang: Lang) => ({ data }: { data: { draft: boolean; lang: string } }) => !data.draft && data.lang === lang;
+export const newsStories = async (lang: Lang = 'en') => (await getCollection('market-watch', live(lang))).map(story).sort(newest);
+export const analysisStories = async (lang: Lang = 'en') => (await getCollection('articles', live(lang))).map(story).sort(newest);
+export const allStories = async (lang: Lang = 'en') => [...(await newsStories(lang)), ...(await analysisStories(lang))].sort(newest);
+
+/** What to read next: the same topic or country first, then the newest. */
+export const relatedTo = (s: Story, all: Story[], n = 3) => all.filter((r) => r.slug !== s.slug)
+  .map((r) => ({ r, near: (r.topic === s.topic || r.tag === s.tag ? 2 : 0) + r.markets.filter((m) => s.markets.includes(m)).length }))
+  .sort((a, b) => b.near - a.near || newest(a.r, b.r)).slice(0, n).map((x) => x.r);
+
+/** The same article in other languages, for hreflang. Only articles an editor paired count; fresh local pieces stand alone. */
+export async function versionsOf(s: Story) {
+  const base = s.pair ?? s.slug;
+  const all = (await Promise.all((['en', 'ja', 'ko'] as Lang[]).map((l) => allStories(l)))).flat();
+  const set = all.filter((x) => x.slug === base || x.pair === base);
+  return set.length > 1 ? set.map((x) => ({ lang: x.lang, href: x.href })) : [];
+}

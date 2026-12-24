@@ -16,13 +16,19 @@ function live(collection) {
         sample: /^sample:\s*true\s*$/m.test(front),
         tag: front.match(/^tag:\s*["']?([^"'\n]+)/m)?.[1]?.trim() ?? '',
         category: front.match(/^category:\s*["']?([\w-]+)/m)?.[1] ?? '',
+        lang: front.match(/^lang:\s*["']?(\w+)/m)?.[1] ?? 'en',
+        date: (front.match(/^updated:\s*["']?([\dT:-]+)/m) ?? front.match(/^date:\s*["']?([\dT:-]+)/m))?.[1] ?? '',
+        markets: (front.match(/^markets:\s*\n((?:\s+-.*\n?)+)/m)?.[1] ?? '').match(/[a-z][a-z-]+/g) ?? [],
       };
     })
     .filter((e) => !e.draft);
 }
 
-const articles = live('articles');
-const news = live('market-watch');
+const every = { articles: live('articles'), news: live('market-watch') };
+const inLang = (list, lang) => list.filter((e) => e.lang === lang);
+const articles = inLang(every.articles, 'en');
+const news = inLang(every.news, 'en');
+const local = { ja: [...inLang(every.articles, 'ja'), ...inLang(every.news, 'ja')], ko: [...inLang(every.articles, 'ko'), ...inLang(every.news, 'ko')] };
 const videos = live('videos');
 
 export const has = {
@@ -30,7 +36,20 @@ export const has = {
   news: news.length > 0,
   videos: videos.length > 0,
   deals: news.some((n) => n.tag === 'M&A'),
+  ja: local.ja.length > 0,
+  ko: local.ko.length > 0,
 };
+
+/** Countries with enough articles for a page of their own. Fewer would be a thin page that search engines ignore. */
+export const MARKET_MIN = 3;
+export const liveMarkets = ['singapore', 'malaysia', 'japan', 'south-korea'].filter((m) => [...articles, ...news].filter((e) => !e.sample && e.markets.includes(m)).length >= MARKET_MIN);
+
+/** When an article page last changed, for the sitemap. Undefined for other pages. */
+export function changedAt(pathname) {
+  const m = pathname.match(/^\/(analysis|market-watch|ja|ko)\/([\w-]+)\/?$/);
+  const e = m && { analysis: articles, 'market-watch': news, ...local }[m[1]].find((x) => x.slug === m[2]);
+  return e?.date ? `${e.date.length > 10 ? e.date : `${e.date}T00:00:00`}+07:00` : undefined;
+}
 
 // Announced but not built yet. Take a path out of this list when it ships.
 const UNBUILT = [
@@ -63,9 +82,10 @@ export function isHidden(pathname) {
   if (p === '/market-watch') return onlySamples(news);
   if (p === '/videos') return onlySamples(videos);
   if (p === '/deals') return onlySamples(news.filter((n) => n.tag === 'M&A'));
-  const m = p.match(/^\/(analysis|market-watch|videos)\/([\w-]+)$/);
+  if (p === '/ja' || p === '/ko') return onlySamples(local[p.slice(1)]);
+  const m = p.match(/^\/(analysis|market-watch|videos|ja|ko)\/([\w-]+)$/);
   if (!m) return false;
-  const list = { analysis: articles, 'market-watch': news, videos }[m[1]];
+  const list = { analysis: articles, 'market-watch': news, videos, ...local }[m[1]];
   const entry = list.find((e) => e.slug === m[2]);
   return entry ? entry.sample : m[1] === 'analysis' && onlySamples(list.filter((e) => e.category === m[2]));
 }

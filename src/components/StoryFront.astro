@@ -1,18 +1,20 @@
 ---
 // The front of News and Analysis: one lead story, the next beside it, the rest in a grid.
 import Cover from './Cover.astro';
-import { showDate, type Story } from '../lib/story';
+import type { Story } from '../lib/story';
+import { UI, dateIn } from '../lib/i18n';
 interface Props { stories: Story[]; empty: string }
 const { stories, empty } = Astro.props;
 const [lead, second, third, ...rest] = stories;
-const meta = (s: Story) => `${showDate(s.date)} · ${s.minutes} min read`;
+const meta = (s: Story) => `${dateIn(s.date, s.lang)} · ${UI[s.lang].minutes(s.minutes)}`;
+const kind = (s: Story) => (s.lang === 'en' ? s.tag : UI[s.lang][s.section]);
 ---
 {!lead && <div class="notice"><p class="notice-text">{empty} Until then, see the <a href="/locations/">location map</a> and <a href="/operators/">operator profiles</a>.</p></div>}
 {lead && (
   <div class="hero">
     <article>
       <a href={lead.href} tabindex="-1" aria-hidden="true"><Cover image={lead.image} tag={lead.tag} class="hero-well" eager /></a>
-      <span class="kicker sf-tag">{lead.tag}</span>
+      <span class="kicker sf-tag">{kind(lead)}</span>
       <h2 class="hero-head"><a href={lead.href}>{lead.title}</a></h2>
       <p class="dek">{lead.dek}</p>
       <div class="meta">{meta(lead)}</div>
@@ -21,7 +23,7 @@ const meta = (s: Story) => `${showDate(s.date)} · ${s.minutes} min read`;
       {[second, third].filter(Boolean).map((s) => (
         <article class="sf-side">
           <a href={s.href} tabindex="-1" aria-hidden="true"><Cover image={s.image} tag={s.tag} class="side-well" /></a>
-          <span class="kicker tight sf-tag">{s.tag}</span>
+          <span class="kicker tight sf-tag">{kind(s)}</span>
           <h3 class="side-head"><a href={s.href}>{s.title}</a></h3>
           <div class="meta">{meta(s)}</div>
         </article>
@@ -35,7 +37,7 @@ const meta = (s: Story) => `${showDate(s.date)} · ${s.minutes} min read`;
       <article>
         <a href={s.href} tabindex="-1" aria-hidden="true"><Cover image={s.image} tag={s.tag} class="sf-thumb" /></a>
         <div>
-          <span class="kicker tight sf-tag">{s.tag}</span>
+          <span class="kicker tight sf-tag">{kind(s)}</span>
           <h3><a href={s.href}>{s.title}</a></h3>
           <p class="dek">{s.dek}</p>
           <div class="meta">{meta(s)}</div>

@@ -7,7 +7,7 @@ type ArticleEntry = CollectionEntry<'articles'>;
 
 export async function getStaticPaths() {
   const all = await getCollection('videos', ({ data }) => !data.draft);
-  const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+  const allArticles = await getCollection('articles', ({ data }) => !data.draft && data.lang === 'en');
   return all.map((entry) => ({
     params: { slug: entry.slug },
     props: { entry, allVideos: all, allArticles },

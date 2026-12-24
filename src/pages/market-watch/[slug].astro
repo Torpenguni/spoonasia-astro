@@ -1,10 +1,10 @@
 ---
 import StoryPage from '../../components/StoryPage.astro';
-import { newsStories, analysisStories, type Story } from '../../lib/story';
+import { newsStories, allStories, relatedTo, type Story } from '../../lib/story';
 
 export async function getStaticPaths() {
-  const news = await newsStories(), analysis = await analysisStories();
-  return news.map((story) => ({ params: { slug: story.slug }, props: { story, related: [...news.filter((n) => n.slug !== story.slug).slice(0, 2), ...analysis.slice(0, 1)] } }));
+  const all = await allStories();
+  return (await newsStories()).map((story) => ({ params: { slug: story.slug }, props: { story, related: relatedTo(story, all) } }));
 }
 const { story, related } = Astro.props as { story: Story; related: Story[] };
 ---

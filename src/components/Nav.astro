@@ -1,6 +1,7 @@
 ---
-import { isPaused } from '../lib/published.mjs';
+import { isPaused, has } from '../lib/published.mjs';
 import { TAGLINE } from '../data/network';
+import { LANGS } from '../lib/post-schema.mjs';
 
 const currentPath = Astro.url.pathname;
 
@@ -37,6 +38,7 @@ const today = new Date().toLocaleDateString('en-US', {
       </div>
 
       <div class="masthead-right">
+        {(['ja', 'ko'] as const).filter((l) => has[l]).map((l) => <a href={`/${l}/`} lang={l} class="mast-link mast-lang">{LANGS[l].label}</a>)}
         <a href="/shortlist/" class="mast-link">Location shortlist</a>
         <a href="/newsletter" class="subscribe-btn">Subscribe</a>
       </div>

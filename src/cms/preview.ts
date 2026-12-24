@@ -10,10 +10,10 @@ export function preview({ data, body }: { data: Record<string, any>; body: strin
   const styles = [...document.querySelectorAll('link[rel=stylesheet],style')].map((e) => e.outerHTML).join('');
   const sources = (data.sources ?? []) as { label: string; url: string }[];
   // A frame of its own, cut off from the back office: the phone layout is real, and nothing in the text can reach the login.
-  const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${location.origin}/" target="_blank"><meta name="viewport" content="width=device-width">${styles}</head><body><article class="pre">
+  const page = `<!doctype html><html lang="${esc(data.lang ?? 'en')}"><head><meta charset="utf-8"><base href="${location.origin}/" target="_blank"><meta name="viewport" content="width=device-width">${styles}</head><body><article class="pre">
 <p class="pre-cat">${esc(cat)}</p><h1>${esc(data.title || 'ยังไม่มีหัวข้อ')}</h1>${data.dek ? `<p class="pre-lead">${esc(data.dek)}</p>` : ''}<p class="pre-date">${esc(date)}</p>
-${data.image ? `<img class="pre-cover" src="${esc(data.image)}" alt="">` : ''}${data.imageCredit ? `<p class="pre-date">Photo: ${esc(data.imageCredit)}</p>` : ''}
-<div class="prose">${body}</div>${sources.length ? `<h4>Sources</h4><ul>${sources.map((s) => `<li>${esc(s.label)}</li>`).join('')}</ul>` : ''}</article></body></html>`;
+${data.image ? `<img class="pre-cover" src="${esc(data.image)}" alt="">` : ''}${data.imageCredit ? `<p class="pre-date">Photo: ${esc(data.imageCredit)}</p>` : ''}${data.points?.length ? `<ul class="pre-points">${data.points.map((x: string) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+<div class="prose">${body}</div>${(data.faq ?? []).map((f: any) => `<h4>${esc(f.q)}</h4><p>${esc(f.a)}</p>`).join('')}${sources.length ? `<h4>Sources</h4><ul>${sources.map((s) => `<li>${esc(s.label)}</li>`).join('')}</ul>` : ''}</article></body></html>`;
   const frame = h<HTMLIFrameElement>('iframe', { title: 'ตัวอย่างบทความ', sandbox: 'allow-popups' });
   frame.srcdoc = page;
   const stage = h('div.pre-stage.phone', {}, frame);

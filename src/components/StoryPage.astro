@@ -2,13 +2,18 @@
 // The article page, shared by News and Analysis.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NextStep from './NextStep.astro';
-import { showDate, isoBangkok, type Story } from '../lib/story';
+import LocalNext from './LocalNext.astro';
+import { isoBangkok, versionsOf, type Story } from '../lib/story';
+import { UI, dateIn, FRONT } from '../lib/i18n';
 
 interface Props { story: Story; related: Story[] }
 const { story: s, related } = Astro.props;
 const { Content } = await s.entry.render();
 const news = s.section === 'news';
-const front = news ? { label: 'News', href: '/market-watch/' } : { label: 'Analysis', href: '/analysis/' };
+const t = UI[s.lang];
+const front = s.lang !== 'en' ? { label: FRONT[s.lang].title, href: `/${s.lang}/` } : news ? { label: 'News', href: '/market-watch/' } : { label: 'Analysis', href: '/analysis/' };
+const kind = s.lang === 'en' ? s.tag : news ? t.news : t.analysis;
+const versions = await versionsOf(s);
 
 // Tells search and AI engines who wrote the piece, when, and who publishes it.
 const o = (Astro.site?.href ?? Astro.url.origin).replace(/\/$/, '');
@@ -20,47 +25,71 @@ const ld = [{
   articleSection: s.tag,
   datePublished: isoBangkok(s.date),
   dateModified: isoBangkok(s.updated ?? s.date),
-  inLanguage: 'en',
+  inLanguage: s.lang,
+  isPartOf: { '@id': `${o}/#website` },
+  spatialCoverage: { '@type': 'Country', name: 'Thailand' },
   author: { '@type': /desk|editorial/i.test(s.author) ? 'Organization' : 'Person', name: s.author },
   publisher: { '@id': `${o}/#org` },
   mainEntityOfPage: `${o}${s.href}`,
   ...(s.image ? { image: new URL(s.image, o).href } : {}),
   ...(s.sources.length ? { citation: s.sources.map((x) => x.url) } : {}),
-}];
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'SpoonAsia', item: `${o}/` }, { name: front.label, item: `${o}${front.href}` }, { name: s.title, item: `${o}${s.href}` }].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+}, ...(s.faq.length ? [{
+  '@type': 'FAQPage',
+  '@id': `${o}${s.href}#faq`,
+  inLanguage: s.lang,
+  mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}] : [])];
 ---
-<BaseLayout title={`${s.title} | SpoonAsia`} description={s.dek} type="article" image={s.image} imageAlt={s.imageAlt} jsonLd={ld}>
-  <article>
+<BaseLayout lang={s.lang} versions={versions} title={`${s.seoTitle ?? s.title} | SpoonAsia`} description={s.dek} type="article" image={s.image} imageAlt={s.imageAlt} jsonLd={ld}>
+  <article lang={s.lang}>
     <header class="container-narrow st-head">
-      <p class="st-kicker"><a href={front.href}>{front.label}</a> · {s.tag}</p>
+      <p class="st-kicker"><a href={front.href}>{front.label}</a> · {kind}</p>
       <h1>{s.title}</h1>
       <p class="st-dek">{s.dek}</p>
-      <p class="st-meta">By {s.author} · {showDate(s.date)}{s.updated && ` · Updated ${showDate(s.updated)}`} · {s.minutes} min read</p>
+      <p class="st-meta">{t.by(s.author)} · {dateIn(s.date, s.lang)}{s.updated && ` · ${t.updated} ${dateIn(s.updated, s.lang)}`} · {t.minutes(s.minutes)}</p>
     </header>
 
     {s.image && (
       <figure class="container-narrow st-cover">
         <img src={s.image} alt={s.imageAlt ?? ''} />
-        {(s.imageAlt || s.imageCredit) && <figcaption>{s.imageAlt}{s.imageAlt && s.imageCredit && ' · '}{s.imageCredit && <>Photo: {s.imageCreditUrl ? <a href={s.imageCreditUrl} target="_blank" rel="noopener">{s.imageCredit}</a> : s.imageCredit}</>}</figcaption>}
+        {(s.imageAlt || s.imageCredit) && <figcaption>{s.imageAlt}{s.imageAlt && s.imageCredit && ' · '}{s.imageCredit && <>{t.photo}: {s.imageCreditUrl ? <a href={s.imageCreditUrl} target="_blank" rel="noopener">{s.imageCredit}</a> : s.imageCredit}</>}</figcaption>}
       </figure>
+    )}
+
+    {s.points.length > 0 && (
+      <section class="container-narrow st-points"><div>
+        <h2>{t.points}</h2>
+        <ul>{s.points.map((x) => <li>{x}</li>)}</ul>
+      </div></section>
     )}
 
     <div class="container-narrow prose"><Content /></div>
 
+    {s.faq.length > 0 && (
+      <section class="container-narrow st-faq">
+        <h2>{t.faq}</h2>
+        {s.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}
+      </section>
+    )}
+
     {s.sources.length > 0 && (
       <section class="container-narrow st-sources">
-        <h2>Sources</h2>
+        <h2>{t.sources}</h2>
         <ul>{s.sources.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
       </section>
     )}
   </article>
 
   {related.length > 0 && (
-    <section class="container-narrow st-related">
-      <h2>Read next</h2>
+    <section class="container-narrow st-related" lang={s.lang}>
+      <h2>{t.next}</h2>
       <ul>{related.map((r) => <li><a href={r.href}><span>{r.tag}</span><b>{r.title}</b></a></li>)}</ul>
     </section>
   )}
-  <NextStep />
+  {s.lang === 'en' ? <NextStep /> : <LocalNext lang={s.lang} />}
 </BaseLayout>
 
 <style>
@@ -73,6 +102,17 @@ const ld = [{
   .st-cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--well); }
   .st-cover figcaption { font-size: 13px; line-height: 1.5; color: var(--ink-faint); margin-top: 8px; }
   .st-cover a { text-decoration: underline; }
+
+  .st-points { padding-top: 30px; }
+  .st-points div { border-left: 3px solid var(--accent); padding: 2px 0 2px 20px; }
+  .st-points h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .st-points ul { padding-left: 18px; }
+  .st-points li { font-size: 17px; line-height: 1.55; margin-bottom: 6px; }
+  .st-faq { padding-top: 6px; padding-bottom: 26px; }
+  .st-faq h2 { font-size: 24px; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 6px; }
+  .st-faq div { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .st-faq h3 { font-size: 18px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
+  .st-faq p { font-size: 16px; line-height: 1.65; color: var(--ink-soft); }
 
   .prose { padding-top: 32px; padding-bottom: 28px; font-family: var(--font-serif); font-size: 18px; line-height: 1.7; }
   .prose :global(p), .prose :global(li) { line-height: 1.7; }

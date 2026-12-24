@@ -1,6 +1,7 @@
 ---
 import { network, TAGLINE, INTRO } from '../data/network';
-import { isPaused } from '../lib/published.mjs';
+import { isPaused, has, liveMarkets } from '../lib/published.mjs';
+import { LANGS, MARKETS } from '../lib/post-schema.mjs';
 
 const currentYear = new Date().getFullYear();
 
@@ -16,6 +17,14 @@ const footerSections = [
       { label: 'News', href: '/market-watch' },
       { label: 'Property Files', href: '/properties' },
     ].filter((l) => !isPaused(l.href)),
+  },
+  // Languages and countries join this column by themselves once there is something to read.
+  {
+    title: 'Readers',
+    links: [
+      ...(['ja', 'ko'] as const).filter((l) => has[l]).map((l) => ({ label: LANGS[l].label, href: `/${l}/` })),
+      ...liveMarkets.map((m) => ({ label: MARKETS[m as keyof typeof MARKETS].label, href: `/for/${m}/` })),
+    ],
   },
   {
     title: 'Company',
@@ -38,7 +47,7 @@ const footerSections = [
     title: 'Penguin X network',
     links: network.map((n) => ({ label: n.label, href: n.href, external: true })),
   },
-];
+].filter((s) => s.links.length);
 ---
 
 <footer class="sa-footer">

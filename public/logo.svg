@@ -18,14 +18,9 @@
   <path d="M 450 72 L 463 72 L 463 128 L 450 128"
         fill="none" stroke="#E07A47" stroke-width="3" stroke-linecap="square"/>
 
-  <!-- Tagline rule (left) -->
-  <line x1="160" y1="155" x2="240" y2="155" stroke="#FAFAF7" stroke-width="0.5"/>
-
   <!-- Tagline -->
   <text x="300" y="160" text-anchor="middle"
         font-family="Inter, -apple-system, 'Helvetica Neue', sans-serif"
-        font-size="11" fill="#FAFAF7" letter-spacing="0.32em">DECODING THAI F&amp;B</text>
+        font-size="11" fill="#FAFAF7" letter-spacing="0.12em">YOUR GATEWAY TO THAILAND'S F&amp;B MARKET</text>
 
-  <!-- Tagline rule (right) -->
-  <line x1="360" y1="155" x2="440" y2="155" stroke="#FAFAF7" stroke-width="0.5"/>
 </svg>

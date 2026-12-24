@@ -1,0 +1,25 @@
+---
+// /ja/ and /ko/. They appear by themselves once the first article in that language is published.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionFront from '../../components/SectionFront.astro';
+import StoryFront from '../../components/StoryFront.astro';
+import LocalNext from '../../components/LocalNext.astro';
+import { allStories, type Story } from '../../lib/story';
+import { FRONT } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const langs = await Promise.all((['ja', 'ko'] as const).map(async (lang) => ({ params: { lang }, props: { stories: await allStories(lang) } })));
+  return langs.filter((l) => l.props.stories.length);
+}
+const lang = Astro.params.lang as 'ja' | 'ko';
+const { stories } = Astro.props as { stories: Story[] };
+const t = FRONT[lang];
+---
+<BaseLayout title={`${t.title} | SpoonAsia`} description={t.description} lang={lang}>
+  <div lang={lang}>
+    <SectionFront title={t.title} dek={t.dek}>
+      <StoryFront stories={stories} empty="" />
+    </SectionFront>
+    <LocalNext lang={lang} />
+  </div>
+</BaseLayout>

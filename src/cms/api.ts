@@ -5,7 +5,7 @@ const URL_ = new URL(LEADS.endpoint).origin;
 export const db = createClient(URL_, LEADS.key, { auth: { storageKey: 'sa-admin', detectSessionInUrl: false } });
 export const MEDIA = `${URL_}/storage/v1/object/public/spoon-cms-media/`;
 
-export interface SitePost { slug: string; key: string; hash: string; url: string; section: 'news' | 'analysis'; title: string; topic: string; date?: string; image?: string; draft: boolean }
+export interface SitePost { slug: string; key: string; hash: string; url: string; section: 'news' | 'analysis'; title: string; topic: string; date?: string; image?: string; draft: boolean; updated?: string; lang?: string; plan?: string }
 export interface Row {
   id: string; slug: string; data: Record<string, any>; body: string; status: 'draft' | 'queued' | 'live' | 'failed'; version: number;
   base_hash: string | null; live_hash: string | null; prev_hash: string | null; publish_at: string | null; error: string | null;

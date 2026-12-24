@@ -1,0 +1,31 @@
+---
+// A page for one country's readers. It exists only once MARKET_MIN articles name that country (src/lib/published.mjs).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionFront from '../../components/SectionFront.astro';
+import StoryFront from '../../components/StoryFront.astro';
+import NextStep from '../../components/NextStep.astro';
+import RailSignup from '../../components/rail/RailSignup.astro';
+import { allStories, type Story } from '../../lib/story';
+import { liveMarkets, has } from '../../lib/published.mjs';
+import { MARKETS, LANGS } from '../../lib/post-schema.mjs';
+
+export async function getStaticPaths() {
+  const all = await allStories();
+  return liveMarkets.map((market) => ({ params: { market }, props: { stories: all.filter((s) => s.markets.includes(market)) } }));
+}
+const market = Astro.params.market as keyof typeof MARKETS;
+const { stories } = Astro.props as { stories: Story[] };
+const name = MARKETS[market].label;
+const local = ({ japan: 'ja', 'south-korea': 'ko' } as const)[market as 'japan'];
+const topics = local && has[local as 'ja' | 'ko'] ? [{ label: LANGS[local].label, href: `/${local}/` }] : [];
+---
+<BaseLayout
+  title={`Thailand's Restaurant Market for ${name} Businesses | SpoonAsia`}
+  description={`News and analysis for companies and investors from ${name} looking at Thailand's restaurant market: rules, costs, locations and local partners.`}
+>
+  <SectionFront title={`For readers in ${name}`} dek={`What companies and investors from ${name} need to know before they expand, invest or look for opportunities in Thailand's restaurant market.`} topics={topics}>
+    <StoryFront stories={stories} empty="" />
+    <Fragment slot="rail"><RailSignup /></Fragment>
+  </SectionFront>
+  <NextStep />
+</BaseLayout>

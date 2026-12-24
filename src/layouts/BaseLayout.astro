@@ -6,7 +6,9 @@ import Footer from '../components/Footer.astro';
 import LeadScript from '../components/LeadScript.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { TAGLINE, INTRO } from '../data/network';
-import { isHidden, isPrelaunch } from '../lib/published.mjs';
+import { isHidden, isPrelaunch, has } from '../lib/published.mjs';
+import { LANGS } from '../lib/post-schema.mjs';
+import { VERIFY } from '../data/search-engines';
 
 interface Props {
   title: string;
@@ -19,9 +21,13 @@ interface Props {
   /** Extra schema.org nodes for this page; merged into one @graph. */
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  lang?: 'en' | 'ja' | 'ko';
+  /** The same page in other languages (this one included). */
+  versions?: { lang: string; href: string }[];
 }
 
-const { title, description, image, imageAlt, type = 'website', jsonLd = [], noindex = false } = Astro.props;
+const { title, description, image, imageAlt, type = 'website', jsonLd = [], noindex = false, lang = 'en', versions = [] } = Astro.props;
+const feed = lang === 'en' ? '/rss.xml' : `/${lang}/rss.xml`;
 // Not launched yet: search engines stay out until SITE_URL points at the real domain.
 const prelaunch = isPrelaunch(Astro.site);
 
@@ -49,7 +55,7 @@ const graph = [
     '@id': `${origin}/#website`,
     name: 'SpoonAsia',
     url: `${origin}/`,
-    inLanguage: 'en',
+    inLanguage: ['en', ...(['ja', 'ko'] as const).filter((l) => has[l])],
     publisher: { '@id': `${origin}/#org` },
   },
   ...jsonLd,
@@ -58,7 +64,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -67,6 +73,12 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={prelaunch || noindex || isHidden(Astro.url.pathname) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="application/rss+xml" title="SpoonAsia" href={feed} />
+  {versions.map((v) => <link rel="alternate" hreflang={v.lang} href={new URL(v.href, site).href} />)}
+  {versions.filter((v) => v.lang === 'en').map((v) => <link rel="alternate" hreflang="x-default" href={new URL(v.href, site).href} />)}
+  {VERIFY.google && <meta name="google-site-verification" content={VERIFY.google} />}
+  {VERIFY.bing && <meta name="msvalidate.01" content={VERIFY.bing} />}
+  {VERIFY.naver && <meta name="naver-site-verification" content={VERIFY.naver} />}
 
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -75,7 +87,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   <meta property="og:site_name" content="SpoonAsia" />
   <meta property="og:image" content={ogImage} />
   {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content={LANGS[lang].locale} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />

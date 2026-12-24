@@ -21,6 +21,21 @@ export const SECTIONS = {
     ],
   },
 };
+/** Languages an article can be written in. Japanese and Korean pieces are written for those readers, under their own address. */
+export const LANGS = {
+  en: { label: 'English', th: 'อังกฤษ', path: '', locale: 'en_US' },
+  ja: { label: '日本語', th: 'ญี่ปุ่น', path: '/ja', locale: 'ja_JP' },
+  ko: { label: '한국어', th: 'เกาหลี', path: '/ko', locale: 'ko_KR' },
+};
+/** Countries we write for first. A country gets its own page once enough articles name it (src/pages/for). */
+export const MARKETS = {
+  singapore: { label: 'Singapore', th: 'สิงคโปร์' },
+  malaysia: { label: 'Malaysia', th: 'มาเลเซีย' },
+  japan: { label: 'Japan', th: 'ญี่ปุ่น' },
+  'south-korea': { label: 'South Korea', th: 'เกาหลีใต้' },
+};
+/** Where an article lives on the site. */
+export const urlOf = (section, slug, lang = 'en') => `${lang === 'en' ? SECTIONS[section].path : LANGS[lang].path}/${slug}/`;
 export const topicLabel = (section, value) => SECTIONS[section]?.topics.find((t) => t.value === value)?.label;
 
 const shared = {
@@ -33,6 +48,15 @@ const shared = {
   imageCredit: z.string().optional(), // "Name · CC BY 4.0"
   imageCreditUrl: z.string().url().optional(),
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+  // Being found: who the piece is for and the question it answers. All optional.
+  lang: z.enum(['en', 'ja', 'ko']).default('en'),
+  markets: z.array(z.enum(['singapore', 'malaysia', 'japan', 'south-korea'])).default([]),
+  question: z.string().optional(), // for the writers; not shown
+  seoTitle: z.string().optional(), // the title in search results, when the headline is too long for it
+  points: z.array(z.string()).default([]), // the answer in short, shown above the text
+  faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  pair: z.string().optional(), // file name of the English article this one is a version of
+  plan: z.string().optional(), // id in src/data/search-plan.ts
   draft: z.boolean().default(false),
   // Test content: tagged on homepage cards and kept out of search.
   sample: z.boolean().default(false),

@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { network, TAGLINE, INTRO } from '../data/network';
 import { isPaused } from '../lib/published.mjs';
+import { allStories } from '../lib/story';
+import { LANGS } from '../lib/post-schema.mjs';
 import { properties } from '../data/properties';
 import { ZONES, RINGS, RING_ORDER, PROJECTS, TYPES, projectUrl, zoneUrl, zoneSummary, profileOf } from '../lib/locations';
 
@@ -9,8 +11,9 @@ import { ZONES, RINGS, RING_ORDER, PROJECTS, TYPES, projectUrl, zoneUrl, zoneSum
 // what SpoonAsia is, and where the citable pages live.
 export const GET: APIRoute = async ({ site }) => {
   const o = (site?.href ?? '/').replace(/\/$/, '');
-  const articles = (await getCollection('articles', ({ data }) => !data.draft && !data.sample)).sort((a, b) => +b.data.date - +a.data.date);
-  const news = (await getCollection('market-watch', ({ data }) => !data.draft && !data.sample)).sort((a, b) => +b.data.date - +a.data.date);
+  const articles = (await getCollection('articles', ({ data }) => !data.draft && !data.sample && data.lang === 'en')).sort((a, b) => +b.data.date - +a.data.date);
+  const news = (await getCollection('market-watch', ({ data }) => !data.draft && !data.sample && data.lang === 'en')).sort((a, b) => +b.data.date - +a.data.date);
+  const local = (await Promise.all((['ja', 'ko'] as const).map(async (l) => ({ l, list: (await allStories(l)).filter((s) => !s.sample) })))).filter((x) => x.list.length);
   const one = (s: string) => s.replace(/\s+/g, ' ').trim();
 
   const lines = [
@@ -39,6 +42,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     ...(news.length ? ['', '## News'] : []),
     ...news.slice(0, 30).map((n) => `- [${one(n.data.headline)}](${o}/market-watch/${n.slug}/): ${one(n.data.dek)}`),
+    ...local.flatMap(({ l, list }) => ['', `## ${LANGS[l].label}`, ...list.map((s) => `- [${one(s.title)}](${o}${s.href}): ${one(s.dek)}`)]),
     '',
     '## Work with the publisher',
     `- [Request a location shortlist](${o}/shortlist/): for restaurant and café brands choosing a site.`,

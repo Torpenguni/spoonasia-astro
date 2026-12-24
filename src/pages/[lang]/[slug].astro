@@ -1,0 +1,13 @@
+---
+import StoryPage from '../../components/StoryPage.astro';
+import { allStories, relatedTo, type Story } from '../../lib/story';
+
+export async function getStaticPaths() {
+  return (await Promise.all((['ja', 'ko'] as const).map(async (lang) => {
+    const all = await allStories(lang);
+    return all.map((story) => ({ params: { lang, slug: story.slug }, props: { story, related: relatedTo(story, all) } }));
+  }))).flat();
+}
+const { story, related } = Astro.props as { story: Story; related: Story[] };
+---
+<StoryPage story={story} related={related} />

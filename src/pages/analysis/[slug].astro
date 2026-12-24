@@ -5,14 +5,14 @@ import SectionFront from '../../components/SectionFront.astro';
 import StoryFront from '../../components/StoryFront.astro';
 import StoryPage from '../../components/StoryPage.astro';
 import RailSignup from '../../components/rail/RailSignup.astro';
-import { analysisStories, newsStories, type Story } from '../../lib/story';
+import { analysisStories, allStories, relatedTo, type Story } from '../../lib/story';
 import { categories, type Category } from '../../data/content';
 
 export async function getStaticPaths() {
-  const all = await analysisStories(), news = await newsStories();
+  const all = await analysisStories(), every = await allStories();
   return [
     ...categories.map((topic) => ({ params: { slug: topic.slug }, props: { topic, stories: all.filter((s) => s.topic === topic.slug) } })),
-    ...all.map((story) => ({ params: { slug: story.slug }, props: { story, related: [...all.filter((s) => s.slug !== story.slug).slice(0, 2), ...news.slice(0, 1)] } })),
+    ...all.map((story) => ({ params: { slug: story.slug }, props: { story, related: relatedTo(story, every) } })),
   ];
 }
 const { topic, stories = [], story, related = [] } = Astro.props as { topic?: Category; stories?: Story[]; story?: Story; related?: Story[] };

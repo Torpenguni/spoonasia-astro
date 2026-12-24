@@ -47,17 +47,21 @@ const services = [
   image={`${I}/hero.webp`}
 >
   <section class="px-hero">
+    <picture>
+      <source media="(max-width: 720px)" srcset={`${I}/hero-m.webp`} />
+      <img src={`${I}/hero.webp`} alt="A full hall at the Thailand Restaurant Conference" width="1920" height="1000" fetchpriority="high" />
+    </picture>
     <div class="container">
-      <img class="px-logo" src={`${I}/logos/penguinx.svg`} alt="Penguin X" width="1523" height="389" />
-      <div class="px-hero-grid">
-        <h1>SpoonAsia is published by Penguin X</h1>
-        <div>
-          <p>SpoonAsia is English-language media for people abroad who want to open in Thailand, invest in or buy a restaurant business here, or work in the industry. We cover the whole country. Bangkok appears most because that is where most of the restaurant trade is.</p>
-          <p>Penguin X is a Thai company that specialises in the country’s restaurant business. We run Torpenguin, the media Thai restaurant owners follow, a business school, trade events and the largest restaurant community in Thailand. Our view comes from insiders: people who work in this business and have built a network here for more than 10 years.</p>
-          <div class="px-btns"><a class="btn-a" href="#contact">Send an enquiry</a><a class="btn-b" href="#services">How we can help</a></div>
-        </div>
-      </div>
-      <img class="px-photo" src={`${I}/hero.webp`} alt="A full hall at the Thailand Restaurant Conference" width="1800" height="600" fetchpriority="high" />
+      <img class="px-logo" src={`${I}/logos/penguinx-white.svg`} alt="Penguin X" width="1523" height="389" />
+      <h1>SpoonAsia is published by Penguin X</h1>
+      <p class="lead">SpoonAsia is English-language media for people abroad who want to open in Thailand, invest in or buy a restaurant business here, or work in the industry. We cover the whole country. Bangkok appears most because that is where most of the restaurant trade is.</p>
+      <p>Penguin X is a Thai company that specialises in the country’s restaurant business. We run Torpenguin, the media Thai restaurant owners follow, a business school, trade events and the largest restaurant community in Thailand. Our view comes from insiders: people who work in this business and have built a network here for more than 10 years.</p>
+      <div class="px-btns"><a class="btn-a" href="#contact">Send an enquiry</a><a class="btn-b" href="#services">How we can help</a></div>
+    </div>
+  </section>
+
+  <section class="px-figs-sec">
+    <div class="container">
       <dl class="px-figs">
         {figures.map((f) => <div><dt>{f.t}</dt><dd>{f.n}</dd></div>)}
       </dl>
@@ -74,8 +78,7 @@ const services = [
       <h2>Media</h2>
       <div class="px-chan">
         <article>
-          <img src={`${I}/logos/torpenguin.png`} alt="" width="56" height="56" loading="lazy" />
-          <h3>Torpenguin</h3>
+          <h3><img src={`${I}/logos/torpenguin.png`} alt="" width="44" height="44" loading="lazy" />Torpenguin</h3>
           <p>Videos, articles and interviews with the people who run Thailand’s restaurants, in Thai. More than two million followers.</p>
           <a class="more" href="https://torpenguin.com/" target="_blank" rel="noopener">torpenguin.com ↗</a>
         </article>
@@ -103,8 +106,8 @@ const services = [
         <article>
           <ul class="px-books">{books.map((b) => <li><img src={`${I}/book-${b}.webp`} alt="" width="280" height="410" loading="lazy" /></li>)}</ul>
           <div class="lgbox"><img class="lg" src={`${I}/logos/torpenguin.png`} alt="" style="height:54px" loading="lazy" /></div>
-          <h3>Seven books</h3>
-          <p>Written by our founder, Tor, since 2019, on planning, costing and running a restaurant.</p>
+          <h3>Restaurant management books</h3>
+          <p>Seven books by our founder, Tor, since 2019, on planning, costing and running a restaurant.</p>
         </article>
       </div>
     </div>
@@ -172,16 +175,27 @@ const services = [
   .more { display: inline-block; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--accent); padding-bottom: 1px; margin-top: 12px; }
   .more:hover, h3 a:hover { color: var(--accent); }
 
-  .px-hero { padding: 30px 0 22px; }
-  .px-logo { width: 150px; height: auto; margin-bottom: 20px; }
-  .px-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .px-hero-grid p { font-size: 17px; margin-bottom: 12px; }
+  /* Words sit on the dark side of the hall; the stage stays clear on the right. */
+  .px-hero { position: relative; isolation: isolate; overflow: hidden; background: #121110; color: #fff; }
+  .px-hero picture img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
+  .px-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18, 17, 16, .94) 0, rgba(18, 17, 16, .88) 500px, rgba(18, 17, 16, .5) 690px, rgba(18, 17, 16, 0) 980px); }
+  .px-hero .container { padding-top: 52px; padding-bottom: 56px; }
+  .px-hero h1, .px-hero p { max-width: 580px; }
+  .px-hero h1 { color: #fff; }
+  .px-logo { width: 150px; height: auto; margin-bottom: 22px; }
+  .px-hero p { font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .86); margin-top: 14px; }
+  .px-hero p.lead { font-size: 19px; line-height: 1.5; font-weight: 500; color: #fff; margin-top: 18px; }
+  .px-hero .px-btns { margin-top: 26px; }
+  .px-hero .btn-a { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .px-hero .btn-a:hover { background: #fff; border-color: #fff; color: #121110; }
+  .px-hero .btn-b { border-color: rgba(255, 255, 255, .7); color: #fff; }
+  .px-hero .btn-b:hover { background: #fff; border-color: #fff; color: #121110; }
+  .px-figs-sec { padding: 10px 0 22px; }
   .px-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .px-btns a { font-size: 14px; font-weight: 600; padding: 11px 18px; border: 1px solid var(--ink); }
   .btn-a { background: var(--ink); color: var(--paper); }
   .btn-a:hover { background: var(--accent); border-color: var(--accent); }
   .btn-b:hover { color: var(--accent); border-color: var(--accent); }
-  .px-photo { width: 100%; height: auto; margin-top: 26px; }
   .px-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .px-figs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px 18px 6px; border-left: 1px solid var(--rule); }
   .px-figs div:first-child { padding-left: 0; border-left: 0; }
@@ -191,15 +205,17 @@ const services = [
 
   /* Media: words on the photo, so white type and the lighter red. */
   .px-media { --accent: var(--accent-on-dark); position: relative; background: var(--ink); color: var(--paper); overflow: hidden; scroll-margin-top: 20px; }
-  .px-media picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  .px-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18, 17, 16, .95) 12%, rgba(18, 17, 16, .72) 42%, rgba(18, 17, 16, 0) 74%); }
-  .px-media .container { position: relative; z-index: 1; min-height: 500px; display: flex; flex-direction: column; justify-content: space-between; padding-top: 28px; padding-bottom: 32px; }
+  .px-media picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .px-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18, 17, 16, .95) 0, rgba(18, 17, 16, .86) 190px, rgba(18, 17, 16, .55) 245px, rgba(18, 17, 16, 0) 330px); }
+  .px-media .container { position: relative; z-index: 1; display: grid; gap: 14px; padding-top: 132px; padding-bottom: 30px; }
   .px-media h2, .px-media h3 { color: var(--paper); }
   .px-media h2 { text-shadow: 0 1px 14px rgba(0, 0, 0, .9); }
-  .px-chan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: end; }
+  .px-chan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start; }
   .px-media p { color: var(--paper); max-width: 46ch; }
-  .px-chan article > img { margin-bottom: 14px; }
-  .px-media .word { font-size: 32px; font-weight: 400; line-height: 1; letter-spacing: -.035em; margin-bottom: 14px; }
+  .px-chan h3 { display: flex; align-items: center; min-height: 48px; margin: 0 0 8px; }
+  .px-chan h3 img { width: 44px; height: 44px; margin-right: 12px; }
+  .px-media .word { font-size: 30px; font-weight: 400; line-height: 1; letter-spacing: -.035em; }
+  .px-media .word i { align-self: flex-end; margin-bottom: 11px; }
   .word b { font-weight: 800; }
   .word i { display: inline-block; width: 8px; height: 8px; margin-left: 3px; background: var(--accent); }
 
@@ -244,20 +260,19 @@ const services = [
     .px-comm > div, .px-comm .big { grid-row: auto; }
   }
   @media (max-width: 720px) {
-    .px-hero { padding: 22px 0 18px; }
+    .px-hero picture img { height: 430px; object-position: 70% 0; }
+    .px-hero::after { background: linear-gradient(180deg, rgba(18, 17, 16, 0) 130px, rgba(18, 17, 16, .84) 262px, #121110 430px); }
+    .px-hero .container { padding-top: 226px; padding-bottom: 30px; }
+    .px-hero p.lead { font-size: 17px; }
     .px-logo { width: 128px; margin-bottom: 16px; }
-    .px-hero-grid, .px-sec header, .px-contact { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .px-hero-grid p { font-size: 16px; }
-    .px-photo { height: 180px; object-fit: cover; margin-top: 20px; }
+    .px-sec header, .px-contact { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .px-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .px-figs div { padding: 12px 0 8px 14px; }
     .px-figs div:nth-child(odd) { padding-left: 0; border-left: 0; }
-    .px-media .container { min-height: 640px; padding-top: 22px; padding-bottom: 24px; }
-    .px-media::after { background: linear-gradient(0deg, rgba(18, 17, 16, 1) 46%, rgba(18, 17, 16, .7) 60%, rgba(18, 17, 16, 0) 80%); }
-    .px-media picture img { height: 56%; }
-    .px-chan { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .px-chan article > img { width: 48px; height: 48px; margin-bottom: 10px; }
-    .px-media .word { font-size: 28px; margin-bottom: 12px; }
+    .px-media .container { padding-top: 124px; padding-bottom: 28px; }
+    .px-media picture img { height: 270px; }
+    .px-media::after { background: linear-gradient(180deg, rgba(18, 17, 16, 0) 40px, rgba(18, 17, 16, .72) 130px, rgba(18, 17, 16, .9) 180px, #121110 270px); }
+    .px-chan { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .px-sec { padding: 24px 0 26px; }
     .px-sec header { gap: 6px; margin-bottom: 16px; }
     .px-three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }

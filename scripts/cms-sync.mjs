@@ -58,6 +58,8 @@ export async function apply(post) {
   const file = `${SECTIONS[section].dir}/${post.slug}.md`;
   if (Object.entries(SECTIONS).some(([k, s]) => k !== section && existsSync(`${s.dir}/${post.slug}.md`))) throw new Error('มีบทความใช้ที่อยู่นี้แล้วในอีกหมวด');
   const now = existsSync(file) ? await readFile(file, 'utf8') : null;
+  // The language is part of the address: changing it would break the links to a live article.
+  if (now !== null && (parsePost(now).data.lang ?? 'en') !== (post.data.lang ?? 'en')) throw new Error('บทความขึ้นเว็บแล้ว เปลี่ยนภาษาไม่ได้');
   const nowHash = now === null ? null : hashOf(now);
   // The file changed on the site since this editor opened it (someone else, or a change made in code).
   if (nowHash !== (post.base_hash ?? null)) throw new Error(now === null ? 'บทความนี้ถูกลบออกจากเว็บไปแล้ว' : 'conflict');

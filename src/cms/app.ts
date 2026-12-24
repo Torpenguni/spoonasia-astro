@@ -1,9 +1,10 @@
 // SpoonAsia back office (/admin): log in, list of articles, writing screen, team.
-import { SECTIONS, topicLabel } from '../lib/post-schema.mjs';
+import { SECTIONS, LANGS, topicLabel } from '../lib/post-schema.mjs';
 import { call, db, members, myself, Offline, rows, sitePosts, type Member, type Row, type SitePost } from './api';
 import { articleView, isOpen, onTheWay, type Ctx, type View } from './article';
 import { peopleView } from './people';
 import { helpView } from './help';
+import { planView } from './plan';
 import { ask, h, job, toast } from './ui';
 
 const root = document.getElementById('app')!;
@@ -70,13 +71,13 @@ function shell(tab: string, body: Node) {
   root.replaceChildren(
     h('header.head', {}, h('div.head-in', {},
       h('a.brand', { href: '#/' }, h('span.logo', {}, h('b', {}, 'Spoon'), 'Asia', h('i')), h('span', {}, 'หลังบ้าน')),
-      h('nav', {}, h('a', { href: '#/', 'aria-current': tab === 'posts' ? 'page' : null }, 'บทความ'), me!.role === 'admin' && h('a', { href: '#/people', 'aria-current': tab === 'people' ? 'page' : null }, 'รายชื่อ'), me!.role === 'admin' && h('a', { href: '#/team', 'aria-current': tab === 'team' ? 'page' : null }, 'ทีม'), h('a', { href: '#/help', 'aria-current': tab === 'help' ? 'page' : null }, 'วิธีใช้')),
+      h('nav', {}, h('a', { href: '#/', 'aria-current': tab === 'posts' ? 'page' : null }, 'บทความ'), h('a', { href: '#/plan', 'aria-current': tab === 'plan' ? 'page' : null }, 'แผนเนื้อหา'), me!.role === 'admin' && h('a', { href: '#/people', 'aria-current': tab === 'people' ? 'page' : null }, 'รายชื่อ'), me!.role === 'admin' && h('a', { href: '#/team', 'aria-current': tab === 'team' ? 'page' : null }, 'ทีม'), h('a', { href: '#/help', 'aria-current': tab === 'help' ? 'page' : null }, 'วิธีใช้')),
       h('span.me', {}, me!.name), h('button.link', { type: 'button', onclick: job(async () => { if (view && !view.leave() && !(await view.flush?.()) && !(await sure())) return; view?.destroy(); view = null; me = null; await db.auth.signOut({ scope: 'local' }); loginScreen(); }) }, 'ออกจากระบบ'))),
     h('main.page', {}, body));
 }
 const sure = () => ask('ยังไม่ได้บันทึก', { text: 'ถ้าออกตอนนี้ ส่วนที่แก้จะค้างอยู่ในเครื่องนี้เท่านั้น', ok: 'ออกโดยไม่บันทึก', cancel: 'กลับไปบันทึก' });
 
-interface Item { slug: string; title: string; section: string; topic: string; date: string; image?: string; state: [string, string]; tab: string; by?: string; sort: string }
+interface Item { slug: string; title: string; section: string; topic: string; lang?: string; date: string; image?: string; state: [string, string]; tab: string; by?: string; sort: string }
 function items(): Item[] {
   const bySlug = new Map(list.map((r) => [r.slug, r]));
   const site = new Map(posts.map((p) => [p.slug, p]));
@@ -93,15 +94,15 @@ function items(): Item[] {
       else if (r!.status === 'queued') state = +new Date(r!.publish_at!) > Date.now() ? [`ตั้งเวลา ${new Date(r!.publish_at!).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`, 'wait'] : ['รอขึ้นเว็บ', 'wait'];
       else state = s ? ['มีฉบับแก้ค้างอยู่', 'draft'] : ['ฉบับร่าง', 'draft'];
     }
-    const d = open ? r!.data : { title: s!.title, section: s!.section, topic: s!.topic, date: s!.date, image: s!.image };
-    return { slug, title: d.title, section: d.section, topic: d.topic, date: d.date ?? '', image: d.image, state, tab, by: open ? r!.updated_by_name ?? undefined : undefined, sort: open ? r!.updated_at : '' };
+    const d = open ? r!.data : { title: s!.title, section: s!.section, topic: s!.topic, lang: s!.lang, date: s!.date, image: s!.image };
+    return { slug, title: d.title, section: d.section, topic: d.topic, lang: d.lang, date: d.date ?? '', image: d.image, state, tab, by: open ? r!.updated_by_name ?? undefined : undefined, sort: open ? r!.updated_at : '' };
   };
   const all = [...new Set([...bySlug.keys(), ...site.keys()])].map(make).filter(Boolean) as Item[];
   // Work in progress first, newest edit on top; then the site's articles by date.
   return all.sort((a, b) => b.sort.localeCompare(a.sort) || b.date.localeCompare(a.date));
 }
 const day = (d: string) => (d ? new Date(`${d.slice(0, 10)}T00:00:00Z`).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' }) : 'ยังไม่กำหนดวัน');
-const place = (i: Item) => [(SECTIONS as any)[i.section]?.label, topicLabel(i.section, i.topic)].filter(Boolean).join(' / ');
+const place = (i: Item) => [i.lang && i.lang !== 'en' && `ภาษา${LANGS[i.lang as 'ja'].th}`, (SECTIONS as any)[i.section]?.label, topicLabel(i.section, i.topic)].filter(Boolean).join(' / ');
 
 function listView() {
   const all = items();
@@ -187,13 +188,15 @@ async function route() {
   view?.destroy(); view = null; current = hash;
   try {
     const slug = hash.match(/^#\/post\/(.+)$/)?.[1];
-    if (slug || hash === '#/new') {
+    const planned = hash.match(/^#\/new\/([\w-]+)$/)?.[1];
+    if (slug || planned || hash === '#/new') {
       shell('posts', h('p.none', {}, 'กำลังเปิดบทความ'));
       if (slug) await reload();
-      const v = await articleView(ctx(), slug ? decodeURIComponent(slug) : null);
+      const v = await articleView(ctx(), slug ? decodeURIComponent(slug) : null, planned);
       if (mine !== turn) { v.destroy(); return; }
       view = v; shell('posts', v.el);
     } else if (hash === '#/people' && me.role === 'admin') { shell('people', h('p.none', {}, 'กำลังโหลด')); const el = await peopleView(); if (mine === turn) shell('people', el); }
+    else if (hash === '#/plan') { await reload(); if (mine === turn) shell('plan', planView(posts, list)); }
     else if (hash === '#/help') shell('help', helpView());
     else if (hash === '#/team' && me.role === 'admin') await teamView();
     else { await reload(); if (mine === turn) listView(); }

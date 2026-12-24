@@ -18,12 +18,12 @@ const factsheet = [
   { label: 'Project', value: p.name },
   { label: 'Owner / Developer', value: p.owner },
   { label: 'Location', value: p.location },
-  { label: 'Area', value: p.area },
+  { label: 'Size', value: p.area },
   { label: 'Opening', value: p.openYear },
-  { label: 'Anchor tenants', value: p.anchors },
-  { label: 'The edge', value: p.highlight },
-  { label: 'Customer base', value: p.customers },
-  { label: 'Market tier', value: p.tier },
+  { label: 'Main tenants', value: p.anchors },
+  { label: 'What stands out', value: p.highlight },
+  { label: 'Customers', value: p.customers },
+  { label: 'Price level', value: p.tier },
 ];
 
 // The same building has a location profile (rail, audience, rent, FAQ). Both pages name one place, so they add up instead of competing.
@@ -95,7 +95,7 @@ const ld = [
         </div>
         {(p.imageCredit || p.imageNote) && (
           <figcaption>
-            {p.imageNote && <span>{p.imageNote} · </span>}
+            {p.imageNote && <span>{p.imageNote} </span>}
             {p.imageCredit && (
               p.imageCreditHref
                 ? <a href={p.imageCreditHref} target="_blank" rel="noopener noreferrer">Photo: {p.imageCredit}</a>
@@ -128,13 +128,13 @@ const ld = [
       ))}
 
       <div class="cta">
-        <div class="cta-label">Penguin X — Advisory</div>
+        <div class="cta-label">Talk to Penguin X</div>
         <p class="cta-text">
-          Evaluating a lease in this project? Penguin X runs ground-truth due
-          diligence for operators weighing Thai retail terms — catchment,
-          effective rent, and the clauses that decide the P&L.
+          Thinking about a lease here? Penguin X can check the site with you: who
+          the customers are, what the rent really costs, and which contract terms
+          to watch.
         </p>
-        <a href="/about/#contact" class="cta-link">Request a briefing →</a>
+        <a href="/about/#contact" class="cta-link">Talk to us →</a>
       </div>
 
       <div class="more">

@@ -19,7 +19,7 @@ const topics = order.map((g) => ({
   count: properties.filter((p) => p.group === g).length,
 }));
 
-const description = `${properties.length} mega-projects and malls in and around Bangkok, read for restaurant operators: who should sign, who should not, and when.`;
+const description = `${properties.length} mega-projects and malls in and around Bangkok, explained for restaurant owners: who eats there, what to check before you sign, and who it suits.`;
 const o = originOf(Astro.site, Astro.url);
 const ld = [collection(o, '/properties/', 'Property files', description, grouped.flatMap((g) => g.items).map((p) => ({ name: p.name, path: `/properties/${p.slug}/` }))), breadcrumb(o, [['Locations', '/locations/'], ['Property files', '/properties/']])];
 ---
@@ -34,10 +34,9 @@ const ld = [collection(o, '/properties/', 'Property files', description, grouped
     <div class="notice">
       <div class="notice-label">Supply Watch</div>
       <p class="notice-text">
-        Every project adding meaningful F&B floorplate to Bangkok — read
-        through an operator's P&L, not the developer's press release. Each
-        file ends with the only question that matters: who should sign here,
-        and who shouldn't. Updated as projects move.
+        New malls and mixed-use projects in and around Bangkok, explained for
+        restaurant owners. Each file covers who eats there, what to check before
+        you sign, and who the place suits.
       </p>
     </div>
 

@@ -17,7 +17,9 @@ const stories = (await allStories()).slice(0, 6);
 
 const heroFile = properties[0];
 // Skip files whose photo only shows the surrounding street.
-const files = properties.slice(1).filter((p) => !p.imageNote).slice(0, 6);
+const files = properties.slice(1).filter((p) => !p.imageNote).slice(0, 5);
+const [leadFile, ...moreFiles] = files;
+const stage = { open: 'Open', next: 'Opening next', announced: 'Announced' };
 const events = upcomingEvents().slice(0, 5);
 const operators = groups.map((g) => ({ ...g, live: g.brands.filter((b) => b.status === 'active').length })).sort((a, b) => b.live - a.live).slice(0, 6);
 
@@ -105,15 +107,26 @@ const start = [
         <a href="/properties/" class="label-more">All {properties.length} files →</a>
       </div>
       <div class="band-body">
-        <div class="flood-grid">
-          {files.map((p) => (
-            <article class="flood-card">
-              <a href={`/properties/${p.slug}/`} class="flood-image-link" tabindex="-1" aria-hidden="true">
-                <div class="well flood-well"><img src={p.image} alt="" width="1600" height="900" loading="lazy" /></div>
-              </a>
-              <h3 class="flood-headline"><a href={`/properties/${p.slug}/`}>{p.name}</a></h3>
-              <p class="flood-dek">{p.read}</p>
-              <div class="meta">{p.status}</div>
+        <article class="file-lead">
+          <a href={`/properties/${leadFile.slug}/`} class="file-photo" tabindex="-1" aria-hidden="true"><img src={leadFile.image} alt="" width="1600" height="900" loading="lazy" /></a>
+          <div class="file-words">
+            <span class="kicker">{stage[leadFile.group]}</span>
+            <h3 class="file-title"><a href={`/properties/${leadFile.slug}/`}>{leadFile.name}</a></h3>
+            <p class="file-read">{leadFile.read}</p>
+            <dl class="file-facts">
+              <div><dt>Where</dt><dd>{leadFile.district}</dd></div>
+              <div><dt>Customers</dt><dd>{leadFile.customers}</dd></div>
+              <div><dt>Price level</dt><dd>{leadFile.tier}</dd></div>
+            </dl>
+          </div>
+        </article>
+        <div class="file-row">
+          {moreFiles.map((p) => (
+            <article class="file-tile">
+              <a href={`/properties/${p.slug}/`} class="file-photo" tabindex="-1" aria-hidden="true"><img src={p.image} alt="" width="1600" height="900" loading="lazy" /></a>
+              <span class="kicker tight">{stage[p.group]}</span>
+              <h3 class="file-name"><a href={`/properties/${p.slug}/`}>{p.name}</a></h3>
+              <p class="file-where">{p.district}</p>
             </article>
           ))}
         </div>
@@ -316,6 +329,36 @@ const start = [
     color: var(--ink-soft);
     margin-top: 10px;
   }
+
+  /* ---- property files: one lead with its facts, four beside each other below ---- */
+  .file-photo { display: block; overflow: hidden; }
+  .file-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .file-lead:hover .file-photo img, .file-tile:hover .file-photo img { transform: scale(1.03); }
+  .file-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(22px, 3.4vw, 44px);
+    align-items: stretch;
+  }
+  .file-lead .file-photo { min-height: 300px; position: relative; }
+  .file-lead .file-photo img { position: absolute; inset: 0; }
+  .file-title { font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; letter-spacing: -.032em; line-height: 1.06; }
+  .file-read { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin-top: 12px; text-wrap: pretty; }
+  .file-facts { margin-top: 20px; border-top: 1px solid var(--rule-hard); }
+  .file-facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.4; }
+  .file-facts div:last-child { border-bottom: none; padding-bottom: 0; }
+  .file-facts dt { color: var(--ink-mute); }
+  .file-facts dd { margin: 0; font-weight: 500; }
+  .file-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(14px, 2vw, 24px); margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .file-tile .file-photo { aspect-ratio: 4 / 3; margin-bottom: 14px; }
+  .file-name { font-size: 18px; font-weight: 600; letter-spacing: -.022em; line-height: 1.2; }
+  .file-where { font-size: 13px; line-height: 1.45; color: var(--ink-soft); margin-top: 5px; }
+  @media (max-width: 640px) {
+    .file-lead { grid-template-columns: 1fr; gap: 18px; }
+    .file-lead .file-photo { min-height: 0; aspect-ratio: 16 / 9; }
+    .file-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .file-photo img { transition: none; } }
 
   /* ---- operators, most read --------------------------------------------- */
   .popular-list { list-style: none; }

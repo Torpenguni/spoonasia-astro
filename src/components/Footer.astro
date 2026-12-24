@@ -1,5 +1,5 @@
 ---
-import { network } from '../data/network';
+import { network, TAGLINE, INTRO } from '../data/network';
 import { isPaused } from '../lib/published.mjs';
 
 const currentYear = new Date().getFullYear();
@@ -13,7 +13,7 @@ const footerSections = [
       { label: 'Supplier Intel', href: '/supplier-intel' },
       { label: 'Analysis', href: '/analysis' },
       { label: 'Videos', href: '/videos' },
-      { label: 'Market Watch', href: '/market-watch' },
+      { label: 'News', href: '/market-watch' },
       { label: 'Property Files', href: '/properties' },
     ].filter((l) => !isPaused(l.href)),
   },
@@ -78,7 +78,7 @@ const footerSections = [
         <div class="sa-footer-brand">
           <div class="sa-logo">Spoon<span class="light">Asia</span><span class="dot" aria-hidden="true"></span></div>
           <p class="sa-footer-tagline">
-            Decoding Thailand's F&B landscape for international investors, suppliers, and operators.
+            <b>{TAGLINE}.</b> {INTRO}
           </p>
           <div class="sa-footer-origin">Published by Penguin X · Bangkok</div>
         </div>

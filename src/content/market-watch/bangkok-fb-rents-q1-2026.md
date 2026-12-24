@@ -3,8 +3,8 @@ headline: "Bangkok F&B rents up 12% YoY in premium CBD"
 dek: "A Q1 rent report shows continued upward pressure on prime retail. Implications for unit economics modeling."
 tag: "Data Point"
 date: 2026-05-04
-draft: false
 sample: true
+draft: true
 ---
 
 A property consultancy published its Q1 2026 Bangkok retail rent report this week. Headline figures: premium CBD F&B retail rents up 12% year-over-year, premium mall F&B up 8%, secondary corridor F&B essentially flat.

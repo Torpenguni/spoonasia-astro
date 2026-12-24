@@ -4,23 +4,29 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "tinacms dev -c \"astro dev\"",
+    "dev": "astro dev",
     "start": "npm run build && npx --yes serve@14 dist -l tcp://0.0.0.0:${PORT:-8080}",
-    "build": "if [ -n \"$TINA_TOKEN\" ]; then echo '[tina] building admin...'; tinacms build || echo '[tina] ✗ FAILED — /admin will 404 in this build (continuing)'; else echo '[tina] skipped (no TINA_TOKEN)'; fi && astro build",
+    "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "dev:astro": "astro dev"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.2.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-placeholder": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "astro": "^4.16.18",
     "d3": "^7.9.0",
+    "js-yaml": "^4.3.3",
+    "marked": "^18.4.4",
     "yahoo-finance2": "^3.14.0"
   },
   "devDependencies": {
-    "@tinacms/cli": "^2.3.1",
     "@types/d3": "^7.4.3",
-    "tinacms": "^3.8.1",
     "tsx": "^4.22.0"
   }
 }

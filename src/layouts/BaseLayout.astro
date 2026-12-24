@@ -5,6 +5,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import LeadScript from '../components/LeadScript.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import { TAGLINE, INTRO } from '../data/network';
 import { isHidden } from '../lib/published.mjs';
 
 interface Props {
@@ -37,7 +38,8 @@ const graph = [
     name: 'SpoonAsia',
     url: `${origin}/`,
     logo: `${origin}/logo.svg`,
-    description: 'F&B business intelligence on Thailand and Asia — market news, deals, operator stories and location data — published with Penguin X.',
+    slogan: TAGLINE,
+    description: INTRO,
     parentOrganization: { '@type': 'Organization', name: 'Penguin X Co., Ltd.', url: 'https://www.penguinx.co/', '@id': 'https://www.penguinx.co/#organization' },
   },
   {

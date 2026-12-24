@@ -1,0 +1,57 @@
+---
+// The front of News and Analysis: one lead story, the next beside it, the rest in a grid.
+import Cover from './Cover.astro';
+import { showDate, type Story } from '../lib/story';
+interface Props { stories: Story[]; empty: string }
+const { stories, empty } = Astro.props;
+const [lead, second, third, ...rest] = stories;
+const meta = (s: Story) => `${showDate(s.date)} · ${s.minutes} min read`;
+---
+{!lead && <div class="notice"><p class="notice-text">{empty} Until then, see the <a href="/locations/">Bangkok location map</a> and <a href="/operators/">operator profiles</a>.</p></div>}
+{lead && (
+  <div class="hero">
+    <article>
+      <a href={lead.href} tabindex="-1" aria-hidden="true"><Cover image={lead.image} tag={lead.tag} class="hero-well" eager /></a>
+      <span class="kicker sf-tag">{lead.tag}</span>
+      <h2 class="hero-head"><a href={lead.href}>{lead.title}</a></h2>
+      <p class="dek">{lead.dek}</p>
+      <div class="meta">{meta(lead)}</div>
+    </article>
+    <div>
+      {[second, third].filter(Boolean).map((s) => (
+        <article class="sf-side">
+          <a href={s.href} tabindex="-1" aria-hidden="true"><Cover image={s.image} tag={s.tag} class="side-well" /></a>
+          <span class="kicker tight sf-tag">{s.tag}</span>
+          <h3 class="side-head"><a href={s.href}>{s.title}</a></h3>
+          <div class="meta">{meta(s)}</div>
+        </article>
+      ))}
+    </div>
+  </div>
+)}
+{rest.length > 0 && (
+  <div class="sf-list">
+    {rest.map((s) => (
+      <article>
+        <a href={s.href} tabindex="-1" aria-hidden="true"><Cover image={s.image} tag={s.tag} class="sf-thumb" /></a>
+        <div>
+          <span class="kicker tight sf-tag">{s.tag}</span>
+          <h3><a href={s.href}>{s.title}</a></h3>
+          <p class="dek">{s.dek}</p>
+          <div class="meta">{meta(s)}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+)}
+<style>
+  .sf-tag { margin-top: 14px; }
+  .sf-side + .sf-side { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .sf-list { border-top: 1px solid var(--rule); }
+  .sf-list article { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+  .sf-list article:last-child { border-bottom: 0; }
+  .sf-list .sf-tag { margin-top: 0; }
+  .sf-list h3 { font-size: 20px; font-weight: 600; letter-spacing: -.022em; line-height: 1.22; margin: 6px 0 8px; }
+  :global(.sf-thumb) { aspect-ratio: 3 / 2; }
+  @media (max-width: 640px) { .sf-list article { grid-template-columns: 1fr; gap: 14px; } }
+</style>

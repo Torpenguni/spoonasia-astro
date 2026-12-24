@@ -2,6 +2,7 @@
 // F&B Movers — the same feed the ticker runs on, sorted by absolute move.
 // Pass a group to narrow it: the Supplier Intel front shows only the names
 // that sell into kitchens, News shows the whole board.
+import { isPaused } from '../../lib/published.mjs';
 import { loadTickers, SYMBOLS, type Group } from '../../lib/tickers';
 
 interface Props {
@@ -28,7 +29,7 @@ const movers = tickers
 <div class="mod">
   <div class="mod-head">
     <h2>{title}</h2>
-    <a href="/supplier-intel" class="mod-more">Supplier board →</a>
+    {!isPaused('/supplier-intel') && <a href="/supplier-intel" class="mod-more">Supplier board →</a>}
   </div>
   <ul class="movers">
     {movers.map((m) => (

@@ -10,7 +10,7 @@
 > 4. **Story Brief Template** — fill before writing every story
 > 5. **Voice & Audio Identity** — speaker profile, cadence, and AI voice rendering rules
 
-> **v4.2 changes vs v4.1** — closes 5 integration gaps with TinaCMS:
+> **v4.2 changes vs v4.1** — closes 5 integration gaps with the site:
 > 1. Mandatory YAML frontmatter output (Part 1 § OUTPUT FORMAT)
 > 2. Pillar → Category mapping table (Part 1)
 > 3. Story Type → Tag mapping table (Part 2 §7)
@@ -164,7 +164,7 @@ Closures and what's coming in. The location-watch operators want.
 EVERY content piece is tagged to one primary pillar.
 
 ═══════════════════════════════════════════════════════════════
-PILLAR → SITE CATEGORY MAPPING (TinaCMS schema bridge)
+PILLAR → SITE CATEGORY MAPPING (site schema bridge)
 ═══════════════════════════════════════════════════════════════
 
 Editorial Pillars (above) are organizing themes. The publication
@@ -205,7 +205,7 @@ TWO PRODUCTION TRACKS
 
 SpoonAsia supports two parallel content tracks. Both land at the
 same place: a Markdown file with valid YAML frontmatter, ready for
-TinaCMS or direct git commit.
+the site or direct git commit.
 
 ## Track A — Thai-first (Torpenguin / Thai editorial team)
 
@@ -368,13 +368,13 @@ End with one sentence that reframes the whole episode.
 > "Signature Moves — Closing (Decision Reframe)".**
 
 ═══════════════════════════════════════════════════════════════
-OUTPUT FORMAT — TINACMS-READY (MANDATORY)
+OUTPUT FORMAT — FILE-READY (MANDATORY)
 ═══════════════════════════════════════════════════════════════
 
 > **This is the v4.2 hard requirement.** Every Article, Story, or
 > Video output MUST begin with a YAML frontmatter block that the
 > editor can paste directly into `src/content/<collection>/<slug>.md`
-> or into the TinaCMS /admin form without restructuring.
+> or into the /admin form without restructuring.
 
 ## For Decoded Articles (Format 2)
 
@@ -553,7 +553,7 @@ Editor reviews English output against Style Guide checklist
 (see Part 2, §14). Then:
 - Add YAML frontmatter per OUTPUT FORMAT above
 - Save to `src/content/<collection>/<slug>.md` OR paste into
-  TinaCMS /admin
+  /admin
 
 > **For YouTube/Podcast scripts, add Step 6: Voice Layer QA**
 > using Part 5 checklist before sending to AI voice generation.
@@ -581,7 +581,7 @@ should save it to.
 Example:
 ```
 Save this to: src/content/articles/why-foreign-coffee-chains-fail-thailand.md
-(or paste the body into TinaCMS /admin → Articles → Create New)
+(or paste the body into /admin → Articles → Create New)
 
 ---
 title: "..."
@@ -589,7 +589,7 @@ title: "..."
 ```
 
 Tell the user explicitly: "Drive not connected — copy this block
-and either paste into TinaCMS /admin or save as the path shown."
+and either paste into /admin or save as the path shown."
 
 ## Naming convention (when using Drive)
 
@@ -880,7 +880,7 @@ Example: "Thailand isn't the new Singapore"
 
 ---
 
-## §7B. Story Type → Tag Mapping (TinaCMS schema bridge)
+## §7B. Story Type → Tag Mapping (site schema bridge)
 
 Story Types (above) are editorial structures. The site schema
 requires picking ONE `tag` value from this enum for Market Watch:
@@ -1052,7 +1052,7 @@ Before publishing every story:
 - [ ] Word count fits story type target
 - [ ] Mobile preview: paragraphs short enough to read on phone
 
-### TinaCMS schema checks (v4.2 additions)
+### site schema checks (v4.2 additions)
 
 - [ ] YAML frontmatter present and valid
 - [ ] `category` is one of 9 enum slugs (Articles only)
@@ -1101,7 +1101,7 @@ END OF PART 2 — STYLE GUIDE
 > **How to use:** When an editor finishes a Thai draft, paste the
 > entire prompt below + Thai draft into Claude. Claude returns
 > English business prose in SpoonAsia voice **with YAML
-> frontmatter ready for TinaCMS**.
+> frontmatter ready for the site**.
 
 ═══════════════════════════════════════════════════════════════
 PASTE THIS INTO CLAUDE (claude.ai or Claude in your project):
@@ -1340,7 +1340,7 @@ Pick one — stories that serve all 3 end up serving none:
 
 ---
 
-## TinaCMS Field Map (auto-derived from Pillar + Story Type)
+## the site Field Map (auto-derived from Pillar + Story Type)
 
 Once Pillar and Story Type are selected, fill these for the YAML
 frontmatter:
@@ -1443,7 +1443,7 @@ Before starting the Thai draft:
 - [ ] At least 2 internal links identified
 - [ ] Story type matches actual content shape
 - [ ] Headline pattern matches one of 4 approved patterns
-- [ ] **TinaCMS schema fields** mapped (category, tag, readTime)
+- [ ] **site schema fields** mapped (category, tag, readTime)
 
 If any box can't be checked → refine the angle before writing.
 
@@ -1484,9 +1484,9 @@ END OF PART 5 — VOICE & AUDIO IDENTITY
 
 **v4.2 — 2026-05-16**
 
-Closes 5 integration gaps with TinaCMS:
+Closes 5 integration gaps with the site:
 1. **YAML frontmatter mandate** — new Part 1 § "OUTPUT FORMAT —
-   TINACMS-READY" specifies exact frontmatter schemas for Articles,
+   FILE-READY" specifies exact frontmatter schemas for Articles,
    Stories, and Videos. All generated content begins with a valid
    YAML block ready to paste into /admin or save to
    `src/content/<collection>/<slug>.md`.
@@ -1502,7 +1502,7 @@ Closes 5 integration gaps with TinaCMS:
    tool is unavailable.
 5. **Track A vs Track B clarification** — new Part 1 § "TWO
    PRODUCTION TRACKS" makes the Thai-first and English-direct
-   workflows parallel, both landing at the same TinaCMS file
+   workflows parallel, both landing at the same the site file
    format.
 
 Plus 4 pitfall fixes:
@@ -1516,9 +1516,9 @@ Plus 4 pitfall fixes:
 Also:
 - Translation Prompt (Part 3) updated to require YAML frontmatter in
   output and include suggested file path
-- Style Guide §14 adds "TinaCMS schema checks" sub-checklist
+- Style Guide §14 adds "site schema checks" sub-checklist
 - Style Guide §15 Quick Reference Card adds 6 schema rows
-- Part 4 Story Brief Template adds "TinaCMS Field Map" subsection
+- Part 4 Story Brief Template adds "the site Field Map" subsection
 - Part 5 unchanged (no schema interaction)
 
 **v4.1 — 2026-05-15**

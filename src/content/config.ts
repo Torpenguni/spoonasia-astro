@@ -1,47 +1,8 @@
 import { defineCollection, z } from 'astro:content';
+import { articleSchema, newsSchema } from '../lib/post-schema.mjs'; // shared with the back office
 
-const articles = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    dek: z.string(),
-    category: z.enum([
-      'unit-economics',
-      'neighborhood-alpha',
-      'market-entry',
-      'supplier-intel',
-      'manufacturing',
-      'markets',
-      'operators',
-      'investment',
-      'founder-stories',
-      'deals',
-      'torpenguin',
-    ]),
-    tag: z.string(),
-    author: z.string().default('SpoonAsia Desk'),
-    date: z.coerce.date(),
-    readTime: z.string(),
-    draft: z.boolean().default(false),
-    // Test content: tagged on homepage cards and kept out of search.
-    sample: z.boolean().default(false),
-    image: z.string().optional(),
-  }),
-});
-
-const marketWatch = defineCollection({
-  type: 'content',
-  schema: z.object({
-    headline: z.string(),
-    dek: z.string(),
-    tag: z.string(),
-    date: z.coerce.date(),
-    draft: z.boolean().default(false),
-    // Test content: tagged on homepage cards and kept out of search.
-    sample: z.boolean().default(false),
-    image: z.string().optional(),
-  }),
-});
+const articles = defineCollection({ type: 'content', schema: articleSchema });
+const marketWatch = defineCollection({ type: 'content', schema: newsSchema });
 
 const videos = defineCollection({
   type: 'content',

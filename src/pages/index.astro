@@ -4,23 +4,22 @@
 // top of the page by themselves as soon as they are published.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NextStep from '../components/NextStep.astro';
-import { getCollection } from 'astro:content';
+import Cover from '../components/Cover.astro';
+import { TAGLINE, INTRO } from '../data/network';
+import { allStories, showDate } from '../lib/story';
+import { isPaused } from '../lib/published.mjs';
 import { PROJECTS, ZONES } from '../lib/locations';
 import { properties } from '../data/properties';
 import { groups } from '../data/operators-map';
 import { upcomingEvents, formatRun } from '../data/events-upcoming';
 
-const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-const stories = [
-  ...(await getCollection('articles', ({ data }) => !data.draft)).map((e) => ({ tag: e.data.sample ? `Sample · ${e.data.tag}` : e.data.tag, title: e.data.title, dek: e.data.dek, date: e.data.date, image: e.data.image, href: `/analysis/${e.slug}/` })),
-  ...(await getCollection('market-watch', ({ data }) => !data.draft)).map((e) => ({ tag: e.data.sample ? `Sample · ${e.data.tag}` : e.data.tag, title: e.data.headline, dek: e.data.dek, date: e.data.date, image: e.data.image, href: `/market-watch/${e.slug}/` })),
-].sort((a, b) => +b.date - +a.date).slice(0, 6);
+const stories = (await allStories()).slice(0, 6);
 
 const heroFile = properties[0];
 // Skip files whose photo only shows the surrounding street.
 const files = properties.slice(1).filter((p) => !p.imageNote).slice(0, 6);
 const events = upcomingEvents().slice(0, 5);
-const operators = [...groups].sort((a, b) => b.brands.length - a.brands.length).slice(0, 6);
+const operators = groups.map((g) => ({ ...g, live: g.brands.filter((b) => b.status === 'active').length })).sort((a, b) => b.live - a.live).slice(0, 6);
 
 const start = [
   { head: 'Compare Bangkok locations', note: `${PROJECTS.length} retail projects in ${ZONES.length} zones, on one map`, href: '/locations/' },
@@ -28,13 +27,25 @@ const start = [
   { head: 'Check listed food suppliers', note: 'Thai-listed companies that sell into kitchens', href: '/supplier-intel/' },
   { head: 'Plan a trade show visit', note: 'Industry events in Thailand and abroad', href: '/events/' },
   { head: 'Ask for a location shortlist', note: 'Send your concept to Penguin X', href: '/shortlist/' },
-];
+].filter((l) => !isPaused(l.href));
 ---
 
 <BaseLayout
-  title="SpoonAsia: Thailand Restaurant Market, Locations and Operators"
-  description="Where to open, who runs the chains and who supplies them. Bangkok retail locations, restaurant operators and F&B events for foreign brands, suppliers and investors."
+  title={`SpoonAsia: ${TAGLINE}`}
+  description={INTRO}
 >
+  <div class="band close">
+    <div class="container">
+      <div class="intro">
+        <h1>{TAGLINE}</h1>
+        <div>
+          <p>{INTRO}</p>
+          <div class="intro-go"><a href="/locations/" class="go">Explore Bangkok locations</a><a href="/penguin-x/" class="go plain">Talk to us</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="band close">
     <div class="container">
       <div class="cols hero">
@@ -43,7 +54,7 @@ const start = [
             <div class="well hero-well"><img src={heroFile.image} alt="" width="1600" height="900" /></div>
           </a>
           <p class="credit-line">{heroFile.name}{heroFile.imageCredit && <> · Photo: <a href={heroFile.imageCreditHref} target="_blank" rel="noopener">{heroFile.imageCredit}</a></>}</p>
-          <h1 class="hero-headline"><a href="/locations/">Where should your restaurant open in Bangkok?</a></h1>
+          <h2 class="hero-headline"><a href="/locations/">Where should your restaurant open in Bangkok?</a></h2>
           <p class="hero-dek">
             Compare {PROJECTS.length} malls, community malls and mixed-use projects by landlord, audience,
             rail access and CBRE rent benchmark, then shortlist the ones worth a site visit.
@@ -52,7 +63,7 @@ const start = [
             {files.slice(0, 3).map((p) => (
               <a href={`/properties/${p.slug}/`}>
                 <span class="kicker tight">{p.district}</span>
-                <h2 class="hero-sub-head">{p.name}: who should sign here</h2>
+                <h3 class="hero-sub-head">{p.name}: who should sign here</h3>
               </a>
             ))}
           </div>
@@ -73,16 +84,16 @@ const start = [
   {stories.length > 0 && (
     <section class="band">
       <div class="container">
-        <div class="label-bar"><h2 class="section-tag">Latest coverage</h2></div>
+        <div class="label-bar"><h2 class="section-tag">Latest news and analysis</h2><a href="/market-watch/" class="label-more">All news →</a></div>
         <div class="band-body">
           <div class="flood-grid">
             {stories.map((a) => (
               <article class="flood-card">
-                {a.image && <a href={a.href} class="flood-image-link" tabindex="-1" aria-hidden="true"><div class="well flood-well"><img src={a.image} alt="" loading="lazy" /></div></a>}
-                <span class="kicker">{a.tag}</span>
+                <a href={a.href} class="flood-image-link" tabindex="-1" aria-hidden="true"><Cover image={a.image} tag={a.tag} class="flood-well" /></a>
+                <span class="kicker">{a.sample ? `Sample · ${a.tag}` : a.tag}</span>
                 <h3 class="flood-headline"><a href={a.href}>{a.title}</a></h3>
                 <p class="flood-dek">{a.dek}</p>
-                <div class="meta">{fmt(a.date)}</div>
+                <div class="meta">{showDate(a.date)}</div>
               </article>
             ))}
           </div>
@@ -125,7 +136,7 @@ const start = [
           {operators.map((g) => (
             <li class="popular-item op">
               <a href={`/operators/${g.id}/`} class="popular-headline">{g.name}</a>
-              <span class="popular-desk">{g.brands.length} brands on file</span>
+              <span class="popular-desk">{g.live} active brands on file</span>
             </li>
           ))}
         </ul>
@@ -182,6 +193,16 @@ const start = [
   }
 
   .band-body { padding: 26px 0 34px; }
+
+  /* ---- what this site is for --------------------------------- */
+  .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; padding: 38px 0 34px; }
+  .intro h1 { font-size: clamp(34px, 4.6vw, 56px); letter-spacing: -.038em; line-height: 1.02; }
+  .intro p { font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+  .intro-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .go { font-size: 14px; font-weight: 600; padding: 12px 18px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+  .go.plain { background: none; color: var(--ink); }
+  .go:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; padding: 28px 0 26px; } }
 
   /* ---- hero -------------------------------------------------- */
   .hero {
@@ -273,7 +294,7 @@ const start = [
   .flood-card:nth-child(-n + 3) { border-top: none; padding-top: 0; }
 
   .flood-image-link { display: block; margin-bottom: 16px; }
-  .flood-well { aspect-ratio: 3 / 2; }
+  :global(.flood-well) { aspect-ratio: 3 / 2; }
 
   .flood-headline {
     font-size: 19px;

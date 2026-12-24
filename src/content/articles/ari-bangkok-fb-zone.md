@@ -6,8 +6,8 @@ tag: "Neighborhood"
 author: "SpoonAsia Editorial"
 date: 2026-05-11
 readTime: "9 min read"
-draft: false
 sample: true
+draft: true
 ---
 
 Ari sits one BTS stop north of the central business district, but operates on a different rent curve entirely. Where Sukhumvit Soi 49 commands 4,200 THB per square meter for F&B retail, Ari's back sois clear at roughly 1,800 — and converging.

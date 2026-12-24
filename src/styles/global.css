@@ -19,24 +19,25 @@ html {
 
 :root {
   /* --- Ground ------------------------------------------------ */
-  --paper: #FBF9F5;
+  --paper: #FFFFFF;
   --paper-pure: #FFFFFF;
-  --well: #EDE8DE;          /* image placeholders, inset panels */
+  --well: #F1F2F3;          /* image placeholders, inset panels */
 
   /* --- Ink ---------------------------------------------------- */
   --ink: #121110;
-  --ink-soft: #4A463F;
-  --ink-faint: #7C776C;
-  --ink-mute: #98938A;
+  --ink-soft: #45443F;
+  --ink-faint: #686661;
+  --ink-mute: #75736E;
 
   /* --- Rules -------------------------------------------------- */
-  --rule: #E0DACD;          /* hairline: the page's default divider */
+  --rule: #DADDE0;          /* hairline: the page's default divider */
   --rule-hard: #121110;     /* closing rule at the end of a major block */
 
   /* --- Accent: three uses only — active nav, the dot, hover ---- */
-  --accent: #B85A2A;
-  --accent-deep: #8A3D17;
-  --accent-soft: #F3E9DE;
+  --accent: #C4161C;        /* chili red */
+  --accent-on-dark: #FF7F76; /* the same red, readable on black panels */
+  --accent-deep: #8F0F14;
+  --accent-soft: #FBEAEA;
 
   /* --- Market signal (separate from the accent) --------------- */
   --up: #0F7B3E;
@@ -770,7 +771,8 @@ a:focus-visible {
 
 /* --- newsletter --- */
 .signup-row { display: grid; grid-template-columns: 74px 1fr; gap: 14px; margin-bottom: 14px; }
-.signup-thumb { aspect-ratio: 1; background: var(--ink); }
+.signup-thumb { aspect-ratio: 1; background: var(--ink); color: var(--paper); font: 800 34px/1 var(--font-sans); display: flex; align-items: baseline; justify-content: center; padding-top: 20px; }
+.signup-thumb i { width: 7px; height: 7px; margin-left: 3px; background: var(--accent-on-dark); }
 .signup h3 {
   font-size: 16px;
   font-weight: 700;
@@ -823,6 +825,7 @@ a:focus-visible {
 .promo { display: block; border: 1px solid var(--rule-hard); }
 
 .promo-panel {
+  --accent: var(--accent-on-dark);
   aspect-ratio: 4 / 3;
   background: var(--ink);
   color: var(--paper);

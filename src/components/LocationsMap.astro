@@ -7,7 +7,7 @@
 // Data discipline: src/data/locations/projects.json holds public facts only.
 // Coordinates are approximate unless coord_src says otherwise. NLA, shop
 // count, project rent and F&B spec stay null until a landlord verifies
-// them — the UI shows those filters as "phase 2" rather than guessing.
+// them — the UI says "on request" rather than guessing.
 // Rent band = CBRE Q1 2026 zone average, never a project's own rent.
 ---
 
@@ -35,9 +35,6 @@
       <button type="button" class="lm-chip" id="lm-direct" aria-pressed="false">Direct rail link</button>
       <button type="button" class="lm-chip" id="lm-open" aria-pressed="false">Open now</button>
       <button type="button" class="lm-chip lm-reset" id="lm-reset">Reset</button>
-    </div></div>
-    <div class="lm-frow lm-pending"><span class="lm-lab">Phase 2</span><div class="lm-chips">
-      <span class="lm-chip">Street / shophouse</span><span class="lm-chip">Transit retail</span><span class="lm-chip">NLA</span><span class="lm-chip">Shop count</span><span class="lm-chip">Unit size free</span><span class="lm-chip">Gas / hood allowed</span>
     </div></div>
   </details>
 
@@ -75,7 +72,7 @@
   </dialog>
 
   <p class="lm-note">
-    Draft data — pins are approximate and every project is unverified until a landlord confirms it.
+    Pins are approximate. Project details come from public sources and have not been confirmed by the landlords.
     Rail is schematic (BTS Sukhumvit, Silom, MRT Blue, Airport Rail Link). Expressways and main roads:
     © OpenStreetMap contributors (ODbL), via OpenFreeMap vector tiles, simplified for this map. Rent band is CBRE's Q1 2026
     zone average (CBD ฿2,852; northern fringe ฿2,230; eastern fringe ฿2,300 per sqm per month); which
@@ -217,10 +214,10 @@ import { slugify } from '../lib/locations';
   type ZoneKey = keyof typeof GEO.zones;
   const zones = GEO.zones as Record<string, { name: string; ring: string; rent: { area: string; thb: number } | null; geometry: any; lp: number[] }>;
   const RINGS: Record<string, [string, string, string]> = {
-    cbd: ['CBD', '#EFDFCF', 'Siam–Ratchaprasong, Silom–Sathorn, lower Sukhumvit'],
-    fringe: ['City fringe', '#F6ECE1', 'Rama 9–Ratchada, Ari–Phahon, upper Sukhumvit, riverside, old town'],
-    suburban: ['Suburban Bangkok', '#FAF4ED', 'East, north, west and south-west Bangkok'],
-    vicinity: ['Vicinity (BMR)', '#F8F3EB', 'Nonthaburi, Pathum Thani, Samut Prakan, Samut Sakhon, Nakhon Pathom'],
+    cbd: ['CBD', '#F2C9C9', 'Siam–Ratchaprasong, Silom–Sathorn, lower Sukhumvit'],
+    fringe: ['City fringe', '#F9E3E3', 'Rama 9–Ratchada, Ari–Phahon, upper Sukhumvit, riverside, old town'],
+    suburban: ['Suburban Bangkok', '#F5F6F7', 'East, north, west and south-west Bangkok'],
+    vicinity: ['Vicinity (BMR)', '#FAFAFB', 'Nonthaburi, Pathum Thani, Samut Prakan, Samut Sakhon, Nakhon Pathom'],
   };
   const GROUPS: Record<string, string> = {
     central: 'Central Pattana / Central Group', themall: 'The Mall Group', siampiwat: 'Siam Piwat', tcc: 'TCC / Frasers / Golden Land',
@@ -228,8 +225,8 @@ import { slugify } from '../lib/locations';
   };
 
   const TYPES: Record<string, [string, string]> = {
-    mall: ['Regional mall', '#B85A2A'], department: ['Department store', '#8E2C24'],
-    community: ['Lifestyle / community mall', '#1F7A6D'], mixeduse: ['Mixed-use', '#3D4FA3'], office: ['Office podium', '#7C776C'],
+    mall: ['Regional mall', '#C4161C'], department: ['Department store', '#C77700'],
+    community: ['Lifestyle / community mall', '#1F7A6D'], mixeduse: ['Mixed-use', '#3D4FA3'], office: ['Office podium', '#686661'],
   };
   const SEGS: Record<string, string> = { tourist: 'Tourists', premium: 'Expats & premium Thai', office: 'Office workers', family: 'Thai families', student: 'Students', young: 'Young adults', mass: 'Mass market' };
   const TAGS: Record<string, string> = { supermarket: 'Supermarket', cinema: 'Cinema', foodcourt: 'Food court', '24h': '24 hours', tourist: 'Tourist draw', luxury: 'Luxury' };
@@ -306,13 +303,13 @@ import { slugify } from '../lib/locations';
   const gZT = svg.append('g').attr('class', 'lm-zlabels');
   const gPL = svg.append('g').attr('class', 'lm-plabels');
   const PROV: Record<string, [string, string]> = {
-    Bangkok: ['#FBF6F0', 'กรุงเทพฯ'], Nonthaburi: ['#F3F7F0', 'นนทบุรี'], 'Pathum Thani': ['#F1F5F9', 'ปทุมธานี'],
-    'Samut Prakan': ['#F6F3F9', 'สมุทรปราการ'], 'Samut Sakhon': ['#F0F7F5', 'สมุทรสาคร'], 'Nakhon Pathom': ['#FAF8EC', 'นครปฐม'],
+    Bangkok: ['#FAFAFA', 'กรุงเทพฯ'], Nonthaburi: ['#F3F7F0', 'นนทบุรี'], 'Pathum Thani': ['#F1F5F9', 'ปทุมธานี'],
+    'Samut Prakan': ['#F6F3F9', 'สมุทรปราการ'], 'Samut Sakhon': ['#F0F7F5', 'สมุทรสาคร'], 'Nakhon Pathom': ['#F9F8F1', 'นครปฐม'],
   };
   type Road = { id: string; name: string; tier: 'x' | 'a' | 'c'; low: boolean; lines: [number, number][][] };
   const ROADS: Road[] = (GEO as any).roads || [];
   // x = expressway / motorway, a = main road, c = CBD street (only once zoomed in)
-  const ROAD_C = { x: '#BB8D60', a: '#C2AE97', c: '#CDBDAA' };
+  const ROAD_C = { x: '#9AA0A6', a: '#C3C7CB', c: '#CFD3D6' };
   let roadPx: { r: Road; lines: [number, number][][] }[] = [];
   const proj = geoMercator(), path = geoPath(proj);
   const focus: any = { type: 'MultiPoint', coordinates: [[100.30, 13.56], [100.78, 13.98]] };
@@ -362,7 +359,7 @@ import { slugify } from '../lib/locations';
     gRL.selectAll<SVGTextElement, Road>('text').data(ROADS, (d) => d.id).join('text').text((d) => d.name)
       .attr('text-anchor', 'middle').attr('dy', '.35em').attr('font-family', 'var(--font-sans)')
       .attr('font-size', (d) => (d.tier === 'x' ? 10.5 : 10)).attr('font-weight', (d) => (d.tier === 'x' ? 600 : 500))
-      .attr('letter-spacing', '.02em').attr('fill', (d) => (d.tier === 'x' ? '#8C6A45' : '#7A6E62'))
+      .attr('letter-spacing', '.02em').attr('fill', (d) => (d.tier === 'x' ? '#5F6368' : '#6B6F74'))
       .attr('paint-order', 'stroke').attr('stroke', 'var(--paper-pure)').attr('stroke-width', 3).attr('stroke-linejoin', 'round');
     gR.selectAll('path').data(Object.entries(GEO.rail)).join('path')
       .attr('d', (d) => path({ type: 'LineString', coordinates: d[1] } as any)).attr('fill', 'none')
@@ -537,7 +534,7 @@ import { slugify } from '../lib/locations';
     gZ.selectAll<SVGPathElement, [string, any]>('path')
       .attr('stroke-opacity', 0.5).attr('stroke-width', (d) => (st.zone === d[0] ? 2 : 0.9))
       .attr('fill', (d) => {
-        if (st.lens === 'rent') { const c = rentClass(d[0]); return c === 'cbd' ? '#E9D3BE' : c === 'fringe' ? '#F4E9DC' : 'transparent'; }
+        if (st.lens === 'rent') { const c = rentClass(d[0]); return c === 'cbd' ? '#F2C9C9' : c === 'fringe' ? '#F9E3E3' : 'transparent'; }
         if (st.lens === 'supply') { const n = byZ.get(d[0]) || 0; return n ? `color-mix(in srgb, var(--accent) ${Math.round(8 + 40 * n / maxZ)}%, transparent)` : 'transparent'; }
         if (st.lens === 'rings') return st.zone === d[0] ? 'var(--accent-soft)' : d[1].ring === 'vicinity' ? 'transparent' : RINGS[d[1].ring][1];
         return st.zone === d[0] ? 'var(--accent-soft)' : 'transparent';
@@ -682,8 +679,7 @@ import { slugify } from '../lib/locations';
         <dt>Rail</dt><dd>${p.station ? `${esc(p.station)} · ${p.link === 'direct' ? 'direct link' : p.link === 'walk' ? 'walkable' : 'no direct link'}` : '<span class="muted">None nearby</span>'}</dd>
         <dt>Status</dt><dd>${esc(STATUS[p.status])}${p.opened ? ` · opened ${p.opened}` : ''}</dd>
         <dt>Rent band</dt><dd>${rentLine(z)}</dd>
-        <dt>NLA · shops</dt><dd class="muted">Phase 2 — from landlord</dd>
-        <dt>F&amp;B spec</dt><dd class="muted">Gas, hood, grease trap — phase 2</dd>
+        <dt>Space and F&amp;B specs</dt><dd class="muted">On request</dd>
         <dt>Highlights</dt><dd>${p.tags.map((t) => `<span class="lm-tag">${esc(TAGS[t])}</span>`).join('') || '<span class="muted">—</span>'}</dd>
         <dt>Audience</dt><dd>${p.segments.map((t) => `<span class="lm-tag">${esc(SEGS[t])}</span>`).join('')}</dd>
         <dt>Read</dt><dd><a href="/locations/${esc(p.slug)}/"><b>Full profile</b></a> · ${p.file ? `<a href="/properties/${esc(p.file)}">Property file</a> · ` : ''}${dossierLink(z)}</dd>
@@ -719,7 +715,7 @@ import { slugify } from '../lib/locations';
   function legend() {
     const L = $('lm-legend');
     const types = Object.values(TYPES).map(([n, c]) => `<span><span class="lm-dot" style="background:${c}"></span>${n}</span>`).join('');
-    const lens = st.lens === 'rent' ? '<span><span class="lm-dot" style="background:#E9D3BE;border-radius:1px"></span>CBD ฿2,852</span><span><span class="lm-dot" style="background:#F4E9DC;border-radius:1px"></span>Fringe ฿2,230–2,300</span>'
+    const lens = st.lens === 'rent' ? '<span><span class="lm-dot" style="background:#F2C9C9;border-radius:1px"></span>CBD ฿2,852</span><span><span class="lm-dot" style="background:#F9E3E3;border-radius:1px"></span>Fringe ฿2,230–2,300</span>'
       : st.lens === 'supply' ? '<span>Darker zone = more matching projects</span>'
       : st.lens === 'rings' ? Object.entries(RINGS).filter(([r]) => r !== 'vicinity').map(([, [n, c]]) => `<span><span class="lm-dot" style="background:${c};border-radius:1px;box-shadow:0 0 0 1px var(--rule)"></span>${n}</span>`).join('') : '';
     const provs = Object.entries(PROV).filter(([n]) => st.lens !== 'rings' || n !== 'Bangkok')

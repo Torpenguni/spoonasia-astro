@@ -3,8 +3,8 @@ headline: "Why a Japanese specialty coffee brand is opening in Bangkok next mont
 dek: "Japan-based specialty coffee operator confirms Thonglor location for June 2026. Pricing strategy revealed."
 tag: "Brand Watch"
 date: 2026-05-08
-draft: false
 sample: true
+draft: true
 ---
 
 Japan-headquartered specialty coffee chain has confirmed a Thonglor location opening in June 2026. The brand becomes the eighth international specialty operator to enter Bangkok since 2023.

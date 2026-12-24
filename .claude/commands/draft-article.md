@@ -21,9 +21,7 @@ A 900–1,400 word draft, saved to `src/content/articles/<slug>.md` with the fro
    - `supplier-intel` — importers, duopolies, ingredient flow
    - `markets` — macro signals (rents, vacancies, REIT yields, ticker movements)
    - `operators` — chain profiles, growth playbooks, format studies
-   - `suppliers` — supply chain dynamics, distributor analyses
    - `investment` — family office, PE, cross-border deal flow
-   - `neighborhood` — street-level reads of specific zones
 
 2. **Generate slug** — kebab-case from the title, max 60 chars. Avoid stop words. Examples: `why-foreign-coffee-chains-fail-thailand`, `phra-khanong-frontier`.
 
@@ -35,8 +33,10 @@ A 900–1,400 word draft, saved to `src/content/articles/<slug>.md` with the fro
    category: <category-slug>
    tag: "<Display label, Title Case — e.g. Unit Economics>"
    author: "SpoonAsia Desk"
-   date: <today's date as YYYY-MM-DD>
-   readTime: "<N> min read"
+   date: <now in Bangkok, YYYY-MM-DDTHH:MM:SS>
+   sources:
+     - label: "<Publisher: title>"
+       url: "<link>"
    draft: true
    ---
    ```
@@ -44,7 +44,7 @@ A 900–1,400 word draft, saved to `src/content/articles/<slug>.md` with the fro
 4. **Write the body** in markdown. Include:
    - Opening paragraph that names a specific tension (numbers > generalizations)
    - At least one `## H2 subhead` breaking the piece into 2–3 sections
-   - At least one pull quote in blockquote form: `> "quote text" — attribution`
+   - Only if someone really said it: a pull quote in blockquote form: `> "quote text" — attribution`
    - At least one internal link to another article if the topic connects (`[link text](/analysis/<slug>)`)
    - Closing line that leaves the reader with a verdict or a question
 

@@ -1,18 +1,16 @@
 ---
 import { isPaused } from '../lib/published.mjs';
+import { TAGLINE } from '../data/network';
 
 const currentPath = Astro.url.pathname;
 
+// Phase 1: five sections. Property files sit inside Locations, deals inside News.
 const primaryItems = [
-  { label: 'News',             href: '/market-watch' },
-  { label: 'M&A & Deals',      href: '/deals' },
-  { label: 'Market Analysis',  href: '/analysis' },
-  { label: 'Operators',        href: '/operators' },
-  { label: 'Supplier Intel',   href: '/supplier-intel' },
-  { label: 'Events',           href: '/events' },
-  { label: 'Locations',        href: '/locations' },
-  { label: 'Property Files',   href: '/properties' },
-  { label: 'Videos',           href: '/videos' },
+  { label: 'Locations', href: '/locations', also: ['/properties'] },
+  { label: 'Operators', href: '/operators' },
+  { label: 'News',      href: '/market-watch', also: ['/deals'] },
+  { label: 'Analysis',  href: '/analysis' },
+  { label: 'Events',    href: '/events' },
 ].filter((i) => !isPaused(i.href)); // sections return once something is published
 
 const today = new Date().toLocaleDateString('en-US', {
@@ -31,9 +29,12 @@ const today = new Date().toLocaleDateString('en-US', {
         <span class="masthead-date" data-masthead-date>{today} · Bangkok</span>
       </div>
 
-      <a href="/" class="masthead-logo" aria-label="SpoonAsia home">
-        <span class="logo-bold">Spoon</span><span class="logo-light">Asia</span><span class="logo-dot" aria-hidden="true"></span>
-      </a>
+      <div class="masthead-brand">
+        <a href="/" class="masthead-logo" aria-label="SpoonAsia home">
+          <span class="logo-bold">Spoon</span><span class="logo-light">Asia</span><span class="logo-dot" aria-hidden="true"></span>
+        </a>
+        {currentPath !== '/' && <p class="masthead-tagline">{TAGLINE}</p>}
+      </div>
 
       <div class="masthead-right">
         <a href="/shortlist/" class="mast-link">Location shortlist</a>
@@ -47,7 +48,7 @@ const today = new Date().toLocaleDateString('en-US', {
   <div class="container">
     <div class="primary-nav-inner">
       {primaryItems.map((item) => {
-        const isActive = currentPath === item.href || currentPath.startsWith(item.href + '/');
+        const isActive = [item.href, ...(item.also ?? [])].some((h) => currentPath === h || currentPath.startsWith(h + '/'));
         return (
           <a href={item.href} class={`primary-nav-link ${isActive ? 'active' : ''}`}>
             {item.label}
@@ -93,6 +94,8 @@ const today = new Date().toLocaleDateString('en-US', {
 
   /* 42px/800 down to 26px/700 — the masthead stops competing with the
      lead story, which is the whole point of the redesign. */
+  .masthead-brand { text-align: center; }
+  .masthead-tagline { font-size: 13px; line-height: 1.35; color: var(--ink-soft); margin-top: 7px; }
   .masthead-logo {
     font-family: var(--font-sans);
     font-size: 42px;
@@ -204,7 +207,8 @@ const today = new Date().toLocaleDateString('en-US', {
     }
     .hamburger { display: flex; }
     .masthead-left { display: none; }
-    .masthead-logo { font-size: 35px; }
+    .masthead-logo { font-size: 32px; }
+    .masthead-tagline { font-size: 12px; margin-top: 5px; text-wrap: balance; }
     .mast-link { display: none; }
     .subscribe-btn { margin-left: 0; font-size: 9px; padding: 7px 11px; }
     .primary-nav-link { font-size: 12px; padding: 11px 12px; }

@@ -19,7 +19,7 @@ const t = FRONT[lang];
   <div lang={lang}>
     <SectionFront title={t.title} dek={t.dek}>
       <StoryFront stories={stories} empty="" />
+      <Fragment slot="rail"><LocalNext lang={lang} rail /></Fragment>
     </SectionFront>
-    <LocalNext lang={lang} />
   </div>
 </BaseLayout>

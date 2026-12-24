@@ -37,6 +37,9 @@ A 900–1,400 word draft, saved to `src/content/articles/<slug>.md` with the fro
    sources:
      - label: "<Publisher: title>"
        url: "<link>"
+   question: "<the one question this piece answers>"
+   markets: [<singapore | malaysia | japan | south-korea, only where it truly helps>]
+   points: ["<the answer in short>", "<…>"]
    draft: true
    ---
    ```

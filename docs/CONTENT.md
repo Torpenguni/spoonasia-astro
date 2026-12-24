@@ -75,6 +75,19 @@ sources:
 ---
 ```
 
+Optional, for being found (see [seo.md](seo.md)):
+
+```yaml
+lang: "ja"                     # ja | ko. Leave out for English. Decides the address: /ja/<slug>/
+markets: ["japan"]             # singapore | malaysia | japan | south-korea
+question: "…"                  # the one question the piece answers; for the team, not shown
+seoTitle: "…"                  # title in search results, when the headline is too long
+points: ["…", "…"]             # the answer in 2–5 lines, shown under the cover
+faq: [{ q: "…", a: "…" }]      # only questions clients really ask
+pair: "english-slug"           # only when this is the same article as an English one
+plan: "staff-cost"             # id in src/data/search-plan.ts
+```
+
 ### News (`src/content/market-watch/<slug>.md`)
 
 The same, with `headline` in place of `title`, no `category`, and `tag` one of: Market outlook, Retail property, Brand entry, Operators, Suppliers, M&A, Events. Stories tagged M&A also appear on `/deals`.

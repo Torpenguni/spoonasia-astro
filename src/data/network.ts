@@ -5,10 +5,10 @@ export const PENGUINX = 'https://www.penguinx.co';
 
 /** What SpoonAsia is for. Shown under the logo, on the homepage, in the footer and in search results. */
 export const TAGLINE = "Your gateway to Thailand's F&B market";
-export const INTRO = 'For people abroad who want to expand, invest or work in Thailand’s restaurant business. From insiders with a network built over more than 10 years.';
+export const INTRO = 'Understand Thailand’s restaurant market before you expand, invest or look for opportunities here. From insiders with a network built over more than 10 years.';
 /** The same promise at full length, for the homepage. */
 export const PROMISE = [
-  'SpoonAsia is for people abroad who want to open in Thailand, invest in or buy a restaurant business here, or work in the industry.',
+  'SpoonAsia helps international readers understand Thailand’s restaurant market and business, whether they plan to expand here, invest or look for business opportunities.',
   'Our view comes from insiders: people who work in this business and have built a network here for more than 10 years.',
 ];
 

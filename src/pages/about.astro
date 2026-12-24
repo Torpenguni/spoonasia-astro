@@ -52,9 +52,9 @@ const services = [
       <img src={`${I}/hero.webp`} alt="A full hall at the Thailand Restaurant Conference" width="1920" height="1000" fetchpriority="high" />
     </picture>
     <div class="container">
-      <img class="px-logo" src={`${I}/logos/penguinx-white.svg`} alt="Penguin X" width="1523" height="389" />
+      <a class="px-logo" href="https://www.penguinx.co/" target="_blank" rel="noopener"><img src={`${I}/logos/penguinx-white.svg`} alt="Penguin X website" width="1523" height="389" /></a>
       <h1>SpoonAsia is published by Penguin X</h1>
-      <p class="lead">SpoonAsia is English-language media for people abroad who want to open in Thailand, invest in or buy a restaurant business here, or work in the industry. We cover the whole country. Bangkok appears most because that is where most of the restaurant trade is.</p>
+      <p class="lead">SpoonAsia is English-language media for international readers who want to understand Thailand’s restaurant market and business, whether they plan to expand here, invest or look for business opportunities.</p>
       <p>Penguin X is a Thai company that specialises in the country’s restaurant business. We run Torpenguin, the media Thai restaurant owners follow, a business school, trade events and the largest restaurant community in Thailand. Our view comes from insiders: people who work in this business and have built a network here for more than 10 years.</p>
       <div class="px-btns"><a class="btn-a" href="#contact">Send an enquiry</a><a class="btn-b" href="#services">How we can help</a></div>
     </div>
@@ -84,7 +84,7 @@ const services = [
         </article>
         <article>
           <h3 class="word"><b>Spoon</b>Asia<i aria-hidden="true"></i></h3>
-          <p>The same market in English, for people abroad who want to expand, invest or work here.</p>
+          <p>The same market in English, for international readers who want to expand, invest or find opportunities here.</p>
           <a class="more" href="/market-watch/">Read the news →</a>
         </article>
       </div>
@@ -181,8 +181,10 @@ const services = [
   .px-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18, 17, 16, .94) 0, rgba(18, 17, 16, .88) 500px, rgba(18, 17, 16, .5) 690px, rgba(18, 17, 16, 0) 980px); }
   .px-hero .container { padding-top: 52px; padding-bottom: 56px; }
   .px-hero h1, .px-hero p { max-width: 580px; }
-  .px-hero h1 { color: #fff; }
-  .px-logo { width: 150px; height: auto; margin-bottom: 22px; }
+  .px-hero h1 { color: #fff; font-size: clamp(26px, 3vw, 32px); line-height: 1.12; }
+  .px-logo { display: block; width: 150px; margin-bottom: 22px; }
+  .px-logo img { display: block; width: 100%; height: auto; }
+  .px-logo:hover { opacity: .8; }
   .px-hero p { font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .86); margin-top: 14px; }
   .px-hero p.lead { font-size: 19px; line-height: 1.5; font-weight: 500; color: #fff; margin-top: 18px; }
   .px-hero .px-btns { margin-top: 26px; }

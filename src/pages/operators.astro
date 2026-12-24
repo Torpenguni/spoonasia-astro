@@ -16,6 +16,7 @@ import {
   type Archetype,
   type Segment,
 } from '../data/operators-map';
+import { breadcrumb, collection, originOf } from '../lib/schema';
 
 // Published stories about operators, from both News and Analysis, sit under the map.
 const stories = (await allStories()).filter((s) => ['operators', 'founder-stories', 'Operators', 'M&A'].includes(s.topic)).slice(0, 4);
@@ -55,11 +56,16 @@ const topics = [
   { label: 'Anchor Brands', href: '#anchor-brands', count: anchorBrands.length },
   { label: 'Brand Index', href: '/operators/brands', count: brandIndex.length },
 ];
+
+const description = "The groups behind Thailand's restaurant chains: who owns which brands, listed or private, and which ones run foreign brands under licence.";
+const o = originOf(Astro.site, Astro.url);
+const ld = [collection(o, '/operators/', 'Operators', description, mapByArchetype.flatMap((a) => a.groups).map((g) => ({ name: g.name, path: `/operators/${g.id}/` }))), breadcrumb(o, [['Operators', '/operators/']])];
 ---
 
 <BaseLayout
-  title="Who runs Thailand's restaurant chains: operators — SpoonAsia"
-  description="The groups behind Thailand's restaurant chains: who owns which brands, listed or private, and which ones run foreign brands under licence."
+  title="Who Runs Thailand’s Restaurant Chains? | SpoonAsia"
+  description={description}
+  jsonLd={ld}
 >
   <SectionFront title="Operators" topics={topics}>
 

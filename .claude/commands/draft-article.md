@@ -39,16 +39,19 @@ A 900–1,400 word draft, saved to `src/content/articles/<slug>.md` with the fro
        url: "<link>"
    question: "<the one question this piece answers>"
    markets: [<singapore | malaysia | japan | south-korea, only where it truly helps>]
-   points: ["<the answer in short>", "<…>"]
+   seoTitle: "<max 48 characters, only when the headline is longer>"
+   points: ["<the answer in short>", "<2–5 lines, each a full sentence that stands on its own>"]
+   faq: [{ q: "<follow-up question>", a: "<short answer, only facts from this article>" }]  # 2–4
    draft: true
    ---
    ```
 
 4. **Write the body** in markdown. Include:
    - Opening paragraph that names a specific tension (numbers > generalizations)
-   - At least one `## H2 subhead` breaking the piece into 2–3 sections
+   - A first paragraph that answers the question in under 420 characters
+   - `## H2 subheads` breaking the piece into 2–5 sections
    - Only if someone really said it: a pull quote in blockquote form: `> "quote text" — attribution`
-   - At least one internal link to another article if the topic connects (`[link text](/analysis/<slug>)`)
+   - At least two internal links: an operator profile, a location page or another article
    - Closing line that leaves the reader with a verdict or a question
 
 5. **Verify** — run `npm run build` and report any errors. If build fails, fix and re-run before reporting back.

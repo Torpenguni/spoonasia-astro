@@ -5,6 +5,7 @@ import SectionFront from '../components/SectionFront.astro';
 import RailSignup from '../components/rail/RailSignup.astro';
 import RailPromo from '../components/rail/RailPromo.astro';
 import { upcomingEvents, formatRun } from '../data/events-upcoming';
+import { breadcrumb, collection, originOf } from '../lib/schema';
 
 // Event pages, photo archives, and booking live on penguinx.co — this page
 // is the SpoonAsia-side front for them. Adding an event = one entry here,
@@ -47,11 +48,21 @@ const topics = [
   { label: 'Workshop', count: kindCount('Workshop') },
   { label: 'Community', count: kindCount('Community') },
 ];
+
+const description = "Food and restaurant trade shows in Thailand and abroad with dates and venues, plus TRC, Restech, CafCon and Damn Expo, run by Penguin X.";
+const o = originOf(Astro.site, Astro.url);
+const ld = [collection(o, '/events/', 'Events', description, upcoming.map((e) => ({ node: {
+  '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end ?? e.start, url: e.href, description: e.note,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: e.city, addressCountry: e.country } },
+  organizer: { '@type': 'Organization', name: e.organiser },
+} }))), breadcrumb(o, [['Events', '/events/']])];
 ---
 
 <BaseLayout
-  title="Events — SpoonAsia"
-  description="The F&B events we run in Thailand — TRC, Restech, Damn Expo, CafCon, #LongKaek — and the conferences we produce for brands. Where operators, suppliers, and manufacturers meet."
+  title="F&B Trade Shows & Events in Thailand 2027 | SpoonAsia"
+  description={description}
+  jsonLd={ld}
 >
   <SectionFront title="Events" topics={topics}>
 

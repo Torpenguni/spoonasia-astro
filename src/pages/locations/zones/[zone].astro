@@ -3,6 +3,7 @@
 // computed from the project file, so they stay true as the data is verified.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import '../../../styles/locations-pages.css';
+import { clip, fitTitle } from '../../../lib/schema';
 import {
   ZONES, RINGS, GROUPS, TYPES, SEGS, STATUS, LINK, RENT_SOURCE, DOSSIERS, SIGNALS,
   zoneUrl, projectUrl, provinceOf, projectsIn, photosOf, profileOf, countBy, listJoin, fmt, zoneSummary, zoneIndexable, type Zone,
@@ -75,8 +76,8 @@ const hero = dossier ? `/images/locations/${dossier.img}.webp` : (ps[0] ? photos
 ---
 
 <BaseLayout
-  title={`${z.name} Retail Locations for F&B: ${ps.length} ${ps.length === 1 ? 'Project' : 'Projects'}, Rent & Landlords | SpoonAsia`}
-  description={summary.length > 158 ? `${summary.slice(0, 155).replace(/\s+\S*$/, '')}…` : summary}
+  title={fitTitle(`${z.name} for F&B: Malls, Rent & Landlords | SpoonAsia`, `${z.name}: Malls & Rent for F&B | SpoonAsia`, `${z.name}: Malls for F&B | SpoonAsia`)}
+  description={clip(summary)}
   image={hero}
   jsonLd={jsonLd}
   noindex={!zoneIndexable(z.key)}

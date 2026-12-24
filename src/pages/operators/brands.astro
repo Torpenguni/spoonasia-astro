@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { groups, segments } from '../../data/operators-map';
 import { originLabel } from '../../lib/operators-format';
+import { breadcrumb, collection, originOf } from '../../lib/schema';
 
 const rows = groups
   .flatMap((g) =>
@@ -10,11 +11,16 @@ const rows = groups
       .map((b) => ({ ...b, group: g.short, groupId: g.id })),
   )
   .sort((a, b) => a.name.localeCompare(b.name));
+
+const description = `Every brand inside the ${groups.length} operator groups on SpoonAsia’s Thailand operators map: owner, segment and how it entered the portfolio.`;
+const o = originOf(Astro.site, Astro.url);
+const ld = [collection(o, '/operators/brands/', 'Brand index', description, []), breadcrumb(o, [['Operators', '/operators/'], ['Brand index', '/operators/brands/']])];
 ---
 
 <BaseLayout
-  title="Brand Index — Thailand F&B Operators Map — SpoonAsia"
-  description={`Every brand inside the ${groups.length} operator groups on SpoonAsia’s Thailand F&B Operators Map: owner, segment and how it entered the portfolio.`}
+  title="Thailand Restaurant Brand Index | SpoonAsia"
+  description={description}
+  jsonLd={ld}
 >
   <div class="band">
     <div class="container idx">

@@ -9,6 +9,13 @@ image: "/images/properties/dusit-central-park.webp"
 imageAlt: "Dusit Central Park, Bangkok"
 imageCredit: "Chainwit. · CC BY 4.0"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Dusit_Arun_at_Dusit_Central_Park_(07-09-2025)_-_img_02.jpg"
+question: "Which Thai restaurant companies partner with foreign brands?"
+seoTitle: "Who Could Partner With Your Brand in Thailand?"
+points:
+  - "Thai restaurant operators fall into four types: large business groups, listed restaurant companies, founder-led groups and single-brand franchisees."
+  - "Large groups bring sites, capital and a supply chain, but your brand is one of many."
+  - "Founder-led groups bring speed and local taste, with less experience of foreign brands."
+  - "These groups also buy. Central Restaurants Group took 40% of the company behind Lucky Suki, and Minor Food bought Bonchon outside the Americas."
 sources:
   - label: "CENTEL: food portfolio, December 31, 2025"
     url: "https://investor.centarahotelsresorts.com/en/our-business/food-business/food-portfolio"
@@ -20,6 +27,13 @@ sources:
     url: "https://www.kaohooninternational.com/?p=570333"
   - label: "Reuters: Starbucks licenses its Thai operations"
     url: "https://sg.finance.yahoo.com/news/starbucks-licenses-thai-operations-charoen-105117120.html"
+faq:
+  - q: "Who runs KFC in Thailand?"
+    a: "Three franchisees. The largest, a ThaiBev company, had 561 outlets in March 2026."
+  - q: "Who runs Starbucks in Thailand?"
+    a: "Coffee Concepts has held the full license since 2019."
+  - q: "Is the largest group always the best partner?"
+    a: "No. A large group can close a small brand without noticing the cost. A founder-led company may need your brand to succeed, but it has thinner systems and less capital."
 ---
 
 Many of the brands in a Bangkok mall belong to a short list of companies. If you plan to enter with a partner, you will probably meet one of them. Knowing which type you are talking to tells you what they want from you.

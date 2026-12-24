@@ -75,7 +75,7 @@ sources:
 ---
 ```
 
-Optional, for being found (see [seo.md](seo.md)):
+For being found (see [seo.md](seo.md)). Every article needs `question`, `points` and `faq`; the rest is optional:
 
 ```yaml
 lang: "ja"                     # ja | ko. Leave out for English. Decides the address: /ja/<slug>/
@@ -83,7 +83,7 @@ markets: ["japan"]             # singapore | malaysia | japan | south-korea
 question: "…"                  # the one question the piece answers; for the team, not shown
 seoTitle: "…"                  # title in search results, when the headline is too long
 points: ["…", "…"]             # the answer in 2–5 lines, shown under the cover
-faq: [{ q: "…", a: "…" }]      # only questions clients really ask
+faq: [{ q: "…", a: "…" }]      # 2–4 follow-up questions, answered only with facts in the article
 pair: "english-slug"           # only when this is the same article as an English one
 plan: "staff-cost"             # id in src/data/search-plan.ts
 ```

@@ -10,6 +10,10 @@ import {
   type OperatorGroup,
 } from '../../data/operators-map';
 import { originLabel, asOf, splitFigure } from '../../lib/operators-format';
+import { groupAbout } from '../../data/operators-about';
+import { breadcrumb, faqPage, fitTitle, originOf } from '../../lib/schema';
+import { listJoin } from '../../lib/locations';
+import Faq from '../../components/Faq.astro';
 
 export function getStaticPaths() {
   return groups.map((g) => ({ params: { group: g.id }, props: { g } }));
@@ -33,11 +37,43 @@ const srcNo = Object.fromEntries(usedSources.map((s, i) => [s.key, i + 1]));
 
 // Neighbours in the same archetype, for onward reading.
 const peers = groups.filter((x) => x.archetype === g.archetype && x.id !== g.id);
+
+// The questions a foreign brand asks first, answered from the sourced data on this page.
+const { about, owner } = groupAbout[g.id];
+const trading = g.brands.filter((b) => b.status === 'active');
+const run = trading.filter((b) => b.origin !== 'stake').map((b) => b.name);
+const stakes = trading.filter((b) => b.origin === 'stake').map((b) => b.name);
+const franchised = trading.filter((b) => b.origin === 'imported-franchise' && !/Thai brand/.test(b.note ?? '')).map((b) => b.name);
+const publisher = (k: string) => sources[k].title.split(' — ')[0];
+const faq = [
+  ...(g.owner === 'Private' ? [] : [{ q: `Who owns ${g.short}?`, a: owner }]),
+  ...(g.facts.length ? [{ q: `What are the latest figures for ${g.short}?`, a: g.facts.map((f) => `${f.value} (${asOf(f.asOf) ? `${asOf(f.asOf)}, ` : ''}${publisher(f.source)}).`).join(' ') }] : []),
+  ...(trading.length > 1 ? [{ q: `Which restaurant brands does ${g.short} have?`, a: `${listJoin(run)}.${stakes.length ? ` It also holds minority stakes in ${listJoin(stakes)}.` : ''}` }] : []),
+  ...(franchised.length && franchised.length < trading.length ? [{ q: `Has ${g.short} taken on foreign brands under franchise?`, a: `Yes. ${listJoin(franchised)} entered its portfolio under franchise or licence.` }] : []),
+];
+const o = originOf(Astro.site, Astro.url);
+const path = `/operators/${g.id}/`;
+const ld = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${o}${path}#page`,
+    url: `${o}${path}`,
+    name: `${g.name}: operator profile`,
+    description: about,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${o}/#website` },
+    mainEntity: { '@type': 'Organization', '@id': `${o}${path}#group`, name: g.name, ...(g.nameTh ? { alternateName: g.nameTh } : {}), description: about, brand: run.map((name) => ({ '@type': 'Brand', name })) },
+    citation: usedSources.map((s) => s.url),
+  },
+  breadcrumb(o, [['Operators', '/operators/'], [g.name, path]]),
+  faqPage(o, path, faq),
+];
 ---
 
 <BaseLayout
-  title={`${g.name} — Operators Map — SpoonAsia`}
-  description={`${g.name}: ownership, key figures, deals and brand portfolio. Part of SpoonAsia’s Thailand F&B Operators Map.`}
+  title={fitTitle(`${g.name}: Owner, Brands & Deals | SpoonAsia`, `${g.short}: Owner, Brands & Deals | SpoonAsia`, `${g.short}: Owner & Brands | SpoonAsia`)}
+  description={about}
+  jsonLd={ld}
 >
   <div class="band">
     <div class="container op">
@@ -55,7 +91,8 @@ const peers = groups.filter((x) => x.archetype === g.archetype && x.id !== g.id)
         </div>
       </header>
 
-      <p class="arch-note">{arch.summary}</p>
+      <p class="about">{about}</p>
+      <p class="arch-note"><b>{arch.label}.</b> {arch.summary}</p>
 
       <dl class="facts">
         <div><dt>Owner</dt><dd>{g.owner}</dd></div>
@@ -133,6 +170,8 @@ const peers = groups.filter((x) => x.archetype === g.archetype && x.id !== g.id)
         </section>
       )}
 
+      <Faq title={`Questions about ${g.short}`} faq={faq} />
+
       <section class="op-sec">
         <h2 class="sec-label">Sources</h2>
         <ol class="src-list">
@@ -167,6 +206,7 @@ const peers = groups.filter((x) => x.archetype === g.archetype && x.id !== g.id)
   .op-head h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; margin: 0; }
   .th { font-size: 14px; color: var(--ink-faint); margin-top: 6px; }
   .th-inline { font-weight: 400; font-size: 0.82em; color: var(--ink-faint); }
+  .about { font-size: 19px; line-height: 1.5; margin: 20px 0 0; }
   .arch-note { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin: 18px 0 0; }
 
   .facts { margin: 22px 0 0; border-top: 1px solid var(--rule-hard); }

@@ -9,11 +9,25 @@ image: "/images/locations/sukhumvit.webp"
 imageAlt: "Bangkok seen from Sukhumvit Road"
 imageCredit: "Max221B · CC BY-SA 4.0"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Bangkok_from_sukhumvit.jpg"
+question: "Which area of Bangkok is best for my restaurant?"
+points:
+  - "Siam–Ratchaprasong draws tourists and suits a flagship that needs to be seen."
+  - "Silom–Sathorn serves office workers. It suits lunch, coffee and takeaway."
+  - "Lower Sukhumvit draws expats and higher-income Thais. It suits premium casual dining, against the heaviest competition."
+  - "The suburbs and nearby provinces serve families. Parking matters more than the station."
+  - "CBRE’s average mall rent for the first quarter of 2026 was THB 2,852 (about $84) per sq m a month in the center and THB 2,230 (about $65) in the northern fringe."
 sources:
   - label: "CBRE: Year of Repositioning for Thai Retail (Q1 2026 rents)"
     url: "https://www.cbre.com/press-releases/cbre-forecasts-year-of-repositioning-for-thai-retail"
   - label: "SpoonAsia Bangkok retail map (80 projects, being verified with landlords)"
     url: "https://spoonasia-astro-production.up.railway.app/locations/"
+faq:
+  - q: "How much is mall rent for a restaurant in Bangkok?"
+    a: "CBRE’s averages for the first quarter of 2026 were THB 2,852 (about $84) per sq m a month in the central business district, THB 2,300 (about $67) in the eastern fringe and THB 2,230 (about $65) in the northern fringe. The best units in the best malls cost more, and every lease is negotiated."
+  - q: "Should a first Bangkok store be in the center?"
+    a: "It can be, if the goal is to build the name and show landlords you are serious. Treat part of the rent as marketing, and decide in advance how long you will pay for it."
+  - q: "Which part of Bangkok suits a family restaurant?"
+    a: "The suburbs and nearby provinces. Families are the main customers at 18 of the 19 projects we map there. Only four connect directly to rail, so check the parking first."
 ---
 
 Most foreign brands ask for Siam or Sukhumvit first. For some of them that is right. For many, a cheaper zone with the right customers is the better first store. Choose the customer before the address.

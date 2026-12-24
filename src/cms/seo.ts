@@ -30,6 +30,7 @@ export function seoChecks(data: Record<string, any>, body: string, slug: string)
     { label: 'คำอธิบายในผลค้นหา', ok: within(data.dek, size.dek), key: 'dek', how: `ช่องเกริ่นควรยาว ${size.dek[0]}–${size.dek[1]} ตัวอักษร` },
     { label: 'ตอบตั้งแต่ย่อหน้าแรก', ok: len(first) > 40 && len(first) <= size.opening, how: `ย่อหน้าแรกควรเป็นคำตอบสั้นๆ ไม่เกิน ${size.opening} ตัวอักษร` },
     { label: 'สรุปคำตอบ', ok: (data.points?.length ?? 0) >= 2 && data.points.length <= 5, key: 'points', how: 'ใส่ 2–5 ข้อ ขึ้นใต้รูปปกให้คนอ่านรู้คำตอบทันที' },
+    { label: 'คำถามที่พบบ่อย', ok: (data.faq?.length ?? 0) >= 2, how: 'ใส่ 2–4 คำถามที่ผู้อ่านจะถามต่อ ตอบด้วยข้อมูลที่มีในบทความเท่านั้น' },
     { label: 'หัวข้อย่อยในเนื้อหา', ok: doc.querySelectorAll('h2').length >= 2, how: 'แบ่งเนื้อหาด้วย H2 อย่างน้อย 2 หัวข้อ' },
     { label: 'แหล่งที่มา 2 แห่ง', ok: (data.sources?.length ?? 0) >= 2, how: 'ใส่แหล่งที่มาที่เปิดดูได้อย่างน้อย 2 แห่ง' },
     { label: 'ลิงก์ไปหน้าอื่นในเว็บ', ok: inside >= 2, how: 'ลิงก์ไปหน้า Locations, Operators หรือบทความอื่นอย่างน้อย 2 จุด' },

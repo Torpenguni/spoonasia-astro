@@ -5,6 +5,7 @@ import NextStep from './NextStep.astro';
 import LocalNext from './LocalNext.astro';
 import { isoBangkok, versionsOf, type Story } from '../lib/story';
 import { UI, dateIn, FRONT } from '../lib/i18n';
+import { breadcrumb, faqPage, originOf } from '../lib/schema';
 
 interface Props { story: Story; related: Story[] }
 const { story: s, related } = Astro.props;
@@ -16,34 +17,29 @@ const kind = s.lang === 'en' ? s.tag : news ? t.news : t.analysis;
 const versions = await versionsOf(s);
 
 // Tells search and AI engines who wrote the piece, when, and who publishes it.
-const o = (Astro.site?.href ?? Astro.url.origin).replace(/\/$/, '');
+const o = originOf(Astro.site, Astro.url);
+const published = isoBangkok(s.date), modified = isoBangkok(s.updated ?? s.date);
 const ld = [{
   '@type': news ? 'NewsArticle' : 'Article',
   '@id': `${o}${s.href}#article`,
   headline: s.title,
   description: s.dek,
+  ...(s.points.length ? { abstract: s.points.join(' ') } : {}),
   articleSection: s.tag,
-  datePublished: isoBangkok(s.date),
-  dateModified: isoBangkok(s.updated ?? s.date),
+  datePublished: published,
+  dateModified: modified,
+  isAccessibleForFree: true,
   inLanguage: s.lang,
   isPartOf: { '@id': `${o}/#website` },
   spatialCoverage: { '@type': 'Country', name: 'Thailand' },
-  author: { '@type': /desk|editorial/i.test(s.author) ? 'Organization' : 'Person', name: s.author },
+  author: /desk|editorial/i.test(s.author) ? { '@type': 'Organization', name: s.author, url: `${o}/about/`, parentOrganization: { '@id': `${o}/#org` } } : { '@type': 'Person', name: s.author },
   publisher: { '@id': `${o}/#org` },
   mainEntityOfPage: `${o}${s.href}`,
   ...(s.image ? { image: new URL(s.image, o).href } : {}),
   ...(s.sources.length ? { citation: s.sources.map((x) => x.url) } : {}),
-}, {
-  '@type': 'BreadcrumbList',
-  itemListElement: [{ name: 'SpoonAsia', item: `${o}/` }, { name: front.label, item: `${o}${front.href}` }, { name: s.title, item: `${o}${s.href}` }].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
-}, ...(s.faq.length ? [{
-  '@type': 'FAQPage',
-  '@id': `${o}${s.href}#faq`,
-  inLanguage: s.lang,
-  mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-}] : [])];
+}, breadcrumb(o, [[front.label, front.href], [s.title, s.href]]), ...(s.faq.length ? [faqPage(o, s.href, s.faq, s.lang)] : [])];
 ---
-<BaseLayout lang={s.lang} versions={versions} title={`${s.seoTitle ?? s.title} | SpoonAsia`} description={s.dek} type="article" image={s.image} imageAlt={s.imageAlt} jsonLd={ld}>
+<BaseLayout lang={s.lang} versions={versions} title={`${s.seoTitle ?? s.title} | SpoonAsia`} description={s.dek} type="article" image={s.image} imageAlt={s.imageAlt} jsonLd={ld} published={published} modified={modified} section={s.tag}>
   <article lang={s.lang}>
     <header class="container-narrow st-head">
       <p class="st-kicker"><a href={front.href}>{front.label}</a> · {kind}</p>

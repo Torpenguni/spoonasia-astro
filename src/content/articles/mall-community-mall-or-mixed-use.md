@@ -9,11 +9,25 @@ image: "/images/properties/emsphere.webp"
 imageAlt: "EM Market food hall at EmSphere, Bangkok"
 imageCredit: "Suicasmo · CC BY-SA 4.0"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:EmSphere_20240915.jpg"
+question: "Should a restaurant open in a mall, a community mall or a mixed-use project in Bangkok?"
+seoTitle: "Mall or Community Mall? Bangkok Retail Formats"
+points:
+  - "Regional malls suit brand building and chains. Expect fit-out rules, fixed hours and rent tied to sales."
+  - "Community malls suit a first test store. The catchment is smaller and parking matters more."
+  - "Mixed-use projects suit coffee, lunch and quick meals, but weekends are quiet."
+  - "Four groups run 43 of the 80 projects on our map, so one good relationship can open several sites."
 sources:
   - label: "SpoonAsia Bangkok retail map (80 projects, being verified with landlords)"
     url: "https://spoonasia-astro-production.up.railway.app/locations/"
   - label: "Krungsri Research: Retail Space in the Bangkok Metropolitan Region 2026–28"
     url: "https://www.krungsri.com/en/research/industry/industry-outlook/real-estate/commercial-buildings-in-bmr/io/retail-space-2026"
+faq:
+  - q: "Is a community mall a good place for a first store in Bangkok?"
+    a: "It costs less to learn there, and terms vary more, because independent owners run 11 of the 14 community malls on our map. The weakness is that the result may not carry over to a mall floor with forty other restaurants."
+  - q: "Who are the biggest mall landlords in Bangkok?"
+    a: "Central Pattana runs 14 of the 45 regional malls on our map and The Mall Group runs eight. Across all formats, four groups run 43 of 80 projects."
+  - q: "Which format is best connected to rail?"
+    a: "Mixed-use projects, by share: seven of the 13 on our map have a direct link. Regional malls follow with 20 of 45, and community malls have three of 14."
 ---
 
 Two units can cost the same per square meter and still be very different businesses. The format sets who walks past, when they come and what the landlord expects of you.

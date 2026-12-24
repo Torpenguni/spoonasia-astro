@@ -7,14 +7,20 @@ import RailSignup from '../../components/rail/RailSignup.astro';
 import RailPromo from '../../components/rail/RailPromo.astro';
 import { analysisStories } from '../../lib/story';
 import { categories } from '../../data/content';
+import { breadcrumb, collection, originOf } from '../../lib/schema';
 
 const stories = await analysisStories();
 // A topic gets its own link once it holds more than one piece.
 const topics = categories.filter((c) => stories.filter((s) => s.topic === c.slug).length > 1).map((c) => ({ label: c.label, href: `/analysis/${c.slug}` }));
+
+const description = "How to choose a location, a mall format and a local partner. Practical analysis for foreign restaurant brands, suppliers and investors entering Thailand.";
+const o = originOf(Astro.site, Astro.url);
+const ld = [collection(o, '/analysis/', 'Analysis', description, stories.map((s) => ({ name: s.title, path: s.href }))), breadcrumb(o, [['Analysis', '/analysis/']])];
 ---
 <BaseLayout
   title="Thailand Restaurant Market Analysis | SpoonAsia"
-  description="How to choose a location, a mall format and a local partner. Practical analysis for foreign restaurant brands, suppliers and investors entering Thailand."
+  description={description}
+  jsonLd={ld}
 >
   <SectionFront title="Analysis" dek="The decisions behind entering Thailand: where to open, in what kind of space, and with whom." topics={topics}>
     <StoryFront stories={stories} empty="Our first reports are on the way." />

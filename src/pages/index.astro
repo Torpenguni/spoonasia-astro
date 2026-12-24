@@ -365,6 +365,16 @@ const start = [
       padding: 24px 0;
     }
     .flood-card:first-child { border-top: none; padding-top: 0; }
+    /* One story per row: a small picture on the left, the words beside it. */
+    .flood-card {
+      display: grid;
+      grid-template-columns: clamp(112px, 32%, 260px) minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: clamp(16px, 3vw, 26px);
+    }
+    .flood-card > * { grid-column: 2; }
+    .flood-card > .flood-image-link { grid-column: 1; grid-row: 1 / span 4; align-self: start; margin-bottom: 0; }
+    .flood-card:nth-child(n + 2) { border-top: 1px solid var(--rule); padding: 24px 0; }
 
     .popular-item {
       grid-template-columns: 32px 1fr;
@@ -372,5 +382,10 @@ const start = [
     }
     .popular-item.op { grid-template-columns: 1fr; gap: 4px; }
 
+  }
+  @media (max-width: 560px) {
+    :global(.flood-well) { aspect-ratio: 1; }
+    :global(.flood-well.cover span) { padding: 10px; font-size: 16px; }
+    .flood-headline { font-size: 17px; }
   }
 </style>

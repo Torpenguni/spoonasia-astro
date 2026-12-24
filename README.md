@@ -64,18 +64,13 @@ spoonasia/
 
 ## 🚢 Deploying to Railway
 
-Railway will automatically:
+Railway deploys every push to `main`:
 
-1. Detect this as a Node.js project
-2. Run `npm install`
-3. Run `npm run build` (creates the production `dist/` folder)
-4. Run `npm run preview` (serves it on the port Railway provides)
+1. Build step: `npm run build` creates `dist/`.
+2. Start: `npm start` serves `dist/`. It only builds again if `dist/` is missing.
+3. Healthcheck: Railway asks for `/` and switches visitors to the new version once it answers 200. Until then the old version stays up.
 
-Make sure in Railway settings:
-- **Build command**: `npm run build`
-- **Start command**: `npm run preview`
-
-That's already configured in `package.json` — Railway should pick it up automatically.
+The healthcheck path is set in Railway: service → Settings → Deploy → Healthcheck Path = `/`. Without it, visitors get a 502 for a few seconds on every deploy.
 
 ## 🎨 Design Tokens
 

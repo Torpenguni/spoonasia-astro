@@ -6,8 +6,8 @@ tag: "Investment"
 author: "SpoonAsia Editorial"
 date: 2026-05-09
 readTime: "13 min read"
-draft: false
 sample: true
+draft: true
 ---
 
 A Singaporean family office puts SGD 4M into a Bangkok F&B concept that has never been cash-flow positive. The IRR projection in the deck is, generously, 6% over five years. The check clears in three weeks.

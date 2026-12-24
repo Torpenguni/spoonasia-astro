@@ -3,8 +3,8 @@ headline: "A global coffee chain closes 4 Bangkok outlets in Q1 2026"
 dek: "Locations on Silom, Asok, and Phrom Phong. Margin compression cited internally — not consumer demand."
 tag: "Market Move"
 date: 2026-05-10
-draft: false
 sample: true
+draft: true
 ---
 
 Four locations of a global coffee chain in central Bangkok will close before the end of Q2 2026, according to internal communications reviewed by SpoonAsia. The outlets affected sit on Silom Road, two Asok corners, and the BTS Phrom Phong concourse.

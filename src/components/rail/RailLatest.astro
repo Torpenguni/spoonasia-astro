@@ -1,22 +1,12 @@
 ---
 // Latest — market-watch and analysis merged, newest first, with the age of
-// each item in terracotta the way a wire desk marks a fresh line.
-import { getCollection } from 'astro:content';
+// each item in the accent colour the way a wire desk marks a fresh line.
+import { allStories } from '../../lib/story';
 
 interface Props { limit?: number; }
 const { limit = 5 } = Astro.props;
 
-const [watch, articles] = await Promise.all([
-  getCollection('market-watch', ({ data }) => !data.draft),
-  getCollection('articles', ({ data }) => !data.draft),
-]);
-
-const items = [
-  ...watch.map((e) => ({ title: e.data.headline, date: e.data.date, href: `/market-watch/${e.slug}` })),
-  ...articles.map((e) => ({ title: e.data.title, date: e.data.date, href: `/analysis/${e.slug}` })),
-]
-  .sort((a, b) => b.date.getTime() - a.date.getTime())
-  .slice(0, limit);
+const items = (await allStories()).slice(0, limit);
 
 // Newest item is the clock: everything else is aged relative to it, so the
 // list still reads correctly on a static build.

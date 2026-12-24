@@ -14,6 +14,7 @@ function live(collection) {
         slug: f.replace(/\.mdx?$/, ''),
         draft: /^draft:\s*true\s*$/m.test(front),
         sample: /^sample:\s*true\s*$/m.test(front),
+        tag: front.match(/^tag:\s*["']?([^"'\n]+)/m)?.[1]?.trim() ?? '',
         category: front.match(/^category:\s*["']?([\w-]+)/m)?.[1] ?? '',
       };
     })
@@ -28,11 +29,13 @@ export const has = {
   articles: articles.length > 0,
   news: news.length > 0,
   videos: videos.length > 0,
-  deals: articles.some((a) => ['deals', 'investment'].includes(a.category)),
+  deals: news.some((n) => n.tag === 'M&A'),
 };
 
 // Announced but not built yet. Take a path out of this list when it ships.
 const UNBUILT = [
+  // Phase 2 (decided 24 Dec 2026): suppliers and videos. The pages stay reachable by address.
+  '/supplier-intel', '/videos',
   '/tools', '/data',
   '/market-watch/daily', '/market-watch/weekly', '/market-watch/deals', '/market-watch/market-entry', '/market-watch/operators',
   '/videos/operators', '/videos/walking-tours', '/videos/torpenguin', '/videos/founder-stories', '/videos/restaurant-tech',
@@ -59,7 +62,7 @@ export function isHidden(pathname) {
   if (p === '/analysis') return onlySamples(articles);
   if (p === '/market-watch') return onlySamples(news);
   if (p === '/videos') return onlySamples(videos);
-  if (p === '/deals') return onlySamples(articles.filter((a) => ['deals', 'investment'].includes(a.category)));
+  if (p === '/deals') return onlySamples(news.filter((n) => n.tag === 'M&A'));
   const m = p.match(/^\/(analysis|market-watch|videos)\/([\w-]+)$/);
   if (!m) return false;
   const list = { analysis: articles, 'market-watch': news, videos }[m[1]];

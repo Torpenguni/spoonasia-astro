@@ -5,6 +5,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import LeadScript from '../components/LeadScript.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import { TAGLINE, INTRO } from '../data/network';
 import { isHidden } from '../lib/published.mjs';
 
 interface Props {
@@ -37,7 +38,8 @@ const graph = [
     name: 'SpoonAsia',
     url: `${origin}/`,
     logo: `${origin}/logo.svg`,
-    description: 'F&B business intelligence on Thailand and Asia — market news, deals, operator stories and location data — published with Penguin X.',
+    slogan: TAGLINE,
+    description: INTRO,
     parentOrganization: { '@type': 'Organization', name: 'Penguin X Co., Ltd.', url: 'https://www.penguinx.co/', '@id': 'https://www.penguinx.co/#organization' },
   },
   {
@@ -81,7 +83,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script type="application/ld+json" set:html={ld} />
 </head>
 <body>

@@ -6,8 +6,8 @@ tag: "Market Entry"
 author: "SpoonAsia Desk"
 date: 2026-05-10
 readTime: "14 min read"
-draft: false
 sample: true
+draft: true
 ---
 
 Every broker pitch deck for Thai F&B real estate quotes a clean monthly rent figure, a deposit, and key money. Those three numbers, in our review of 47 deals across 2023–2025, account for roughly 61% of true cost of entry. The remaining 39% sits in line items that almost never appear in the broker memo.

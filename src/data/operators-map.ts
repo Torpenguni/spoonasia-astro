@@ -1,4 +1,4 @@
-// Thailand F&B Operators Map — data for the Operator Stories section.
+// Thailand F&B Operators Map — data for the Operators section.
 //
 // Three layers:
 //   1. groups        — ~20 operator groups (one profile page each)

@@ -6,8 +6,8 @@ tag: "Markets"
 author: "SpoonAsia Desk"
 date: 2026-05-12
 readTime: "7 min read"
-draft: false
 sample: true
+draft: true
 ---
 
 F&B vacancy at Bangkok's premium malls has reached its highest level since 2018, with three premium malls each reporting double-digit turnover at the casual-dining tier.

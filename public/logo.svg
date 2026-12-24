@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200">
   <title>SpoonAsia — Primary Lockup (Dark)</title>
-  <desc>Primary horizontal lockup for dark backgrounds. Brackets in Orange Light #E07A47, wordmark in Paper #FAFAF7.</desc>
+  <desc>Primary horizontal lockup for dark backgrounds. Brackets in light chili red #FF7F76, wordmark in Paper #FAFAF7.</desc>
 
   <!-- Background (transparent — apply on dark surface) -->
 
   <!-- Left bracket -->
   <path d="M 150 72 L 137 72 L 137 128 L 150 128"
-        fill="none" stroke="#E07A47" stroke-width="3" stroke-linecap="square"/>
+        fill="none" stroke="#FF7F76" stroke-width="3" stroke-linecap="square"/>
 
   <!-- Wordmark -->
   <text x="300" y="114" text-anchor="middle"
@@ -16,7 +16,7 @@
 
   <!-- Right bracket -->
   <path d="M 450 72 L 463 72 L 463 128 L 450 128"
-        fill="none" stroke="#E07A47" stroke-width="3" stroke-linecap="square"/>
+        fill="none" stroke="#FF7F76" stroke-width="3" stroke-linecap="square"/>
 
   <!-- Tagline -->
   <text x="300" y="160" text-anchor="middle"

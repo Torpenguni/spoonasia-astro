@@ -3,6 +3,10 @@
 // so a domain change is one edit.
 export const PENGUINX = 'https://www.penguinx.co';
 
+/** What SpoonAsia is for. Shown under the logo, on the homepage, in the footer and in search results. */
+export const TAGLINE = "Your gateway to Thailand's F&B market";
+export const INTRO = 'Compare Bangkok locations, see who runs the restaurant chains, and meet local partners. For foreign brands, suppliers and investors.';
+
 export const network = [
   { label: 'Penguin X', href: `${PENGUINX}/`, note: 'Business services and market entry' },
   { label: 'Torpenguin (Thai)', href: 'https://torpenguin.com/', note: 'Media for Thai restaurant owners' },

@@ -6,7 +6,8 @@ import RailSignup from '../components/rail/RailSignup.astro';
 import RailPromo from '../components/rail/RailPromo.astro';
 import RailTopVideo from '../components/rail/RailTopVideo.astro';
 import BrandMark from '../components/operators/BrandMark.astro';
-import { getCollection } from 'astro:content';
+import Cover from '../components/Cover.astro';
+import { allStories, showDate } from '../lib/story';
 import {
   archetypes,
   segments,
@@ -16,42 +17,8 @@ import {
   type Segment,
 } from '../data/operators-map';
 
-// Operator Stories draws on published work: the operators and founder-stories
-// beats already carry three reports, so this front leads with journalism
-// rather than with a notice.
-const entries = await getCollection(
-  'articles',
-  ({ data }) => !data.draft && ['operators', 'founder-stories'].includes(data.category),
-);
-entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-
-const articles = entries.map((e) => ({
-  slug: e.slug,
-  title: e.data.title,
-  dek: e.data.dek,
-  tag: e.data.tag,
-  author: e.data.author,
-  date: fmt(e.data.date),
-  readTime: e.data.readTime,
-  minutes: parseInt(e.data.readTime, 10) || 0,
-}));
-
-// The flagship profile leads; the rest fill the column beside it.
-const flagship = [...articles].sort((a, b) => b.minutes - a.minutes)[0];
-const others = articles.filter((a) => a.slug !== flagship?.slug);
-const [second, ...restArticles] = others;
-
-// The roster the desk is working through. `figure` is only set where the
-// operator's own note already carries the number.
-const roster = [
-  { type: 'Dessert', name: 'After You', note: 'Premium dessert format. Mall flagship economics, and what happens when the queue stops.' },
-  { type: 'Forecourt', name: 'Inthanin', note: "Bangchak's coffee play. Forecourt-led footprint, fuel-retail economics underneath." },
-  { type: 'Scale', name: 'Café Amazon', note: 'PTT-owned. The scale playbook nobody copies, and the reason why.', figure: '4,000+', figureLabel: 'outlets' },
-  { type: 'Casual', name: 'Greyhound Café', note: 'Lifestyle-led casual dining. A mall-tier survivor through two rent cycles.' },
-];
+// Published stories about operators, from both News and Analysis, sit under the map.
+const stories = (await allStories()).filter((s) => ['operators', 'founder-stories', 'Operators', 'M&A'].includes(s.topic)).slice(0, 4);
 
 // ── Thailand F&B Operators Map ──
 const archetypeOrder: Archetype[] = ['conglomerate', 'listed', 'founder-led', 'master-franchisee'];
@@ -91,44 +58,10 @@ const topics = [
 ---
 
 <BaseLayout
-  title="Operator Stories — SpoonAsia"
-  description="In-depth profiles of Thai F&B operators. Unit economics, growth playbooks, and the structural moats that hold once the queue thins out."
+  title="Who runs Thailand's restaurant chains: operators — SpoonAsia"
+  description="The groups behind Thailand's restaurant chains: who owns which brands, listed or private, and which ones run foreign brands under licence."
 >
-  <SectionFront title="Operator Stories" topics={topics}>
-
-    {flagship && (
-      <div class="hero">
-        <article>
-          <a href={`/analysis/${flagship.slug}`}>
-            <div class="well hero-well" aria-hidden="true"></div>
-          </a>
-          <span class="credit">{flagship.author}</span>
-          <span class="kicker">{flagship.tag} · {flagship.readTime}</span>
-          <h2 class="hero-head"><a href={`/analysis/${flagship.slug}`}>{flagship.title}</a></h2>
-          <p class="dek">{flagship.dek}</p>
-          <div class="meta">{flagship.date}</div>
-        </article>
-
-        <div>
-          {second && (
-            <article>
-              <a href={`/analysis/${second.slug}`}>
-                <div class="well side-well" aria-hidden="true"></div>
-              </a>
-              <span class="kicker tight">{second.tag}</span>
-              <h3 class="side-head"><a href={`/analysis/${second.slug}`}>{second.title}</a></h3>
-            </article>
-          )}
-          {restArticles.length > 0 && (
-            <ul class="side-list">
-              {restArticles.map((a) => (
-                <li><h4><a href={`/analysis/${a.slug}`}>{a.title}</a></h4></li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-    )}
+  <SectionFront title="Operators" topics={topics}>
 
     <section class="opmap" aria-labelledby="opmap-title">
       <header class="opmap-intro">
@@ -191,29 +124,22 @@ const topics = [
       </div>
     </section>
 
-    <div class="roster">
-      <div class="roster-head">
-        <h2>On the desk</h2>
-        <span class="roster-count">{roster.length} operators in research</span>
-      </div>
-      <div class="grid3">
-        {roster.map((r) => (
+    {stories.length > 0 && (
+      <section class="op-stories" aria-labelledby="op-stories-title">
+        <div class="roster-head"><h2 id="op-stories-title">Stories about operators</h2></div>
+        {stories.map((s) => (
           <article>
-            <div class="plate plate-wide" aria-hidden="true">
-              {r.figure && (
-                <span class="plate-figure">{r.figure}<small>{r.figureLabel}</small></span>
-              )}
-              <span class="plate-type">{r.type}</span>
+            <a href={s.href} tabindex="-1" aria-hidden="true"><Cover image={s.image} tag={s.tag} class="op-thumb" /></a>
+            <div>
+              <span class="kicker tight">{s.tag}</span>
+              <h3><a href={s.href}>{s.title}</a></h3>
+              <p class="dek">{s.dek}</p>
+              <div class="meta">{showDate(s.date)}</div>
             </div>
-            <h3>{r.name}</h3>
-            <p class="dek">{r.note}</p>
-            {r.figure && (
-              <div class="stat-line"><b>{r.figure}</b> {r.figureLabel}</div>
-            )}
           </article>
         ))}
-      </div>
-    </div>
+      </section>
+    )}
 
     <Fragment slot="rail">
       <RailSignup />
@@ -244,6 +170,12 @@ const topics = [
 </script>
 
 <style>
+  .op-stories { margin-top: 44px; }
+  .op-stories article { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .op-stories article:last-child { border-bottom: 0; }
+  .op-stories h3 { font-size: 20px; font-weight: 600; letter-spacing: -.022em; line-height: 1.22; margin: 6px 0 8px; }
+  :global(.op-thumb) { aspect-ratio: 3 / 2; }
+  @media (max-width: 640px) { .op-stories article { grid-template-columns: 1fr; gap: 14px; } }
   .opmap { margin-top: 8px; }
   .opmap-intro { border-top: 1px solid var(--rule-hard); padding: 24px 0 6px; }
   .opmap-title { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }

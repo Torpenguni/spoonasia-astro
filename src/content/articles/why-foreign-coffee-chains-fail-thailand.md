@@ -6,8 +6,8 @@ tag: "Unit Economics"
 author: "SpoonAsia Desk"
 date: 2026-05-12
 readTime: "12 min read"
-draft: false
 sample: true
+draft: true
 ---
 
 In late 2023, three international coffee chains made high-profile entries into Thailand. Two of them are now closing outlets faster than they opened them. The third — quieter, smaller, less venture-backed — is profitable on a per-outlet basis and quietly preparing to expand.

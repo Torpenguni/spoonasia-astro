@@ -6,8 +6,8 @@ tag: "Operators"
 author: "SpoonAsia Editorial"
 date: 2026-05-11
 readTime: "11 min read"
-draft: false
 sample: true
+draft: true
 ---
 
 Between 2022 and 2025, food costs across Bangkok casual dining rose roughly 23%, while headline menu prices rose 11%. The math, on its face, does not work. Yet three chains we tracked closely — without naming them here — improved unit-level gross margin over the same period.

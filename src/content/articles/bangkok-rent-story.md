@@ -6,8 +6,8 @@ tag: "Long Read"
 author: "SpoonAsia Editorial"
 date: 2026-05-06
 readTime: "24 min read"
-draft: false
 sample: true
+draft: true
 ---
 
 Over five months, we requested rent data on 312 retail F&B spaces across nine Bangkok neighborhoods. We received quotes on 184. We sat through 46 actual landlord meetings. The picture that emerged does not match any broker memo or REIT investor deck.

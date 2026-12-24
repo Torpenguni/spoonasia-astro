@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { network } from '../data/network';
+import { network, TAGLINE, INTRO } from '../data/network';
+import { isPaused } from '../lib/published.mjs';
 import { properties } from '../data/properties';
 import { ZONES, RINGS, RING_ORDER, PROJECTS, TYPES, projectUrl, zoneUrl, zoneSummary, profileOf } from '../lib/locations';
 
@@ -15,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     '# SpoonAsia',
     '',
-    '> F&B business intelligence on Thailand and Asia: market news, M&A and deals, operator stories, supplier intelligence and location data for restaurant and café brands. Published in English with Penguin X (Bangkok). Figures are quoted from named sources; rent figures are CBRE market averages, not unit quotes.',
+    `> ${TAGLINE}. ${INTRO} Published in English with Penguin X (Bangkok). Figures are quoted from named sources; rent figures are CBRE market averages, not unit quotes.`,
     '',
     '## Locations — Bangkok retail for F&B',
     `- [Locations hub](${o}/locations/): ${PROJECTS.length} malls, department stores, community malls and mixed-use projects across ${ZONES.length} zones of Bangkok and vicinity, with landlord, audience, rail access and CBRE rent benchmarks; entry playbook and glossary for brands entering Thailand.`,
@@ -48,7 +49,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Optional',
     `- [Operator stories](${o}/operators/)`,
-    `- [Supplier intel](${o}/supplier-intel/)`,
+    ...(isPaused('/supplier-intel') ? [] : [`- [Supplier intel](${o}/supplier-intel/)`]),
     `- [Events](${o}/events/)`,
     `- [About SpoonAsia](${o}/about/)`,
     '',

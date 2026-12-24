@@ -1,0 +1,107 @@
+---
+// The article page, shared by News and Analysis.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NextStep from './NextStep.astro';
+import { showDate, isoBangkok, type Story } from '../lib/story';
+
+interface Props { story: Story; related: Story[] }
+const { story: s, related } = Astro.props;
+const { Content } = await s.entry.render();
+const news = s.section === 'news';
+const front = news ? { label: 'News', href: '/market-watch/' } : { label: 'Analysis', href: '/analysis/' };
+
+// Tells search and AI engines who wrote the piece, when, and who publishes it.
+const o = (Astro.site?.href ?? Astro.url.origin).replace(/\/$/, '');
+const ld = [{
+  '@type': news ? 'NewsArticle' : 'Article',
+  '@id': `${o}${s.href}#article`,
+  headline: s.title,
+  description: s.dek,
+  articleSection: s.tag,
+  datePublished: isoBangkok(s.date),
+  dateModified: isoBangkok(s.updated ?? s.date),
+  inLanguage: 'en',
+  author: { '@type': /desk|editorial/i.test(s.author) ? 'Organization' : 'Person', name: s.author },
+  publisher: { '@id': `${o}/#org` },
+  mainEntityOfPage: `${o}${s.href}`,
+  ...(s.image ? { image: new URL(s.image, o).href } : {}),
+  ...(s.sources.length ? { citation: s.sources.map((x) => x.url) } : {}),
+}];
+---
+<BaseLayout title={`${s.title} | SpoonAsia`} description={s.dek} type="article" image={s.image} imageAlt={s.imageAlt} jsonLd={ld}>
+  <article>
+    <header class="container-narrow st-head">
+      <p class="st-kicker"><a href={front.href}>{front.label}</a> · {s.tag}</p>
+      <h1>{s.title}</h1>
+      <p class="st-dek">{s.dek}</p>
+      <p class="st-meta">By {s.author} · {showDate(s.date)}{s.updated && ` · Updated ${showDate(s.updated)}`} · {s.minutes} min read</p>
+    </header>
+
+    {s.image && (
+      <figure class="container-narrow st-cover">
+        <img src={s.image} alt={s.imageAlt ?? ''} />
+        {(s.imageAlt || s.imageCredit) && <figcaption>{s.imageAlt}{s.imageAlt && s.imageCredit && ' · '}{s.imageCredit && <>Photo: {s.imageCreditUrl ? <a href={s.imageCreditUrl} target="_blank" rel="noopener">{s.imageCredit}</a> : s.imageCredit}</>}</figcaption>}
+      </figure>
+    )}
+
+    <div class="container-narrow prose"><Content /></div>
+
+    {s.sources.length > 0 && (
+      <section class="container-narrow st-sources">
+        <h2>Sources</h2>
+        <ul>{s.sources.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+
+  {related.length > 0 && (
+    <section class="container-narrow st-related">
+      <h2>Read next</h2>
+      <ul>{related.map((r) => <li><a href={r.href}><span>{r.tag}</span><b>{r.title}</b></a></li>)}</ul>
+    </section>
+  )}
+  <NextStep />
+</BaseLayout>
+
+<style>
+  .st-head { padding-top: 44px; padding-bottom: 26px; }
+  .st-kicker { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+  .st-kicker a:hover { text-decoration: underline; }
+  .st-head h1 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+  .st-dek { font-size: 19px; line-height: 1.5; color: var(--ink-soft); margin-top: 18px; max-width: 60ch; }
+  .st-meta { font-size: 14px; color: var(--ink-faint); margin-top: 18px; }
+  .st-cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--well); }
+  .st-cover figcaption { font-size: 13px; line-height: 1.5; color: var(--ink-faint); margin-top: 8px; }
+  .st-cover a { text-decoration: underline; }
+
+  .prose { padding-top: 32px; padding-bottom: 28px; font-family: var(--font-serif); font-size: 18px; line-height: 1.7; }
+  .prose :global(p), .prose :global(li) { line-height: 1.7; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol), .prose :global(blockquote) { margin-bottom: 20px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 22px; }
+  .prose :global(li) { margin-bottom: 8px; }
+  .prose :global(li > p) { margin: 0; }
+  .prose :global(h2), .prose :global(h3), .prose :global(h4) { font-family: var(--font-sans); letter-spacing: -.02em; line-height: 1.25; margin: 36px 0 12px; }
+  .prose :global(h2) { font-size: 24px; } .prose :global(h3) { font-size: 20px; } .prose :global(h4) { font-size: 17px; }
+  .prose :global(> :first-child) { margin-top: 0; }
+  .prose :global(a) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .prose :global(a:hover) { color: var(--accent); }
+  .prose :global(blockquote) { padding-left: 20px; border-left: 1px solid var(--ink); font-size: 20px; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: 15px; line-height: 1.45; margin: 8px 0 28px; }
+  .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule); }
+  .prose :global(th) { font-weight: 600; border-bottom-color: var(--ink); }
+  .prose :global(td p), .prose :global(th p) { margin: 0; }
+  .prose :global(.tw) { overflow-x: auto; }
+  .prose :global(figure) { margin: 28px 0; } .prose :global(img) { display: block; max-width: 100%; height: auto; }
+  .prose :global(figcaption) { font: 400 13px/1.5 var(--font-sans); color: var(--ink-faint); margin-top: 8px; }
+  .prose :global(iframe) { width: 100%; aspect-ratio: 16 / 9; border: 0; margin: 24px 0; }
+
+  .st-sources, .st-related { padding-top: 22px; padding-bottom: 30px; }
+  .st-sources h2, .st-related h2 { font-size: 17px; border-top: 1px solid var(--ink); padding-top: 14px; margin-bottom: 10px; }
+  .st-sources ul, .st-related ul { list-style: none; }
+  .st-sources li { font-size: 14px; line-height: 1.5; padding: 5px 0; }
+  .st-sources a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .st-related li { border-bottom: 1px solid var(--rule); } .st-related li a { display: block; padding: 14px 0; }
+  .st-related span { display: block; font-size: 13px; color: var(--accent); margin-bottom: 3px; } .st-related b { font-size: 18px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+  .st-related a:hover b { color: var(--accent); }
+  @media (max-width: 640px) { .st-head { padding-top: 28px; } .st-dek { font-size: 17px; } .prose { font-size: 17px; } }
+</style>

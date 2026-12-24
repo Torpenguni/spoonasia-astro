@@ -11,11 +11,11 @@ import { upcomingEvents, formatRun } from '../data/events-upcoming';
 // its thumbnail in public/images/events/, and its page on the PenguinX site.
 const PX = 'https://penguinx.co/events';
 
-const owned = [
-  { kind: 'Conference', name: 'TRC — Thailand Restaurant Conference', href: `${PX}/trc.html`, image: '/images/events/trc.webp', note: 'Multi-day, multi-track programming for owners and senior operators. The room where annual decisions get made.' },
-  { kind: 'Expo', name: 'Restech', href: `${PX}/restech.html`, image: '/images/events/restech.webp', note: 'Restaurant tech and equipment expo — live demos, comparison, on-floor procurement.' },
+const owned: { kind: string; name: string; href: string; image: string; when?: string; note: string }[] = [
+  { kind: 'Conference', name: 'TRC — Thailand Restaurant Conference', href: `${PX}/trc.html`, image: '/images/events/trc.webp', when: 'August 2027 · IMPACT Muang Thong Thani', note: 'Multi-day, multi-track programming for owners and senior operators. The room where annual decisions get made.' },
+  { kind: 'Expo', name: 'Restech', href: `${PX}/restech.html`, image: '/images/events/restech.webp', when: 'August 2027 · IMPACT Muang Thong Thani, alongside TRC', note: 'Restaurant tech and equipment expo — live demos, comparison, on-floor procurement.' },
   { kind: 'Expo', name: 'Damn Expo', href: `${PX}/damn-expo.html`, image: '/images/events/damn-expo.webp', note: 'Nightlife and craft-liquor home expo. Bar owners, distributors, beverage brands on one floor.' },
-  { kind: 'Conference', name: 'CafCon', href: `${PX}/cafcon.html`, image: '/images/events/cafcon.webp', note: 'The café business conference — coffee shop owners, roasters, category suppliers, one playbook.' },
+  { kind: 'Conference', name: 'CafCon', href: `${PX}/cafcon.html`, image: '/images/events/cafcon.webp', when: '22–23 April 2027 · IMPACT Muang Thong Thani', note: 'The café business conference — coffee shop owners, roasters, category suppliers, one playbook.' },
   { kind: 'Community', name: '#LongKaek', href: `${PX}/longkaek.html`, image: '/images/events/longkaek.webp', note: 'Founder-only peer dinners — competitors turning into trusted allies, by invitation.' },
 ];
 
@@ -74,6 +74,7 @@ const topics = [
       </div>
       <span class="kicker">{flagship.kind}</span>
       <h3 class="ev-head lead">{flagship.name} ↗</h3>
+      {flagship.when && <p class="ev-when">{flagship.when}</p>}
       <p class="dek">{flagship.note}</p>
     </a>
 
@@ -85,6 +86,7 @@ const topics = [
           </div>
           <span class="kicker">{e.kind}</span>
           <h3 class="ev-head">{e.name} ↗</h3>
+          {e.when && <p class="ev-when">{e.when}</p>}
           <p class="dek">{e.note}</p>
         </a>
       ))}
@@ -178,6 +180,7 @@ const topics = [
 </BaseLayout>
 
 <style>
+  .ev-when { font-size: 14px; font-weight: 600; margin: 6px 0; }
   .group-head {
     font-family: var(--font-mono);
     font-size: 10px;

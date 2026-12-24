@@ -6,8 +6,8 @@ tag: "Supplier Intel"
 author: "SpoonAsia Desk"
 date: 2026-05-10
 readTime: "10 min read"
-draft: false
 sample: true
+draft: true
 ---
 
 Of the roughly 4,200 tons of specialty-grade green coffee imported into Thailand annually, two importers handle approximately 78% of total volume. Neither is publicly listed. Neither is widely covered in trade press.

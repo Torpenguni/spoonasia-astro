@@ -50,3 +50,9 @@ condition applies to the image files themselves.
 - Author: Supanut Arunoprayote
 - License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0
 - Attribution required: yes
+
+## siam-paragon.webp
+- Subject: Siam Paragon, Rama I Road
+- Source: https://media.themallgroup.com/business2-img-1.webp (The Mall Group, co-owner)
+- Permission: owner agreed to SpoonAsia using official photos to promote the project (see src/data/locations/owner-photos.json)
+- Credit: Courtesy of The Mall Group (cropped to 16:9, 2026-12-24)

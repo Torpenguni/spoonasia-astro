@@ -69,3 +69,6 @@ export function isHidden(pathname) {
   const entry = list.find((e) => e.slug === m[2]);
   return entry ? entry.sample : m[1] === 'analysis' && onlySamples(list.filter((e) => e.category === m[2]));
 }
+
+/** The site has not launched while it still lives on its Railway address. Setting SITE_URL to the real domain launches it. */
+export const isPrelaunch = (site) => !!site && new URL(site).hostname.endsWith('.railway.app');

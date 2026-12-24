@@ -192,4 +192,4 @@ The May 2026 entries are test content (`sample: true`): tagged Sample on homepag
 - Newsletter signups, shortlist requests and enquiries go to the Supabase project `torpenguin`, table `site_leads` (`kind` = `newsletter`, `shortlist` or `briefing`).
 - Links to Penguin X, Torpenguin, Restech and CafCon live in `src/data/network.ts`.
 - Set `PUBLIC_GA_ID` in Railway to turn on GA4 (visitors are asked first).
-- Set `SITE_URL` in Railway when the custom domain is ready.
+- Set `SITE_URL` in Railway when the custom domain is ready. This is also the launch switch: until then every page carries `noindex`, so search engines leave the site out.

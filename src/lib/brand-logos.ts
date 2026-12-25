@@ -12,10 +12,10 @@ for (const [path, url] of Object.entries(files)) {
   byId[id] = url;
 }
 
-// The same logos with the white margin cut off, for groups whose file has one.
+// The same logos with the empty margin cut off, for files that have one.
 const cut = import.meta.glob('/src/assets/logos/lead/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-/** A group's logo with no white margin, to stand on the page without a frame. */
-export const leadLogoFor = (id: string): string | undefined => cut[`/src/assets/logos/lead/${id}.png`] ?? byId[id];
+/** A logo with no empty margin, to stand on the page without a frame. */
+export const bareLogoFor = (id: string): string | undefined => cut[`/src/assets/logos/lead/${id}.png`] ?? byId[id];
 
 import sources from '../data/logo-sources.json';
 

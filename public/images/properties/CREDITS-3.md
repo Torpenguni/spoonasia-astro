@@ -162,3 +162,12 @@ No NC or ND licenses are used.
 - File:Asiatique The Riverfront 08/23.jpg (CC0) — close-ups of the temporary Disney100 event pavilion, heavy third-party branding; rejected in favor of the wharf/river views.
 - File:MRT purple line from Central Westgate parking building - panoramio.jpg (CC BY-SA 3.0) — heavily filtered square 2016 photo; the Rattanathibet corridor shot depicts the area better.
 - Siam Square One series (CC BY-SA 4.0) — 2015 photos, older than the chosen 2019 streetscape.
+
+---
+
+## Batch 4 (2026-12-25)
+
+- true-digital-park.webp: https://commons.wikimedia.org/wiki/File:True_Digital_Park_Main_Building.JPG, Magnamonkun, CC BY-SA 3.0. Cropped and resized; the adapted image keeps the same licence. Taken in February 2019.
+- iconsiam.webp, iconsiam-2.webp, siam-paragon-2.webp: official photos from Siam Piwat (permission recorded in src/data/locations/owner-photos.json). Cropped.
+- siam-paragon.webp: official photo from The Mall Group (same permission record). Cropped.
+- centralworld.webp: official photo from Central Pattana (same permission record). Cropped.

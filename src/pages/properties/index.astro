@@ -10,9 +10,15 @@ import { breadcrumb, collection, originOf } from '../../lib/schema';
 
 const order: PropertyGroup[] = ['open', 'next', 'announced'];
 const grouped = order.map((g) => ({
+  group: g,
   label: groupLabels[g],
   items: properties.filter((p) => p.group === g),
 }));
+
+// Three open projects lead with their cover. Every other file is a line in the list below them,
+// so the page stays easy to scan however many files there are.
+const LEADS = ['one-bangkok', 'cloud-11', 'siam-paragon'];
+const leads = LEADS.map((slug) => properties.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 
 const topics = order.map((g) => ({
   label: groupLabels[g],
@@ -41,20 +47,30 @@ const ld = [collection(o, '/properties/', 'Property files', description, grouped
     </div>
 
     {grouped.map((g) => (
-      <>
-        <div class="group-head">{g.label}</div>
-        <div class="grid3">
-          {g.items.map((p) => (
-            <a href={`/properties/${p.slug}`} class="prop-card">
-              <div class:list={['prop-photo', p.art && 'has-art']}>
-                <img src={p.art ?? p.image} alt={p.name} width="1200" height="900" loading="lazy" />
-                {!p.art && <span class="prop-name">{p.name}</span>}
-              </div>
-              <span class="prop-sub">{p.district} · {p.owner}</span>
-            </a>
+      <section class="group">
+        <h2 class="group-head">{g.label} <span>{g.items.length}</span></h2>
+        {g.group === 'open' && (
+          <div class="leads">
+            {leads.map((p) => (
+              <a href={`/properties/${p.slug}/`} class="lead">
+                <img src={p.art ?? p.image} alt={p.name} width="1200" height="900" />
+                <span class="lead-where">{p.district}</span>
+              </a>
+            ))}
+          </div>
+        )}
+        <ul class="rows">
+          {g.items.filter((p) => !leads.includes(p)).map((p) => (
+            <li>
+              <a href={`/properties/${p.slug}/`} class="row">
+                <span class="row-name">{p.name}</span>
+                <span class="row-where">{p.district}</span>
+                <span class="row-who">{p.customers}</span>
+              </a>
+            </li>
           ))}
-        </div>
-      </>
+        </ul>
+      </section>
     ))}
 
     <Fragment slot="rail">
@@ -68,81 +84,43 @@ const ld = [collection(o, '/properties/', 'Property files', description, grouped
 </BaseLayout>
 
 <style>
+  .leads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
+  .lead { display: block; color: inherit; text-decoration: none; }
+  .lead img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .lead-where { display: block; margin-top: 10px; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+  .lead:hover .lead-where { color: var(--accent); }
+
+  .group { margin-top: 44px; }
   .group-head {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--ink-soft);
-    margin: 40px 0 0;
+    margin: 0;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--rule-hard, var(--ink));
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
+  .group-head span { margin-left: 4px; font-weight: 400; color: var(--ink-mute, var(--ink-soft)); }
 
-  .group-head:first-of-type { margin-top: 28px; }
-
-  .prop-card {
-    display: block;
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 20px;
+    align-items: baseline;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
     color: inherit;
     text-decoration: none;
   }
+  .row-name { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .row-where, .row-who { font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+  .row:hover .row-name { color: var(--accent); }
 
-  .prop-photo {
-    position: relative;
-    height: 190px;
-    overflow: hidden;
-    background: var(--paper-warm, var(--well));
-    margin-bottom: 8px;
-  }
-
-  .prop-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.35s ease;
-  }
-
-  .prop-card:hover .prop-photo img { transform: scale(1.025); }
-
-  /* The name lives on the photo — the card needs no other headline. */
-  .prop-photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.1) 45%, transparent 65%);
-    pointer-events: none;
-  }
-
-  /* Cover graphics carry the name themselves: full frame, no shade over them. */
-  .prop-photo.has-art { height: auto; aspect-ratio: 4 / 3; }
-  .prop-photo.has-art::after { content: none; }
-
-  .prop-name {
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 12px;
-    z-index: 1;
-    font-family: var(--font-sans);
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    color: #fff;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
-    transition: color 0.2s;
-  }
-
-  .prop-card:hover .prop-name { color: var(--accent); }
-
-  .prop-sub {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    line-height: 1.5;
+  @media (max-width: 720px) {
+    .leads { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .lead:first-child { grid-column: 1 / -1; }
+    .row { grid-template-columns: 1fr; gap: 3px; padding: 14px 0; }
+    .row-who { display: none; }
   }
 </style>

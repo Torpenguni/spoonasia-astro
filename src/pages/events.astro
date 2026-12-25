@@ -4,7 +4,7 @@ import NextStep from '../components/NextStep.astro';
 import SectionFront from '../components/SectionFront.astro';
 import RailSignup from '../components/rail/RailSignup.astro';
 import RailPromo from '../components/rail/RailPromo.astro';
-import { upcomingEvents, formatRun } from '../data/events-upcoming';
+import { upcomingEvents, fullCalendar, formatRun } from '../data/events-upcoming';
 import { breadcrumb, collection, originOf } from '../lib/schema';
 
 // Event pages, photo archives, and booking live on penguinx.co — this page
@@ -14,9 +14,9 @@ const PX = 'https://penguinx.co/events';
 
 const owned: { kind: string; name: string; href: string; image: string; when?: string; note: string }[] = [
   { kind: 'Conference', name: 'TRC — Thailand Restaurant Conference', href: `${PX}/trc.html`, image: '/images/events/trc.webp', when: 'August 2027 · IMPACT Muang Thong Thani', note: 'Multi-day, multi-track programming for owners and senior operators. The room where annual decisions get made.' },
-  { kind: 'Expo', name: 'Restech', href: `${PX}/restech.html`, image: '/images/events/restech.webp', when: 'August 2027 · IMPACT Muang Thong Thani, alongside TRC', note: 'Restaurant tech and equipment expo — live demos, comparison, on-floor procurement.' },
+  { kind: 'Expo', name: 'Restech', href: `${PX}/restech.html`, image: '/images/events/restech.webp', when: '26–28 August 2027 · IMPACT Muang Thong Thani, alongside TRC', note: 'Restaurant tech and equipment expo — live demos, comparison, on-floor procurement.' },
   { kind: 'Expo', name: 'Damn Expo', href: `${PX}/damn-expo.html`, image: '/images/events/damn-expo.webp', note: 'Nightlife and craft-liquor home expo. Bar owners, distributors, beverage brands on one floor.' },
-  { kind: 'Conference', name: 'CafCon', href: `${PX}/cafcon.html`, image: '/images/events/cafcon.webp', when: '22–23 April 2027 · IMPACT Muang Thong Thani', note: 'The café business conference — coffee shop owners, roasters, category suppliers, one playbook.' },
+  { kind: 'Conference', name: 'Cafcon', href: `${PX}/cafcon.html`, image: '/images/events/cafcon.webp', when: '22–23 April 2027 · IMPACT Muang Thong Thani', note: 'The café business conference — coffee shop owners, roasters, category suppliers, one playbook.' },
   { kind: 'Community', name: '#LongKaek', href: `${PX}/longkaek.html`, image: '/images/events/longkaek.webp', note: 'Founder-only peer dinners — competitors turning into trusted allies, by invitation.' },
 ];
 
@@ -49,9 +49,9 @@ const topics = [
   { label: 'Community', count: kindCount('Community') },
 ];
 
-const description = "Food and restaurant trade shows in Thailand and abroad with dates and venues, plus TRC, Restech, CafCon and Damn Expo, run by Penguin X.";
+const description = "Food and restaurant trade shows in Thailand and abroad with dates and venues, plus TRC, Restech, Cafcon and Damn Expo, run by Penguin X.";
 const o = originOf(Astro.site, Astro.url);
-const ld = [collection(o, '/events/', 'Events', description, upcoming.map((e) => ({ node: {
+const ld = [collection(o, '/events/', 'Events', description, fullCalendar().map((e) => ({ node: {
   '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end ?? e.start, url: e.href, description: e.note,
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: e.city, addressCountry: e.country } },

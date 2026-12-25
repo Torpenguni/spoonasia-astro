@@ -26,6 +26,10 @@ export interface IndustryEvent {
   href: string;
   source: string;         // where the dates were checked
   note?: string;
+  image?: string;         // a photo we have the right to use, 900px wide or more
+  imageShows?: string;    // say what it shows, unless it is the event's own venue
+  imageCredit?: string;
+  imageCreditHref?: string;
 }
 
 export const industryEvents: IndustryEvent[] = [
@@ -65,7 +69,11 @@ export const industryEvents: IndustryEvent[] = [
     category: 'Trade show',
     href: 'https://www.gulfood.com/',
     source: 'https://www.gulfood.com/',
-    note: 'The largest food sourcing show in the Gulf — relevant for export lines.',
+    note: 'A large food sourcing show in Dubai. Useful if you want to export to the Gulf.',
+    image: '/images/events/industry-gulfood.webp',
+    imageShows: 'Gulfood 2026',
+    imageCredit: 'Tatarstan.ru / CC BY 4.0',
+    imageCreditHref: 'https://commons.wikimedia.org/wiki/File:Tatarstan_in_Gulfood-2026_-_28.jpg',
   },
   {
     name: 'THAIFEX – Anuga Asia 2027',
@@ -78,7 +86,10 @@ export const industryEvents: IndustryEvent[] = [
     category: 'Trade show',
     href: 'https://thaifex-anuga.com/',
     source: 'https://thaifex-anuga.com/date-opening-hours/',
-    note: 'Asia’s biggest food and beverage trade show. HOREC Asia runs alongside it.',
+    note: 'The food and drink trade show to visit first if you want to meet Thai suppliers. HOREC Asia runs beside it.',
+    image: '/images/events/industry-thaifex-anuga.webp',
+    imageCredit: 'กสิณธร ราชโอรส / CC BY-SA 4.0',
+    imageCreditHref: 'https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_%284%29.jpg',
   },
   {
     name: 'ProPak Asia 2027',
@@ -92,7 +103,11 @@ export const industryEvents: IndustryEvent[] = [
     href: 'https://www.propakasia.com/',
     // Venue moved from BITEC for this edition — worth re-checking closer to the date.
     source: 'https://www.propakasia.com/',
-    note: 'Processing and packaging. Where central-kitchen and production kit gets specified.',
+    note: 'Machines for food processing and packaging. Go if you plan a central kitchen or a factory.',
+    image: '/images/events/industry-propak.webp',
+    imageShows: 'Bottling line',
+    imageCredit: 'Petr Kadlec / CC BY-SA 3.0',
+    imageCreditHref: 'https://commons.wikimedia.org/wiki/File:Staropramen_filling_line_2.jpg',
   },
   {
     name: 'Fi Asia Thailand 2027',
@@ -105,7 +120,10 @@ export const industryEvents: IndustryEvent[] = [
     category: 'Trade show',
     href: 'https://www.figlobal.com/asia-thailand/',
     source: 'https://www.figlobal.com/asia-thailand/',
-    note: 'Food ingredients — the supplier side of the board, in one hall.',
+    note: 'Food ingredients from many suppliers under one roof, in the centre of Bangkok.',
+    image: '/images/events/industry-fi-asia.webp',
+    imageCredit: 'กสิณธร ราชโอรส / CC BY-SA 4.0',
+    imageCreditHref: 'https://commons.wikimedia.org/wiki/File:%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B9%8C_Queen_Sirikit_National_Convention_Center_%2814%29.jpg',
   },
   {
     name: 'Anuga 2027',
@@ -118,7 +136,10 @@ export const industryEvents: IndustryEvent[] = [
     category: 'Trade show',
     href: 'https://www.anuga.com/',
     source: 'https://www.anuga.com/',
-    note: 'The global food trade fair, biennial. Sets the category trends THAIFEX picks up.',
+    note: 'A global food trade fair, held every two years. New products often appear here before they reach Asia.',
+    image: '/images/events/industry-anuga.webp',
+    imageCredit: 'KölnKongress GmbH / public domain',
+    imageCreditHref: 'https://commons.wikimedia.org/wiki/File:Congress-Centrum_Nord_-_Eingang_Nordhallen.jpg',
   },
 ];
 

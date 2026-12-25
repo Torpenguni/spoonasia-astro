@@ -34,10 +34,10 @@ const known: Record<string, string[]> = {
   zen: ['khiang', 'tum-mour'],
 };
 // Logos stand on the page without frames. Widths in px, set by eye so a long wordmark and a round badge carry the same weight.
-const leadWidth: Record<string, number> = { crg: 232, mk: 122, iberry: 78, 'minor-food': 186, thaibev: 160, zen: 101 };
+const leadWidth: Record<string, number> = { crg: 102, mk: 84, iberry: 62, 'minor-food': 102, thaibev: 100, zen: 78 };
 const brandWidth: Record<string, number> = {
-  kfc: 104, 'auntie-annes': 128, 'mister-donut': 150, 'mk-restaurants': 84, yayoi: 84, 'laem-charoen': 92, thongsmith: 68, 'kub-kao-kub-pla': 100,
-  'the-pizza-company': 74, swensens: 112, 'burger-king': 56, shabushi: 108, khiang: 94, 'tum-mour': 92,
+  kfc: 88, 'auntie-annes': 110, 'mister-donut': 124, 'mk-restaurants': 70, yayoi: 72, 'laem-charoen': 80, thongsmith: 56, 'kub-kao-kub-pla': 86,
+  'the-pizza-company': 62, swensens: 96, 'burger-king': 47, shabushi: 92, khiang: 78, 'tum-mour': 80,
 };
 const andMore = (names: string[], total: number) => {
   const left = total - names.length;
@@ -168,13 +168,18 @@ const start = [
           const brands = brandsOf(g.id);
           return (
             <article class="cell">
-              <a href={`/operators/${g.id}/`} class="group-logo" tabindex="-1" aria-hidden="true">
-                {bareLogoFor(g.id)
-                  ? <img src={bareLogoFor(g.id)} alt="" style={`width:${leadWidth[g.id] ?? 130}px`} loading="lazy" decoding="async" />
-                  : <BrandMark id={g.id} name={g.short} size={96} />}
-              </a>
-              <h3 class="group-name"><a href={`/operators/${g.id}/`}>{g.name.replace(/\s*\(.*\)$/, '')}</a></h3>
-              <p class="group-count"><b>{g.live} restaurant brands</b> {andMore(brands.map(brandName), g.live)}</p>
+              <div class="group-top">
+                <a href={`/operators/${g.id}/`} class="group-logo" tabindex="-1" aria-hidden="true">
+                  {bareLogoFor(g.id)
+                    ? <img src={bareLogoFor(g.id)} alt="" style={`width:${leadWidth[g.id] ?? 72}px`} loading="lazy" decoding="async" />
+                    : <BrandMark id={g.id} name={g.short} size={56} />}
+                </a>
+                <div>
+                  <h3 class="group-name"><a href={`/operators/${g.id}/`}>{g.name.replace(/\s*\(.*\)$/, '')}</a></h3>
+                  <p class="group-count">{g.live} restaurant brands</p>
+                </div>
+              </div>
+              <p class="group-names">{andMore(brands.map(brandName), g.live)}</p>
               <ul class="group-brands">
                 {brands.map((b) => <li style={`--w:${brandWidth[b] ?? 72}px`}><img src={bareLogoFor(b)} alt={brandName(b)} loading="lazy" decoding="async" /></li>)}
               </ul>
@@ -408,16 +413,16 @@ const start = [
   .cell { padding: 28px var(--gutter) 30px; min-width: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); margin: -1px 0 0 -1px; }
 
   .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* The group leads with its own logo. Its brands close the cell in one row, on the same white. */
+  /* The group's logo on the left, its name beside it. Its brands close the cell in one row. */
   .groups .cell { display: flex; flex-direction: column; padding-top: 20px; padding-bottom: 20px; }
-  .group-logo { display: flex; align-items: center; height: 76px; }
-  .group-logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; object-position: left center; }
-  .group-name { font-size: clamp(21px, 2.2vw, 25px); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; margin-top: 14px; }
-  .group-count { font-size: 13px; line-height: 1.45; color: var(--ink-soft); margin: 5px 0 14px; text-wrap: pretty; }
-  .group-count b { display: block; font-weight: 600; color: var(--ink); }
-  .group-brands { list-style: none; display: flex; align-items: center; gap: 18px; height: 62px; margin-top: auto; }
+  .group-top { display: grid; grid-template-columns: 102px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 72px; }
+  .group-logo img { display: block; max-width: 100%; height: auto; }
+  .group-name { font-size: clamp(19px, 1.9vw, 22px); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; }
+  .group-count { font-size: 13px; font-weight: 600; margin-top: 5px; }
+  .group-names { font-size: 13px; line-height: 1.45; color: var(--ink-soft); margin: 10px 0; text-wrap: pretty; }
+  .group-brands { list-style: none; display: flex; align-items: center; gap: 18px; height: 52px; margin-top: auto; }
   .group-brands li { flex: 0 1 var(--w); min-width: 0; }
-  .group-brands img { display: block; width: 100%; height: auto; max-height: 62px; object-fit: contain; }
+  .group-brands img { display: block; width: 100%; height: auto; max-height: 52px; object-fit: contain; }
 
   .shows { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .show { grid-column: span 4; }

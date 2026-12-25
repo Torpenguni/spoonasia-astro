@@ -38,6 +38,9 @@ export interface Property {
   images?: string[]; // slideshow; falls back to [image]
   imageCredit?: string;
   imageCreditHref?: string;
+  art?: string; // 4:3 cover graphic with the project name in it: solid red block = open, striped = not open yet
+  artCredit?: string; // source of the picture inside the graphic
+  artCreditHref?: string;
   imageNote?: string; // set when the photo shows the corridor, not the project
   sections: PropertySection[];
 }
@@ -45,6 +48,9 @@ export interface Property {
 export const properties: Property[] = [
   {
     slug: 'one-bangkok',
+    art: '/images/property-art/one-bangkok.webp',
+    artCredit: 'Photo: Chainwit. · CC BY 4.0, edited',
+    artCreditHref: 'https://commons.wikimedia.org/wiki/File:One_Bangkok_from_Witthayu_Junction_(2024-10-26)_03.jpg',
     group: 'open',
     name: 'One Bangkok',
     district: 'Rama IV / Wireless',
@@ -96,6 +102,9 @@ export const properties: Property[] = [
   },
   {
     slug: 'dusit-central-park',
+    art: '/images/property-art/dusit-central-park.webp',
+    artCredit: 'Image: courtesy of Central Pattana, edited',
+    artCreditHref: 'https://www.centralpattana.co.th/en/our-business/shopping-center',
     group: 'open',
     name: 'Dusit Central Park',
     district: 'Silom / Rama IV',
@@ -146,6 +155,8 @@ export const properties: Property[] = [
   },
   {
     slug: 'emsphere',
+    art: '/images/property-art/emsphere.webp',
+    artCredit: 'Photo: courtesy of The Mall Group, edited',
     group: 'open',
     name: 'EmSphere',
     district: 'Sukhumvit / Phrom Phong',
@@ -195,6 +206,9 @@ export const properties: Property[] = [
   },
   {
     slug: 'cloud-11',
+    art: '/images/property-art/cloud-11.webp',
+    artCredit: 'Photo: Magnamonkun · CC0, edited',
+    artCreditHref: 'https://commons.wikimedia.org/wiki/File:Cloud_11_Bangkok.jpg',
     group: 'open',
     name: 'Cloud 11',
     district: 'South Sukhumvit / Punnawithi',
@@ -246,6 +260,8 @@ export const properties: Property[] = [
   },
   {
     slug: 'bangkok-mall',
+    art: '/images/property-art/bangkok-mall.webp',
+    artCredit: 'Artist’s impression: courtesy of The Mall Group, edited',
     group: 'announced',
     name: 'Bangkok Mall',
     district: 'Bangna',
@@ -296,6 +312,9 @@ export const properties: Property[] = [
   },
   {
     slug: 'ics',
+    art: '/images/property-art/ics.webp',
+    artCredit: 'Photo: Idea Works Communications · CC BY-SA 4.0. This graphic carries the same licence',
+    artCreditHref: 'https://commons.wikimedia.org/wiki/File:ICS_Night_copy.jpg',
     group: 'open',
     name: 'ICS',
     district: 'Charoen Nakhon / Thonburi riverside',
@@ -344,6 +363,7 @@ export const properties: Property[] = [
   },
   {
     slug: 'the-forestias',
+    art: '/images/property-art/the-forestias.webp',
     group: 'open',
     name: 'The Forestias',
     district: 'Bangna–Trad',
@@ -395,6 +415,9 @@ export const properties: Property[] = [
   },
   {
     slug: 'asiatique-riverfront',
+    art: '/images/property-art/asiatique-riverfront.webp',
+    artCredit: 'Photo: กสิณธร ราชโอรส · CC BY-SA 4.0. This graphic carries the same licence',
+    artCreditHref: 'https://commons.wikimedia.org/wiki/File:%E0%B8%B4%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%84%E0%B9%8C_%E0%B9%80%E0%B8%AD%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%97%E0%B8%B5%E0%B8%84_%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%B0_%E0%B8%A3%E0%B8%B4%E0%B9%80%E0%B8%A7%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%97%E0%B9%8C_Ferris_wheel_of_ASIATIQUE_THE_RIVERFRONT_(1).jpg',
     group: 'open',
     name: 'Asiatique 2.0',
     district: 'Charoenkrung riverside',
@@ -444,6 +467,9 @@ export const properties: Property[] = [
   },
   {
     slug: 'emporium',
+    art: '/images/property-art/emporium.webp',
+    artCredit: 'Photo of EmQuartier: Suicasmo · CC BY-SA 4.0. This graphic carries the same licence',
+    artCreditHref: 'https://commons.wikimedia.org/wiki/File:EmQuartier_20240915.jpg',
     group: 'open',
     name: 'EM District Completion',
     district: 'Sukhumvit / Phrom Phong',
@@ -493,6 +519,8 @@ export const properties: Property[] = [
   },
   {
     slug: 'the-central-phaholyothin',
+    art: '/images/property-art/the-central-phaholyothin.webp',
+    artCredit: 'Artist’s impression: courtesy of Central Pattana, edited',
     group: 'next',
     name: 'The Central Phaholyothin',
     district: 'Phahon Yothin / Vibhavadi, North Bangkok',
@@ -543,6 +571,8 @@ export const properties: Property[] = [
   },
   {
     slug: 'central-central',
+    art: '/images/property-art/central-central.webp',
+    artCredit: 'Artist’s impression: courtesy of Central Pattana, edited',
     group: 'announced',
     name: 'CenTRal cENtrAL',
     district: 'Pathumwan / Siam Square',
@@ -593,6 +623,8 @@ export const properties: Property[] = [
   },
   {
     slug: 'central-northville',
+    art: '/images/property-art/central-northville.webp',
+    artCredit: 'Image: courtesy of Central Pattana, edited',
     group: 'open',
     name: 'Central NorthVille',
     district: 'Rattanathibet / Bang Yai, Nonthaburi',
@@ -642,6 +674,7 @@ export const properties: Property[] = [
   },
   {
     slug: 'aquatique-pattaya',
+    art: '/images/property-art/aquatique-pattaya.webp',
     group: 'announced',
     name: 'Aquatique Pattaya',
     district: 'Pattaya beachfront',

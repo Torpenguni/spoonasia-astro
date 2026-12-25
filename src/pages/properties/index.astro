@@ -46,9 +46,9 @@ const ld = [collection(o, '/properties/', 'Property files', description, grouped
         <div class="grid3">
           {g.items.map((p) => (
             <a href={`/properties/${p.slug}`} class="prop-card">
-              <div class="prop-photo">
-                <img src={p.image} alt={p.name} width="1600" height="900" loading="lazy" />
-                <span class="prop-name">{p.name}</span>
+              <div class:list={['prop-photo', p.art && 'has-art']}>
+                <img src={p.art ?? p.image} alt={p.name} width="1200" height="900" loading="lazy" />
+                {!p.art && <span class="prop-name">{p.name}</span>}
               </div>
               <span class="prop-sub">{p.district} · {p.owner}</span>
             </a>
@@ -113,6 +113,10 @@ const ld = [collection(o, '/properties/', 'Property files', description, grouped
     background: linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.1) 45%, transparent 65%);
     pointer-events: none;
   }
+
+  /* Cover graphics carry the name themselves: full frame, no shade over them. */
+  .prop-photo.has-art { height: auto; aspect-ratio: 4 / 3; }
+  .prop-photo.has-art::after { content: none; }
 
   .prop-name {
     position: absolute;

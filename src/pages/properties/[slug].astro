@@ -101,6 +101,7 @@ const ld = [
                 ? <a href={p.imageCreditHref} target="_blank" rel="noopener noreferrer">Photo: {p.imageCredit}</a>
                 : <span>Photo: {p.imageCredit}</span>
             )}
+            {p.artCredit && <span> · Cover graphic: {p.artCreditHref ? <a href={p.artCreditHref} target="_blank" rel="noopener noreferrer">{p.artCredit}</a> : p.artCredit}</span>}
             <span> · Full image credits in the site repository</span>
           </figcaption>
         )}

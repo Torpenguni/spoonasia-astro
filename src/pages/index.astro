@@ -46,13 +46,23 @@ const andMore = (names: string[], total: number) => {
 const brandName = (id: string) => anchorBrands.find((b) => b.id === id)?.name ?? groups.find((g) => g.id === id)?.name.replace(/ Group$/, '') ?? id;
 const brandsOf = (id: string) => (known[id] ?? anchorBrands.filter((b) => b.groupId === id).map((b) => b.id)).filter((b) => logoFor(b)).slice(0, 3);
 
-const start = [
-  { head: 'Compare locations', note: `${PROJECTS.length} retail projects in and around Bangkok, on one map`, href: '/locations/' },
-  { head: 'See who runs the restaurant chains', note: `${groups.length} operator groups and their brands`, href: '/operators/' },
-  { head: 'Check listed food suppliers', note: 'Thai-listed companies that sell into kitchens', href: '/supplier-intel/' },
-  { head: 'Plan a trade show visit', note: 'Industry events in Thailand and abroad', href: '/events/' },
-  { head: 'Ask for a location shortlist', note: 'Send your concept to Penguin X', href: '/shortlist/' },
-].filter((l) => !isPaused(l.href));
+// The boxes beside the lead: one per job a reader comes for, each with its own picture.
+const partnerPiece = (await allStories()).find((x) => x.slug === 'who-runs-thailand-restaurant-chains');
+const nextHere = fullCalendar().filter((e) => e.country === 'Thailand').slice(0, 2).map((e) => `${e.name.replace(/ 20\d\d$/, '')} (${formatRun(e)})`);
+const boxes = [
+  {
+    label: 'Operators', note: `${groups.length} groups and the brands they run`, labelHref: '/operators/',
+    image: '/images/properties/dusit-central-park-2.webp', shows: 'Dusit Central Park', credit: 'Chainwit. · CC BY 4.0', creditHref: 'https://commons.wikimedia.org/wiki/File:Dusit_Arun_at_Dusit_Central_Park_(07-09-2025)_-_img_11.jpg',
+    head: partnerPiece?.title ?? "See who runs Thailand's restaurant chains",
+    dek: partnerPiece?.dek ?? 'Operator profiles, with the brands each group holds.', href: partnerPiece?.href ?? '/operators/',
+  },
+  {
+    label: 'Events', note: 'Where to meet the trade', labelHref: '/events/',
+    image: '/images/events/trc.webp', shows: 'Thailand Restaurant Conference', credit: 'Penguin X', creditHref: '',
+    head: 'Plan a trade show visit to Thailand',
+    dek: nextHere.length ? `Next up: ${nextHere.join(', then ')}.` : 'Industry events in Thailand and abroad, with dates and venues.', href: '/events/',
+  },
+].filter((x) => !isPaused(x.labelHref));
 ---
 
 <BaseLayout
@@ -91,12 +101,16 @@ const start = [
         </div>
 
         <aside class="hero-rail">
-          <div class="rail-label">Start here</div>
-          <ul class="rail-list">
-            {start.map((l) => (
-              <li class="rail-item"><a href={l.href} class="rail-head">{l.head}<span class="rail-note">{l.note}</span></a></li>
-            ))}
-          </ul>
+          {boxes.map((x) => (
+            <article class="box">
+              <h2 class="box-label"><a href={x.labelHref}>{x.label}</a></h2>
+              <p class="box-note">{x.note}</p>
+              <a href={x.href} class="box-photo" tabindex="-1" aria-hidden="true"><img src={x.image} alt="" loading="lazy" decoding="async" /></a>
+              <p class="box-credit">{x.shows} · {x.creditHref ? <a href={x.creditHref} target="_blank" rel="noopener">{x.credit}</a> : x.credit}</p>
+              <h3 class="box-head"><a href={x.href}>{x.head}</a></h3>
+              <p class="box-dek">{x.dek}</p>
+            </article>
+          ))}
         </aside>
       </div>
     </div>
@@ -131,7 +145,7 @@ const start = [
       </div>
       <div class="band-body">
         <article class="file-lead">
-          <a href={`/properties/${leadFile.slug}/`} class="file-photo" tabindex="-1" aria-hidden="true"><img src={leadFile.image} alt="" width="1600" height="900" loading="lazy" /></a>
+          <a href={`/properties/${leadFile.slug}/`} class="file-photo" tabindex="-1" aria-hidden="true"><img src={leadFile.art ?? leadFile.image} alt="" width="1200" height="900" loading="lazy" /></a>
           <div class="file-words">
             <span class="kicker">{stage[leadFile.group]}</span>
             <h3 class="file-title"><a href={`/properties/${leadFile.slug}/`}>{leadFile.name}</a></h3>
@@ -146,9 +160,9 @@ const start = [
         <div class="file-row">
           {moreFiles.map((p) => (
             <article class="file-tile">
-              <a href={`/properties/${p.slug}/`} class="file-photo" tabindex="-1" aria-hidden="true"><img src={p.image} alt="" width="1600" height="900" loading="lazy" /></a>
+              <a href={`/properties/${p.slug}/`} class="file-photo" tabindex="-1" aria-hidden="true"><img src={p.art ?? p.image} alt="" width="1200" height="900" loading="lazy" /></a>
               <span class="kicker tight">{stage[p.group]}</span>
-              <h3 class="file-name"><a href={`/properties/${p.slug}/`}>{p.name}</a></h3>
+              <h3 class:list={['file-name', p.art && 'in-art']}><a href={`/properties/${p.slug}/`}>{p.name}</a></h3>
               <p class="file-where">{p.district}</p>
             </article>
           ))}
@@ -249,34 +263,44 @@ const start = [
   .band-body { padding: 26px 0 34px; }
 
   /* ---- what this site is for --------------------------------- */
-  /* Words on paper at the left, the photo on its own at the right: nothing is printed over the picture. */
-  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .intro-words { align-self: center; padding: 44px 36px 46px var(--gutter); }
-  .intro h1 { font-size: clamp(34px, 4.4vw, 54px); letter-spacing: -.038em; line-height: 1.04; margin-bottom: 18px; text-wrap: balance; }
-  .intro p { max-width: 500px; font-size: 17px; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
-  .intro p + p { margin-top: 10px; color: var(--ink-soft); font-size: 16px; }
-  /* 74% keeps the Mahanakhon tower inside the crop, right of centre. */
-  .intro > img { display: block; width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: 74% 50%; }
+  /* A slim strip, not the main event: words on paper at the left, the photo on its own at the right. */
+  .intro { position: relative; display: grid; --photo: calc((100% - 2 * var(--gutter)) / 2.9 + var(--gutter)); grid-template-columns: minmax(0, 1fr) var(--photo); }
+  .intro-words { align-self: center; padding: 22px 20px 24px var(--gutter); }
+  .intro h1 { font-size: clamp(25px, 2.9vw, 34px); letter-spacing: -.034em; line-height: 1.1; margin-bottom: 9px; text-wrap: balance; }
+  .intro p { max-width: 660px; font-size: 15px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+  .intro p + p { margin-top: 4px; color: var(--ink-soft); font-size: 14px; text-wrap: balance; }
+  /* The photo takes its height from the words, and its left edge lines up with the rule of the columns below. 74% keeps the Mahanakhon tower inside the crop. */
+  .intro > img { position: absolute; top: 0; right: 0; width: var(--photo); height: 100%; object-fit: cover; object-position: 74% 20%; }
   @media (max-width: 720px) {
     .intro { grid-template-columns: minmax(0, 1fr); }
-    .intro-words { padding: 28px var(--gutter) 26px; }
-    .intro p { font-size: 16px; }
-    .intro > img { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+    .intro-words { padding: 20px var(--gutter) 18px; }
+    .intro > img { position: static; width: 100%; height: auto; aspect-ratio: 5 / 2; object-position: 74% 30%; }
   }
 
   /* ---- hero -------------------------------------------------- */
   .hero {
     grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
     align-items: stretch;
-    padding-top: 0;
+    padding: 0;
   }
-  .hero-lead { padding: 30px 30px 0 0; }
-  .hero-rail { padding: 30px 0 26px 28px; }
+  .hero-lead { padding: 30px 30px 0 0; display: flex; flex-direction: column; }
+  /* The boxes' rules run out to the page frame. */
+  .hero-rail { padding: 0; margin-right: calc(-1 * var(--gutter)); display: flex; flex-direction: column; }
+  .box { flex: 1; padding: 24px var(--gutter) 26px 28px; }
+  .box + .box { border-top: 1px solid var(--rule); }
+  .box-label { font-size: 17px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+  .box-note { font-size: 14px; line-height: 1.4; color: var(--ink-soft); margin-bottom: 13px; }
+  .box-photo { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--well); }
+  .box-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .box-credit { font-size: 11.5px; line-height: 1.4; color: var(--ink-faint); text-align: right; margin: 6px 0 10px; }
+  .box-head { font-size: 20px; font-weight: 700; letter-spacing: -.024em; line-height: 1.18; text-wrap: balance; }
+  .box-dek { font-size: 14px; line-height: 1.45; color: var(--ink-soft); margin-top: 6px; }
 
-  .hero-image-link { display: block; margin-bottom: 20px; }
-  .hero-well { aspect-ratio: 16 / 9; }
+  /* The lead photo grows until the column is as tall as the boxes beside it. */
+  .hero-image-link { display: flex; flex: 1 0 auto; margin-bottom: 20px; }
+  .hero-well { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 0; }
+  .hero-well img { position: absolute; inset: 0; }
   .well img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .rail-note { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; line-height: 1.45; color: var(--ink-soft); margin-top: 4px; }
   .credit-line { font-size: 12px; color: var(--ink-faint); margin: -12px 0 18px; }
   .credit-line a { text-decoration: underline; }
 
@@ -310,33 +334,6 @@ const start = [
     font-weight: 600;
     letter-spacing: -0.018em;
     line-height: 1.25;
-  }
-
-  .rail-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink);
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--rule-hard);
-  }
-
-  .rail-list { list-style: none; }
-
-  .rail-item {
-    padding: 13px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .rail-item:last-child { border-bottom: none; }
-
-  .rail-head {
-    display: block;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
   }
 
   /* ---- today's coverage -------------------------------------- */
@@ -381,8 +378,10 @@ const start = [
     gap: clamp(22px, 3.4vw, 44px);
     align-items: stretch;
   }
-  .file-lead .file-photo { min-height: 300px; position: relative; }
-  .file-lead .file-photo img { position: absolute; inset: 0; }
+  .file-lead { align-items: center; }
+  .file-lead .file-photo { aspect-ratio: 4 / 3; }
+  /* The name is already set in the cover graphic; the heading stays for search and screen readers. */
+  .in-art { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .file-title { font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; letter-spacing: -.032em; line-height: 1.06; }
   .file-read { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin-top: 12px; text-wrap: pretty; }
   .file-facts { margin-top: 20px; border-top: 1px solid var(--rule-hard); }
@@ -391,12 +390,12 @@ const start = [
   .file-facts dt { color: var(--ink-mute); }
   .file-facts dd { margin: 0; font-weight: 500; }
   .file-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(14px, 2vw, 24px); margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .file-tile { position: relative; }
   .file-tile .file-photo { aspect-ratio: 4 / 3; margin-bottom: 14px; }
   .file-name { font-size: 18px; font-weight: 600; letter-spacing: -.022em; line-height: 1.2; }
   .file-where { font-size: 13px; line-height: 1.45; color: var(--ink-soft); margin-top: 5px; }
   @media (max-width: 640px) {
     .file-lead { grid-template-columns: 1fr; gap: 18px; }
-    .file-lead .file-photo { min-height: 0; aspect-ratio: 16 / 9; }
     .file-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; }
   }
   @media (prefers-reduced-motion: reduce) { .file-photo img { transition: none; } }
@@ -453,7 +452,10 @@ const start = [
   @media (prefers-reduced-motion: reduce) { .show-photo img { transition: none; } }
 
   @media (max-width: 900px) {
-    .hero-lead, .hero-rail { padding: 22px 0 !important; }
+    .hero-lead { padding: 22px 0 !important; }
+    .hero-rail { flex-direction: row; margin: 0 calc(-1 * var(--gutter)); padding: 0 !important; }
+    .box { flex: 1 1 0; min-width: 0; padding: 22px var(--gutter) 24px; }
+    .box + .box { border-top: none; border-left: 1px solid var(--rule); }
     .hero-sub { margin-top: 20px; }
 
     .flood-grid { grid-template-columns: 1fr; }
@@ -478,5 +480,9 @@ const start = [
     :global(.flood-well) { aspect-ratio: 1; }
     :global(.flood-well.cover span) { padding: 10px; font-size: 16px; }
     .flood-headline { font-size: 17px; }
+  }
+  @media (max-width: 640px) {
+    .hero-rail { flex-direction: column; }
+    .box + .box { border-left: none; border-top: 1px solid var(--rule); }
   }
 </style>

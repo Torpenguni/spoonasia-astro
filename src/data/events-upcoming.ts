@@ -1,8 +1,9 @@
 // SpoonAsia — industry event calendar
 //
-// Third-party F&B events, Thai and international. These are NOT our events —
-// PenguinX's own programme lives in src/pages/events.astro. This list is a
-// service to readers, so two rules apply:
+// industryEvents: third-party F&B events, Thai and international. A service to
+// readers, so two rules apply (below). ownEvents: the Penguin X shows with
+// confirmed dates; the homepage mixes them in by date and marks them as ours.
+// Their full cards live in src/pages/events.astro.
 //
 //   1. Every entry carries a `source`. A calendar that is wrong is worse than
 //      no calendar, so nothing goes in here without a URL you can check it
@@ -30,6 +31,7 @@ export interface IndustryEvent {
   imageShows?: string;    // say what it shows, unless it is the event's own venue
   imageCredit?: string;
   imageCreditHref?: string;
+  ours?: boolean;         // run by Penguin X; the homepage says so
 }
 
 export const industryEvents: IndustryEvent[] = [
@@ -85,8 +87,8 @@ export const industryEvents: IndustryEvent[] = [
     organiser: 'Koelnmesse · DITP · TCC',
     category: 'Trade show',
     href: 'https://thaifex-anuga.com/',
-    source: 'https://thaifex-anuga.com/date-opening-hours/',
-    note: 'The food and drink trade show to visit first if you want to meet Thai suppliers. HOREC Asia runs beside it.',
+    source: 'https://thaifex-anuga.com/date-opening-hours/', // HOREC Asia dates: https://thaifex-horec.asia/trade-fair/about/
+    note: 'The food and drink trade show to visit first if you want to meet Thai suppliers. Its hotel and restaurant show, HOREC Asia, runs earlier, on 2–5 March.',
     image: '/images/events/industry-thaifex-anuga.webp',
     imageCredit: 'กสิณธร ราชโอรส / CC BY-SA 4.0',
     imageCreditHref: 'https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_%284%29.jpg',
@@ -143,10 +145,58 @@ export const industryEvents: IndustryEvent[] = [
   },
 ];
 
-/** Events that have not finished yet, soonest first. */
+// Dates confirmed by Penguin X, December 2026. The event sites still show the
+// 2026 editions, so check them again once they move to 2027.
+export const ownEvents: IndustryEvent[] = [
+  {
+    name: 'Cafcon 2027',
+    start: '2027-04-22',
+    end: '2027-04-23',
+    venue: 'Hall 8, IMPACT Muang Thong Thani',
+    city: 'Nonthaburi',
+    country: 'Thailand',
+    organiser: 'Penguin X',
+    category: 'Conference',
+    href: 'https://penguinx.co/events/cafcon.html',
+    source: 'Penguin X events team',
+    note: 'Two days on running a café as a business, with talks and a trade floor. A good place to meet Thai café owners.',
+    image: '/images/events/cafcon.webp',
+    imageShows: 'Cafcon 2026',
+    imageCredit: 'Penguin X',
+    ours: true,
+  },
+  {
+    name: 'Restech 2027',
+    start: '2027-08-26',
+    end: '2027-08-28',
+    venue: 'IMPACT Muang Thong Thani',
+    city: 'Nonthaburi',
+    country: 'Thailand',
+    organiser: 'Penguin X',
+    category: 'Expo',
+    href: 'https://penguinx.co/events/restech.html',
+    source: 'Penguin X events team',
+    note: 'Restaurant technology and equipment, with live demos. It runs beside the Thailand Restaurant Conference.',
+    image: '/images/events/restech.webp',
+    imageShows: 'An earlier Restech',
+    imageCredit: 'Penguin X',
+    ours: true,
+  },
+];
+
+/** Third-party events that have not finished yet, soonest first. */
 export function upcomingEvents(now: Date = new Date()): IndustryEvent[] {
+  return notOver(industryEvents, now);
+}
+
+/** The same, with our own shows in their place by date. */
+export function fullCalendar(now: Date = new Date()): IndustryEvent[] {
+  return notOver([...industryEvents, ...ownEvents], now);
+}
+
+function notOver(list: IndustryEvent[], now: Date): IndustryEvent[] {
   const today = now.toISOString().slice(0, 10);
-  return industryEvents
+  return list
     .filter((e) => (e.end ?? e.start) >= today)
     .sort((a, b) => a.start.localeCompare(b.start));
 }

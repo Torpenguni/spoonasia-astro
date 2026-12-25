@@ -16,7 +16,7 @@ export const network = [
   { label: 'Penguin X', href: `${PENGUINX}/`, note: 'Business services and market entry' },
   { label: 'Torpenguin (Thai)', href: 'https://torpenguin.com/', note: 'Media for Thai restaurant owners' },
   { label: 'Restech', href: 'https://www.restechexpo.com/', note: 'Restaurant technology expo' },
-  { label: 'CafCon', href: 'https://cafcon.co/', note: 'Café business conference' },
+  { label: 'Cafcon', href: 'https://cafcon.co/', note: 'Café business conference' },
 ];
 
 /** One next step per audience — the hand-off from reading to talking. */

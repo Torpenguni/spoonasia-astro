@@ -263,18 +263,18 @@ const boxes = [
   .band-body { padding: 26px 0 34px; }
 
   /* ---- what this site is for --------------------------------- */
-  /* A slim strip, not the main event: words on paper at the left, the photo on its own at the right. */
-  .intro { position: relative; display: grid; --photo: calc((100% - 2 * var(--gutter)) / 2.9 + var(--gutter)); grid-template-columns: minmax(0, 1fr) var(--photo); }
+  /* A slim strip, not the main event: words on paper at the left, the photo on its own across the right half. */
+  .intro { position: relative; display: grid; --photo: 49.4%; grid-template-columns: minmax(0, 1fr) var(--photo); }
   .intro-words { align-self: center; padding: 22px 20px 24px var(--gutter); }
-  .intro h1 { font-size: clamp(25px, 2.9vw, 34px); letter-spacing: -.034em; line-height: 1.1; margin-bottom: 9px; text-wrap: balance; }
+  .intro h1 { font-size: clamp(25px, 2.55vw, 31px); letter-spacing: -.034em; line-height: 1.1; margin-bottom: 9px; text-wrap: balance; }
   .intro p { max-width: 660px; font-size: 15px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
   .intro p + p { margin-top: 4px; color: var(--ink-soft); font-size: 14px; text-wrap: balance; }
-  /* The photo takes its height from the words, and its left edge lines up with the rule of the columns below. 74% keeps the Mahanakhon tower inside the crop. */
-  .intro > img { position: absolute; top: 0; right: 0; width: var(--photo); height: 100%; object-fit: cover; object-position: 74% 20%; }
+  /* The photo takes its height from the words. 74% 2% keeps the whole Mahanakhon tower, top included, inside the crop. */
+  .intro > img { position: absolute; top: 0; right: 0; width: var(--photo); height: 100%; object-fit: cover; object-position: 74% 2%; }
   @media (max-width: 720px) {
     .intro { grid-template-columns: minmax(0, 1fr); }
     .intro-words { padding: 20px var(--gutter) 18px; }
-    .intro > img { position: static; width: 100%; height: auto; aspect-ratio: 5 / 2; object-position: 74% 30%; }
+    .intro > img { position: static; width: 100%; height: auto; aspect-ratio: 5 / 2; object-position: 74% 2%; }
   }
 
   /* ---- hero -------------------------------------------------- */

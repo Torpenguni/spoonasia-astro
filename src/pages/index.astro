@@ -263,10 +263,10 @@ const boxes = [
   .band-body { padding: 26px 0 34px; }
 
   /* ---- what this site is for --------------------------------- */
-  /* A slim strip, not the main event: words on paper at the left, the photo on its own across the right half. */
-  .intro { position: relative; display: grid; --photo: 49.4%; grid-template-columns: minmax(0, 1fr) var(--photo); }
+  /* A slim strip, not the main event: words on paper at the left, the photo on its own at the right, a little under half. */
+  .intro { position: relative; display: grid; --photo: 45.6%; grid-template-columns: minmax(0, 1fr) var(--photo); }
   .intro-words { align-self: center; padding: 22px 20px 24px var(--gutter); }
-  .intro h1 { font-size: clamp(25px, 2.55vw, 31px); letter-spacing: -.034em; line-height: 1.1; margin-bottom: 9px; text-wrap: balance; }
+  .intro h1 { font-size: clamp(25px, 2.75vw, 33px); letter-spacing: -.034em; line-height: 1.1; margin-bottom: 9px; text-wrap: balance; }
   .intro p { max-width: 660px; font-size: 15px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
   .intro p + p { margin-top: 4px; color: var(--ink-soft); font-size: 14px; text-wrap: balance; }
   /* The photo takes its height from the words. 74% 2% keeps the whole Mahanakhon tower, top included, inside the crop. */
